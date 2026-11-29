@@ -308,7 +308,8 @@ const PEOPLE = [
 ];
 
 // Stories shown on story.html (?story=<id>; defaults to the first).
-// steps: the stages of the climb, earliest first; drawn bottom-up as a step pyramid.
+// steps: the stages of the story, earliest first; drawn bottom-up as a step pyramid.
+// caption: optional text under the pyramid.
 const STORIES = [
   {
     id: "imhotep",
@@ -330,5 +331,49 @@ const STORIES = [
       "The legend took its time. New Kingdom scribes, more than a thousand years later, flicked a drop of water from their ink pots in his honour before starting work, making him the patron saint of paperwork. By the Late Period he had been promoted all the way up: son of the creator god Ptah and healer of the sick, with pilgrims sleeping in his Saqqara temple in the hope of a cure arriving in their dreams. The Greeks took one look and decided he was their own healing god, Asclepius. Most officials are forgotten by the end of the reign. Imhotep was still taking prayers more than two thousand years after his death.",
     ],
     note: "Imhotep's parentage comes from much later tradition, and the dates of his life and of his deification are approximate.",
+  },
+  {
+    id: "hatshepsut",
+    person: "hatshepsut",
+    kicker: "Story",
+    title: "The King Who Was a Queen",
+    dek: "How Hatshepsut took the throne, ruled brilliantly, and was nearly deleted from history.",
+    caption: "Hatshepsut's rise, erasure and return",
+    steps: [
+      { label: "Born a king's daughter", when: "c. 1507 BC" },
+      { label: "Queen to Thutmose II", when: "before 1479 BC" },
+      { label: "Regent for a toddler king", when: "c. 1479 BC" },
+      { label: "Crowns herself pharaoh", when: "c. 1473 BC" },
+      { label: "Chiselled out of history", when: "c. 1440s BC" },
+      { label: "Found again, by a tooth", when: "2007 AD" },
+    ],
+    paragraphs: [
+      "Hatshepsut had every qualification for being king except the one Egypt cared about. She was the daughter of Thutmose I and the wife of her half-brother Thutmose II: born to the job, but the wrong half of it. When her husband died around 1479 BC, the heir was her stepson Thutmose III, a toddler, so she did the respectable thing and became his regent. Then, about seven years in, she did the unrespectable thing and had herself crowned pharaoh.",
+      "She played the part right down to the chin. Her statues gave her the king's kilt, broad shoulders and ceremonial false beard, and her inscriptions wobble between 'he' and 'she', as if the scribes hadn't been told the rules either. Then she ruled well, which was the real scandal. Her fleet sailed to the land of Punt and came home loaded with gold, ebony and living incense trees. She raised obelisks at Karnak, one still standing almost 30 metres tall, and built her terraced temple at Deir el-Bahari, Djeser-Djeseru, the 'Holiest of Holies'.",
+      "About twenty years after her death, someone (most likely Thutmose III, tidying the record for his own heir) had her name chiselled off monuments and her statues smashed and dumped in pits. Later king lists skip straight past her. It very nearly worked. Egyptologists pieced her back together from the rubble, and in 2007 a mummy left for a century in a minor tomb in the Valley of the Kings was identified as hers. The clinching evidence was a single loose tooth, found in a box bearing her name, that fitted a gap in the mummy's jaw. Twenty years of erasure, undone by dental records.",
+    ],
+    note: "Why and exactly when her monuments were attacked is still debated, and so, by some scholars, is the identification of her mummy.",
+  },
+  {
+    id: "tutankhamun",
+    person: "tutankhamun",
+    kicker: "Story",
+    title: "The Boy Who Kept Everything",
+    dek: "How the least important pharaoh became the most famous one.",
+    caption: "Tutankhamun's road from footnote to icon",
+    steps: [
+      { label: "Born Tutankhaten", when: "c. 1341 BC" },
+      { label: "Crowned at about nine", when: "c. 1332 BC" },
+      { label: "Restores the old gods", when: "early in his reign" },
+      { label: "Dies at about nineteen", when: "c. 1323 BC" },
+      { label: "Struck from the king lists", when: "within a generation" },
+      { label: "Found by Howard Carter", when: "1922 AD" },
+    ],
+    paragraphs: [
+      "Tutankhamun was the pharaoh history nearly skipped. He was born Tutankhaten around 1341 BC, probably a son of the heretic king Akhenaten, and grew up in a court that worshipped a single sun disc and had put a great many priests out of work. He took the throne at about nine, which meant other people did the ruling, and their first move was a rebrand. The boy swapped the Aten in his name for Amun, the court abandoned Amarna, and the old gods got their temples, and their priests, back.",
+      "Then, at about nineteen, he died. Nobody knows quite how: the theories run from a chariot crash to malaria to a badly broken leg, and the mummy isn't saying. He was buried in a hurry in a small tomb that was probably meant for someone else, and within a generation his successors had struck him from the king lists along with the rest of Akhenaten's family. Better still, from his point of view, workmen cutting a later king's tomb dumped their rubble over his entrance. He vanished from history, and from all but the earliest robbers.",
+      "Three thousand years later, being forgotten paid off. In November 1922 Howard Carter peered into the tomb by candlelight. Asked by his patron, Lord Carnarvon, whether he could see anything, he answered (in the usual telling) 'Yes, wonderful things.' There were more than 5,000 of them, from chariots to a solid-gold inner coffin and the gold mask that became the face of ancient Egypt. Carnarvon died a few months later, the newspapers invented a curse, and the world fell in love. Khufu, Ramesses and the other great builders lost their treasures to thieves long ago. The boy who did almost nothing kept everything.",
+    ],
+    note: "The cause of Tutankhamun's death is unknown, and his parentage rests on DNA studies that some experts dispute. Carter's exact words vary between accounts.",
   },
 ];

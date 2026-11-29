@@ -163,6 +163,14 @@
       deed.append(dl, dt);
 
       card.append(head, dates, bio, deed);
+      const story = (typeof STORIES !== "undefined" ? STORIES : []).find(st => st.person === p.id);
+      if (story) {
+        const link = document.createElement("a");
+        link.className = "card-story";
+        link.href = `story.html?story=${encodeURIComponent(story.id)}`;
+        link.textContent = `Read the story: ${story.title} →`;
+        card.appendChild(link);
+      }
       box.appendChild(card);
     });
   }

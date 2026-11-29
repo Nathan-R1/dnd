@@ -104,7 +104,7 @@ A raised panel at the top holding a horizontal chart:
 
 ## Story page (`story.html`, `story.js`)
 
-A long-form reading page that tells one story about one person. It is the only text-led page, so the design gets out of the way of the writing.
+A long-form reading page that shows one story at a time, each about one person, with a picker to switch between stories. It is the only text-led page, so the design gets out of the way of the writing.
 
 ### Choosing the story
 
@@ -114,16 +114,20 @@ A long-form reading page that tells one story about one person. It is the only t
 
 ### Layout, top to bottom, in a single centred column (max 680px)
 
+0. **Story picker** (only shown when there is more than one story): a small uppercase "Stories" label followed by one chip per story, in `STORIES` order. Each chip shows the person's name (small uppercase) above the story title (display serif) and links to `story.html?story=<id>`. The current story's chip is inverted (ink background) and marked `aria-current="true"`. A rule underneath separates it from the story.
 1. **Story header**, centred: the eyebrow (`kicker`), a large display-serif title, and the `dek` as a one-line italic muted standfirst.
 2. **Climb figure**: the story's `steps` drawn as a **step pyramid**.
    - The earliest step is the widest tier, at the bottom. Each later step is narrower and sits on top, so reading upwards follows the story.
    - Each tier shows a label on the left and a muted `when` on the right.
    - The tier fill deepens in the accent color as you climb, and the top tier gets a soft accent glow.
    - The list stays an ordered list in chronological order for screen readers; it is only drawn bottom-up.
-   - A small caption sits under the figure. If the story has no steps, the figure is left out.
+   - A small caption sits under the figure: the story's `caption`, or a default built from the person's name. If the story has no steps, the figure is left out.
 3. **Body**: the story's `paragraphs`, each as a `<p>` at 18px with a 1.75 line height. The first paragraph opens with a drop cap in the display serif and the accent color.
 4. **Link** to the person's card on the People page (`people.html#p-<id>`). The People page scrolls to the card named in the URL hash and flashes it.
-5. **Footnote**: the story's `note`, centred and muted.
+5. **Next story** (only with more than one story): a full-width raised card, right-aligned, with a "Next story" label and the next title with an arrow. It wraps from the last story back to the first.
+6. **Footnote**: the story's `note`, centred and muted.
+
+Stories link both ways: a People card whose person has a story ends with a "Read the story: `<title>` →" link underlined in the card's accent color.
 
 ### Writing rules for stories
 
@@ -145,7 +149,7 @@ Years are signed integers: negative is BC and positive is AD. There is no year 0
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
-| `STORIES` | `{ id, person?, kicker?, title, dek?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |
+| `STORIES` | `{ id, person?, kicker?, title, dek?, caption?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |
 
 `type` is one of `construction`, `ruler`, `battle` or `political`. Every lane id used anywhere must exist in `LANES`.
 

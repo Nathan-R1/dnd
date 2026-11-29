@@ -507,3 +507,67 @@ svg.focusing .event-label.active text { font-weight: 600; }
   .story-body p { font-size: 17px; }
   .climb-step { min-width: 0; width: calc(100% - (var(--i) * (36% / var(--n)))); }
 }
+
+/* Story picker and next-story link */
+.story-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  max-width: 680px;
+  margin: 28px auto 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.picker-label {
+  font: 600 11px/1 Inter, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.picker-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.picker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  text-decoration: none;
+}
+.picker-item:hover { border-color: var(--gold); }
+.picker-item:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.picker-item[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.picker-who { font: 600 10px/1.2 Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+.picker-title { font: 700 13px/1.25 Cinzel, Georgia, serif; }
+.story { padding-top: 36px; }
+
+.story-next { max-width: 680px; margin: 24px auto 0; }
+.next-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  text-decoration: none;
+  text-align: right;
+}
+.next-link:hover { border-color: var(--gold); }
+.next-link:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.next-label { font: 600 11px/1 Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.next-title { font: 700 18px/1.3 Cinzel, Georgia, serif; }
+
+/* People card link to a story */
+.card-story {
+  align-self: flex-start;
+  color: var(--ink);
+  font: 600 13px/1.3 Inter, sans-serif;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}

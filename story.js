@@ -34,7 +34,7 @@
       li.append(make("span", "climb-label", s.label), make("span", "climb-when", s.when));
       list.appendChild(li);
     });
-    $("climb-caption").textContent = person ? `${person.name}'s climb, from the bottom step to the top` : "The climb, from the bottom step to the top";
+    $("climb-caption").textContent = story.caption || (person ? `${person.name}'s climb, from the bottom step to the top` : "From the bottom step to the top");
   } else {
     $("climb-figure").remove();
   }
@@ -51,4 +51,33 @@
   }
 
   if (story.note) $("story-note").textContent = story.note; else $("story-note").remove();
+
+  // Story picker: one link per story, the current one marked.
+  const picker = $("story-picker");
+  if (STORIES.length > 1) {
+    const label = make("span", "picker-label", "Stories");
+    const list = make("ul", "picker-list");
+    for (const s of STORIES) {
+      const who = PEOPLE.find(p => p.id === s.person);
+      const li = make("li");
+      const a = make("a", "picker-item");
+      a.href = `story.html?story=${encodeURIComponent(s.id)}`;
+      if (s === story) a.setAttribute("aria-current", "true");
+      if (who) a.appendChild(make("span", "picker-who", who.name));
+      a.appendChild(make("span", "picker-title", s.title));
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+    picker.append(label, list);
+
+    // Next story (wraps around to the first).
+    const next = STORIES[(STORIES.indexOf(story) + 1) % STORIES.length];
+    const a = make("a", "next-link");
+    a.href = `story.html?story=${encodeURIComponent(next.id)}`;
+    a.append(make("span", "next-label", "Next story"), make("span", "next-title", `${next.title} →`));
+    $("story-next").appendChild(a);
+  } else {
+    picker.remove();
+    $("story-next").remove();
+  }
 })();
