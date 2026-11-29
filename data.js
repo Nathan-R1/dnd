@@ -306,3 +306,29 @@ const PEOPLE = [
     bio: "A one-eyed warrior queen who raided Roman Egypt and carried off a bronze head of Augustus. She buried it under the steps of a temple so people would walk on it.",
     deed: "Fought Rome to a peace treaty on her own terms, with Kush paying no tribute." },
 ];
+
+// Stories shown on story.html (?story=<id>; defaults to the first).
+// steps: the stages of the climb, earliest first; drawn bottom-up as a step pyramid.
+const STORIES = [
+  {
+    id: "imhotep",
+    person: "imhotep",
+    kicker: "Story",
+    title: "From Commoner to God",
+    dek: "How a palace official with no royal blood built his way into the Egyptian pantheon.",
+    steps: [
+      { label: "Born a commoner", when: "c. 2700 BC" },
+      { label: "Chancellor to King Djoser", when: "c. 2670 BC" },
+      { label: "Builds the Step Pyramid", when: "c. 2650 BC" },
+      { label: "Revered as patron of scribes", when: "New Kingdom" },
+      { label: "Made a god, son of Ptah", when: "Late Period" },
+      { label: "Hailed by Greeks as Asclepius", when: "Ptolemaic era" },
+    ],
+    paragraphs: [
+      "Most Egyptians who wanted to live forever settled for a good tomb. Imhotep got temples. He had no royal blood (later tradition names his father as an architect called Kanofer) and rose through King Djoser's court the way the indispensable always do: by collecting jobs. The base of one of Djoser's statues lists them like an overstuffed business card: chancellor of the king, administrator of the great palace, high priest of Heliopolis and, almost as an afterthought, builder and sculptor.",
+      "That afterthought changed everything. Egypt's kings had been buried under flat-topped mud-brick mastabas. Imhotep built his in stone, then simply kept going, stacking six ever-smaller tiers into the Step Pyramid at Saqqara. It was the first monumental stone building on Earth: sixty metres of proof that his name deserved to be remembered. It was. His body, however, was not. His tomb has never been found, which turned out to be good for business, because a man with no grave is free to become a legend.",
+      "The legend took its time. New Kingdom scribes, more than a thousand years later, flicked a drop of water from their ink pots in his honour before starting work, making him the patron saint of paperwork. By the Late Period he had been promoted all the way up: son of the creator god Ptah and healer of the sick, with pilgrims sleeping in his Saqqara temple in the hope of a cure arriving in their dreams. The Greeks took one look and decided he was their own healing god, Asclepius. Most officials are forgotten by the end of the reign. Imhotep was still taking prayers more than two thousand years after his death.",
+    ],
+    note: "Imhotep's parentage comes from much later tradition, and the dates of his life and of his deification are approximate.",
+  },
+];

@@ -8,10 +8,12 @@ This file describes how the pages are built and how they should look. It deliber
 ├── run.sh        # serves the folder on http://localhost:9001
 ├── index.html    # Timeline page
 ├── people.html   # People page
-├── styles.css    # shared styles and theme tokens for both pages
-├── data.js       # all content (LANES, PHASES, EVENTS, FLOWS, ERAS, PEOPLE)
+├── story.html    # Story page
+├── styles.css    # shared styles and theme tokens for all pages
+├── data.js       # all content (LANES, PHASES, EVENTS, FLOWS, ERAS, PEOPLE, STORIES)
 ├── app.js        # Timeline renderer
-└── people.js     # People renderer
+├── people.js     # People renderer
+└── story.js      # Story renderer
 ```
 
 - Use plain HTML, CSS and JavaScript, with no framework and no build step.
@@ -28,7 +30,9 @@ Every page has the same frame, from top to bottom:
 3. **Main content**, centred, with a maximum width of 1280px and a 16px side gutter.
 4. **Footnote**: small muted text with caveats about the data.
 
-To add a page, copy this frame, add a link for it in the menu on every page, and keep the menu order the same everywhere.
+To add a page, copy this frame, add a link for it in the menu on every page, and keep the menu order the same everywhere. The menu order is Timeline, People, Story.
+
+The Story page is the one exception: it replaces the masthead with a centred story header (see below).
 
 ## Visual style
 
@@ -98,6 +102,37 @@ A raised panel at the top holding a horizontal chart:
   4. A short bio of two sentences at most.
   5. A "Greatest feat" callout pinned to the bottom of the card, with a left border in the lane color.
 
+## Story page (`story.html`, `story.js`)
+
+A long-form reading page that tells one story about one person. It is the only text-led page, so the design gets out of the way of the writing.
+
+### Choosing the story
+
+- The page shows the entry in `STORIES` named by `?story=<id>`, or the first entry if no id is given.
+- The story's `person` links it to an entry in `PEOPLE`. That person's lane color becomes the page accent (`--accent`), or lapis if they have no lane.
+- The browser tab title becomes "`<story title>` · `<site name>`".
+
+### Layout, top to bottom, in a single centred column (max 680px)
+
+1. **Story header**, centred: the eyebrow (`kicker`), a large display-serif title, and the `dek` as a one-line italic muted standfirst.
+2. **Climb figure**: the story's `steps` drawn as a **step pyramid**.
+   - The earliest step is the widest tier, at the bottom. Each later step is narrower and sits on top, so reading upwards follows the story.
+   - Each tier shows a label on the left and a muted `when` on the right.
+   - The tier fill deepens in the accent color as you climb, and the top tier gets a soft accent glow.
+   - The list stays an ordered list in chronological order for screen readers; it is only drawn bottom-up.
+   - A small caption sits under the figure. If the story has no steps, the figure is left out.
+3. **Body**: the story's `paragraphs`, each as a `<p>` at 18px with a 1.75 line height. The first paragraph opens with a drop cap in the display serif and the accent color.
+4. **Link** to the person's card on the People page (`people.html#p-<id>`). The People page scrolls to the card named in the URL hash and flashes it.
+5. **Footnote**: the story's `note`, centred and muted.
+
+### Writing rules for stories
+
+- Each story is **exactly three paragraphs**: setup, turning point, payoff.
+- Keep it tight and witty: short sentences, concrete detail, and at most one joke per paragraph. The wit should come from the facts, never from making things up.
+- End on a line that lands: the last sentence of the last paragraph should be the one people remember.
+- Anything uncertain or traditional is flagged in the text ("later tradition says…") or in the `note`.
+- Steps are short labels (about 2–6 words) with a date or era. Use 4–7 of them.
+
 ## Data contract (`data.js`)
 
 Years are signed integers: negative is BC and positive is AD. There is no year 0. Set `approx: true` to add a "c." prefix.
@@ -110,6 +145,7 @@ Years are signed integers: negative is BC and positive is AD. There is no year 0
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
+| `STORIES` | `{ id, person?, kicker?, title, dek?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |
 
 `type` is one of `construction`, `ruler`, `battle` or `political`. Every lane id used anywhere must exist in `LANES`.
 
@@ -119,4 +155,4 @@ Years are signed integers: negative is BC and positive is AD. There is no year 0
 - Charts have an `aria-label`. Interactive SVG rows have `role` and `aria-label`.
 - Respect `prefers-reduced-motion`.
 - Never put text on top of other text. Hide labels that don't fit instead of letting them overlap.
-- There should be no console errors. Both pages must work in light and dark mode at 1280px and at 768px wide.
+- There should be no console errors. Every page must work in light and dark mode at 1280px and at 768px wide.

@@ -175,5 +175,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => { if (chart.clientWidth !== lastW) draw(); }, 120);
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); else draw();
+  const fromHash = () => { if (location.hash.startsWith("#p-")) goTo(location.hash.slice(3)); };
+  window.addEventListener("hashchange", fromHash);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { draw(); fromHash(); }); else { draw(); fromHash(); }
 })();

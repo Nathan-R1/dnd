@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ancient Egypt Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="topnav" aria-label="Main">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="index.html">Ancient Egypt</a>
+      <ul class="menu">
+        <li><a href="index.html">Timeline</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="story.html" aria-current="page">Story</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <article class="story" id="story">
+      <header class="story-head">
+        <p class="eyebrow" id="story-kicker"></p>
+        <h1 id="story-title"></h1>
+        <p class="story-dek" id="story-dek"></p>
+      </header>
+
+      <figure class="climb" id="climb-figure">
+        <ol class="climb-steps" id="climb"></ol>
+        <figcaption id="climb-caption"></figcaption>
+      </figure>
+
+      <div class="story-body" id="story-body"></div>
+
+      <p class="story-more" id="story-more"></p>
+    </article>
+
+    <p class="footnote story-note" id="story-note"></p>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="story.js"></script>
+</body>
+</html>
