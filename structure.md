@@ -109,7 +109,7 @@ Years are signed integers: negative is BC and positive is AD. There is no year 0
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, note }` |
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
-| `PEOPLE` | `{ id, name, role, lane, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active` |
+| `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
 
 `type` is one of `construction`, `ruler`, `battle` or `political`. Every lane id used anywhere must exist in `LANES`.
 

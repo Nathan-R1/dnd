@@ -56,7 +56,7 @@
   function renderChart() {
     const W = Math.max(560, chart.clientWidth);
     const min = Math.floor((people[0].s[0] - 100) / 500) * 500;
-    const max = 0;
+    const max = Math.max(0, Math.ceil(people.reduce((m, q) => Math.max(m, q.s[1]), -Infinity) / 100) * 100);
     const PAD_L = 16, PAD_R = 16, TOP = 30, ROW = 28;
     const H = TOP + people.length * ROW + 12;
     const x = yr => PAD_L + ((yr - min) / (max - min)) * (W - PAD_L - PAD_R);
@@ -81,7 +81,7 @@
     }
 
     people.forEach(({ p, s }, i) => {
-      const color = laneById[p.lane]?.color || "var(--gold)";
+      const color = laneById[p.lane]?.color || "var(--lapis)";
       const cy = TOP + i * ROW + ROW / 2;
       const g = el("g", { class: "life-row", tabindex: 0, role: "link", "aria-label": `${p.name}, ${lifeText(p) || reignText(p)}` }, svg);
       el("rect", { x: 0, y: cy - ROW / 2, width: W, height: ROW, class: "row-hit" }, g);
@@ -120,7 +120,7 @@
   function renderCards() {
     const box = document.getElementById("cards");
     people.forEach(({ p }, i) => {
-      const color = laneById[p.lane]?.color || "var(--gold)";
+      const color = laneById[p.lane]?.color || "var(--lapis)";
       const card = document.createElement("article");
       card.className = "card";
       card.id = `p-${p.id}`;
