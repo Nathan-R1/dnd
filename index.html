@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ancient Egypt Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="topnav" aria-label="Main">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="index.html">Ancient Egypt</a>
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Timeline</a></li>
+        <li><a href="people.html">People</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">5000 BC – 100 AD</p>
+      <h1>Ancient Egypt</h1>
+      <p class="sub">Major events alongside the kingdoms that rose and fell around the Nile. Scroll down through time, and hover or tap anything for details.</p>
+      <div class="legend">
+        <div class="legend-group" id="type-legend" role="group" aria-label="Show or hide event types"></div>
+        <div class="legend-group legend-keys">
+          <span class="key"><svg width="26" height="14" aria-hidden="true"><rect x="7" y="0" width="12" height="14" rx="3" class="key-bar"/></svg>Kingdom exists</span>
+          <span class="key"><svg width="26" height="14" aria-hidden="true"><defs><pattern id="key-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="key-hatch-line"/></pattern></defs><rect x="7" y="0" width="12" height="14" rx="3" fill="url(#key-hatch)" class="key-bar-outline"/></svg>Foreign rule</span>
+          <span class="key"><svg width="26" height="14" aria-hidden="true"><path d="M4,1 C4,9 22,5 22,13" class="key-flow"/></svg>Merge / split</span>
+          <span class="key"><svg width="26" height="14" aria-hidden="true"><line x1="2" y1="7" x2="24" y2="7" class="key-conn"/><circle cx="24" cy="7" r="3.5" class="key-dot"/></svg>Kingdoms involved</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="lanebar" id="lanebar">
+    <div class="wrap">
+      <div class="lanebar-top">
+        <label class="jump">Jump to
+          <select id="jump"></select>
+        </label>
+      </div>
+      <div class="lanebar-cols" id="lanebar-cols" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="chart" class="chart"></div>
+    <p class="footnote">Dates are approximate and follow the conventional chronology. Early dates can be off by a century or more. The years above 3200 BC are drawn at one fifth of the scale used below it.</p>
+  </main>
+
+  <div id="tip" class="tip" role="tooltip" hidden>
+    <div class="tip-title"></div>
+    <div class="tip-date"></div>
+    <div class="tip-meta"></div>
+    <div class="tip-note"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

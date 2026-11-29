@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ancient Egypt People</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="topnav" aria-label="Main">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="index.html">Ancient Egypt</a>
+      <ul class="menu">
+        <li><a href="index.html">Timeline</a></li>
+        <li><a href="people.html" aria-current="page">People</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Who's who</p>
+      <h1>People</h1>
+      <p class="sub">Twelve figures who shaped ancient Egypt: when they lived and the one thing they're best remembered for. Select a row in the chart to jump to that person.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lifelines" aria-label="When each person lived">
+      <div class="lifelines-legend">
+        <span class="key"><svg width="26" height="10" aria-hidden="true"><line x1="2" y1="5" x2="24" y2="5" class="key-life"/></svg>Lifetime</span>
+        <span class="key"><svg width="26" height="10" aria-hidden="true"><rect x="2" y="1" width="22" height="8" rx="2" class="key-reign"/></svg>Reign</span>
+        <span class="key"><svg width="14" height="10" aria-hidden="true"><circle cx="7" cy="5" r="4" class="key-active"/></svg>Known only from their activity</span>
+      </div>
+      <div id="lifelines" class="lifelines-chart"></div>
+    </section>
+
+    <section id="cards" class="cards" aria-label="Biographies"></section>
+
+    <p class="footnote">Dates are approximate and follow the conventional chronology. Birth years for ancient people are often estimated.</p>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="people.js"></script>
+</body>
+</html>

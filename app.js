@@ -1,0 +1,487 @@
+/* Ancient Egypt timeline renderer. All content comes from data.js. */
+(() => {
+  "use strict";
+
+  // ---- Tunable constants ------------------------------------------------
+  const CFG = {
+    START: -5000,
+    END: 100,
+    BREAK: -3200,      // scale changes here
+    PX_EARLY: 0.4,     // px per year before BREAK
+    PX_MAIN: 2,        // px per year after BREAK
+    TOP: 40,
+    BOTTOM: 90,
+    MIN_WIDTH: 620,    // below this the chart scrolls sideways
+  };
+
+  const NS = "http://www.w3.org/2000/svg";
+  const TYPES = [
+    { id: "construction", name: "Construction", color: "var(--gold)" },
+    { id: "ruler",        name: "Ruler",        color: "var(--lapis)" },
+    { id: "battle",       name: "Battle",       color: "var(--red)" },
+    { id: "political",    name: "Political",    color: "var(--political)" },
+  ];
+  const TYPE_COLOR = Object.fromEntries(TYPES.map(t => [t.id, t.color]));
+  const laneIndex = Object.fromEntries(LANES.map((l, i) => [l.id, i]));
+  const laneById = Object.fromEntries(LANES.map(l => [l.id, l]));
+  const hiddenTypes = new Set();
+
+  const LABEL_FONT = "500 13px Inter, system-ui, sans-serif";
+  const DATE_FONT = "400 11px Inter, system-ui, sans-serif";
+  const PHASE_FONT = "600 11px Inter, system-ui, sans-serif";
+  const ERA_FONT = "600 10px Cinzel, Georgia, serif";
+
+  // ---- Scale ------------------------------------------------------------
+  function Y(yr) {
+    yr = Math.max(CFG.START, Math.min(CFG.END, yr));
+    if (yr <= CFG.BREAK) return CFG.TOP + (yr - CFG.START) * CFG.PX_EARLY;
+    return CFG.TOP + (CFG.BREAK - CFG.START) * CFG.PX_EARLY + (yr - CFG.BREAK) * CFG.PX_MAIN;
+  }
+  const HEIGHT = Y(CFG.END) + CFG.BOTTOM;
+
+  // ---- Formatting (no year 0: negative = BC, positive = AD) --------------
+  const fmt = yr => (yr < 0 ? `${-yr} BC` : `${yr} AD`);
+  function fmtRange(start, end, approx, continues) {
+    const c = approx ? "c. " : "";
+    if (end == null) return c + fmt(start);
+    if (continues) return `${c}${fmt(start)} – beyond 100 AD`;
+    if (start < 0 && end < 0) return `${c}${-start}–${-end} BC`;
+    if (start > 0 && end > 0) return `${c}${start}–${end} AD`;
+    return `${c}${fmt(start)} – ${fmt(end)}`;
+  }
+
+  // ---- Helpers -----------------------------------------------------------
+  const ctx = document.createElement("canvas").getContext("2d");
+  function textW(s, font, spacing = 0) {
+    ctx.font = font;
+    return ctx.measureText(s).width + spacing * s.length;
+  }
+  function wrap(text, max, font) {
+    const lines = [];
+    let cur = "";
+    for (const w of text.split(" ")) {
+      const t = cur ? `${cur} ${w}` : w;
+      if (cur && textW(t, font) > max) { lines.push(cur); cur = w; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function layout(containerW) {
+    const W = Math.max(CFG.MIN_WIDTH, containerW);
+    const narrow = W < 900;
+    const axisW = narrow ? 86 : 120;
+    const laneW = Math.max(54, Math.min(104, (W - axisW - 300) / LANES.length));
+    const lanesW = laneW * LANES.length;
+    const eventsX = axisW;
+    const eventsW = W - axisW - lanesW;
+    return {
+      W, narrow, axisW, laneW, eventsX, eventsW,
+      axisX: axisW - 8,
+      eraX: 12,
+      lanesX: eventsX + eventsW,
+      railX: eventsX + 16,
+      markX: eventsX + 36,
+      labelX: eventsX + 54,
+      labelMax: eventsW - 54 - 18,
+    };
+  }
+  const laneX = (L, id) => L.lanesX + L.laneW * laneIndex[id] + L.laneW * 0.36;
+
+  // ---- Tooltip & focus ---------------------------------------------------
+  const tip = document.getElementById("tip");
+  let svgRoot = null;
+
+  function showTip(info, ev) {
+    tip.querySelector(".tip-title").textContent = info.title;
+    tip.querySelector(".tip-date").textContent = info.date || "";
+    tip.querySelector(".tip-meta").textContent = info.meta || "";
+    tip.querySelector(".tip-note").textContent = info.note || "";
+    tip.hidden = false;
+    moveTip(ev);
+  }
+  function moveTip(ev) {
+    if (tip.hidden) return;
+    const pad = 14;
+    const r = tip.getBoundingClientRect();
+    let x = ev.clientX + pad;
+    let y = ev.clientY + pad;
+    if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 8) y = ev.clientY - r.height - pad;
+    tip.style.left = `${Math.max(8, x)}px`;
+    tip.style.top = `${Math.max(8, y)}px`;
+  }
+  function hideTip() { tip.hidden = true; }
+
+  function focus(classes) {
+    if (!svgRoot) return;
+    unfocus();
+    svgRoot.classList.add("focusing");
+    svgRoot.querySelectorAll(classes.map(c => `.${c}`).join(","))
+      .forEach(n => n.classList.add("active"));
+  }
+  function unfocus() {
+    if (!svgRoot) return;
+    svgRoot.classList.remove("focusing");
+    svgRoot.querySelectorAll(".active").forEach(n => n.classList.remove("active"));
+  }
+
+  function interactive(node, info, classes) {
+    node.addEventListener("mouseenter", ev => { showTip(info, ev); focus(classes); });
+    node.addEventListener("mousemove", moveTip);
+    node.addEventListener("mouseleave", () => { hideTip(); unfocus(); });
+    node.addEventListener("click", ev => { ev.stopPropagation(); showTip(info, ev); focus(classes); });
+  }
+  document.addEventListener("click", () => { hideTip(); unfocus(); });
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  // ---- Rendering ---------------------------------------------------------
+  const chart = document.getElementById("chart");
+  const cols = document.getElementById("lanebar-cols");
+
+  function render() {
+    const L = layout(chart.clientWidth);
+    chart.innerHTML = "";
+    const svg = el("svg", {
+      width: L.W, height: HEIGHT, viewBox: `0 0 ${L.W} ${HEIGHT}`,
+      role: "img",
+      "aria-label": "Vertical timeline of ancient Egypt from 5000 BC to 100 AD, with lanes for Kush, Upper Egypt, Lower Egypt, unified Egypt, the Hittites and Rome.",
+    }, chart);
+    svgRoot = svg;
+
+    drawDefs(svg);
+    const layer = name => el("g", { class: name }, svg);
+    const gBands = layer("bands");
+    const gGrid = layer("grid-layer");
+    const gAxis = layer("axis");
+    const gGuides = layer("guides");
+    const gConn = layer("connectors");
+    const gPhases = layer("phases");
+    const gFlows = layer("flows");
+    const gDots = layer("dots");
+    const gEvents = layer("events");
+    const gLabels = layer("labels");
+
+    drawBands(gBands, L);
+    drawAxis(gGrid, gAxis, L);
+    drawLanes(gGuides, gPhases, L);
+    drawFlows(gFlows, L);
+    drawEvents(gConn, gDots, gEvents, gLabels, L);
+    drawColumnHeads(L);
+  }
+
+  function drawDefs(svg) {
+    const defs = el("defs", {}, svg);
+    for (const l of LANES) {
+      const p = el("pattern", {
+        id: `hatch-${l.id}`, width: 6, height: 6,
+        patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+      }, defs);
+      el("rect", { width: 6, height: 6, style: "fill:var(--bg)" }, p);
+      el("line", { x1: 0, y1: 0, x2: 0, y2: 6, style: `stroke:${l.color};stroke-width:3` }, p);
+    }
+    for (const t of TYPES) {
+      const m = el("marker", {
+        id: `arrow-${t.id}`, viewBox: "0 0 10 10", refX: 8, refY: 5,
+        markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse",
+      }, defs);
+      el("path", { d: "M0,0 L10,5 L0,10 z", style: `fill:${t.color}` }, m);
+    }
+  }
+
+  function drawBands(g, L) {
+    ERAS.forEach((e, i) => {
+      const y1 = Y(e.start), y2 = Y(e.end);
+      el("rect", { x: 0, y: y1, width: L.W, height: y2 - y1, class: i % 2 ? "band-b" : "band-a" }, g);
+      const label = e.name.toUpperCase();
+      if (textW(label, ERA_FONT, 1.4) < y2 - y1 - 12) {
+        const t = el("text", {
+          class: "era-label", "text-anchor": "middle", "dominant-baseline": "middle",
+          transform: `translate(${L.eraX},${(y1 + y2) / 2}) rotate(-90)`,
+        }, g);
+        t.textContent = label;
+      }
+    });
+  }
+
+  function drawAxis(gGrid, gAxis, L) {
+    const yb = Y(CFG.BREAK);
+    el("line", { x1: L.axisX, x2: L.axisX, y1: CFG.TOP, y2: Y(CFG.END), class: "axis-line" }, gAxis);
+
+    for (let yr = CFG.START; yr <= CFG.END; yr += 100) {
+      const y = Y(yr);
+      const major = yr % 500 === 0;
+      if (major) el("line", { x1: L.axisX, x2: L.W, y1: y, y2: y, class: "grid" }, gGrid);
+      el("line", { x1: L.axisX - (major ? 10 : 5), x2: L.axisX, y1: y, y2: y, class: major ? "tick major" : "tick" }, gAxis);
+      if (major || yr === CFG.END) {
+        const t = el("text", {
+          x: L.axisX - 14, y, class: "tick-label", "text-anchor": "end", "dominant-baseline": "middle",
+        }, gAxis);
+        t.textContent = yr === 0 ? "BC | AD" : fmt(yr);
+      }
+    }
+
+    // Scale break marker
+    el("line", { x1: L.axisX, x2: L.W, y1: yb, y2: yb, class: "break-line" }, gGrid);
+    el("rect", { x: L.axisX - 7, y: yb - 5, width: 14, height: 10, class: "break-cover" }, gAxis);
+    el("line", { x1: L.axisX - 7, y1: yb - 1, x2: L.axisX + 7, y2: yb - 6, class: "break-mark" }, gAxis);
+    el("line", { x1: L.axisX - 7, y1: yb + 6, x2: L.axisX + 7, y2: yb + 1, class: "break-mark" }, gAxis);
+    const t1 = el("text", { x: L.eventsX + 8, y: yb - 8, class: "break-label" }, gAxis);
+    t1.textContent = "↑ compressed scale";
+    const t2 = el("text", { x: L.eventsX + 8, y: yb + 16, class: "break-label" }, gAxis);
+    t2.textContent = "↓ scale changes: 5× more detail";
+  }
+
+  function drawLanes(gGuides, gPhases, L) {
+    for (const l of LANES) {
+      const x = laneX(L, l.id);
+      el("line", { x1: x, x2: x, y1: CFG.TOP, y2: Y(CFG.END), class: `guide dim lane-${l.id}` }, gGuides);
+    }
+    for (const p of PHASES) {
+      const lane = laneById[p.lane];
+      const x = laneX(L, p.lane);
+      const y1 = Y(p.start) + 1;
+      const y2 = Y(p.end) - 1;
+      const h = Math.max(3, y2 - y1);
+      const grp = el("g", { class: `phase dim lane-${p.lane}` }, gPhases);
+      const fill = p.style === "hatched" ? `url(#hatch-${p.lane})` : lane.color;
+      el("rect", {
+        x: x - 6, y: y1, width: 12, height: h, rx: 3,
+        class: p.style === "faded" ? "bar faded" : "bar",
+        style: `fill:${fill};stroke:${lane.color}`,
+      }, grp);
+      if (p.continues) {
+        el("path", { d: `M${x - 8},${y2 + 4} L${x + 8},${y2 + 4} L${x},${y2 + 16} Z`, style: `fill:${lane.color}` }, grp);
+      }
+      if (textW(p.name, PHASE_FONT) < h - 12 && L.laneW >= 50) {
+        const t = el("text", {
+          class: "phase-label", "text-anchor": "middle",
+          transform: `translate(${x + 10},${(y1 + y2) / 2}) rotate(90)`,
+        }, grp);
+        t.textContent = p.name;
+      }
+      const hit = el("rect", { x: x - 10, y: y1, width: Math.min(L.laneW - 6, 34), height: h, class: "hit" }, grp);
+      interactive(hit, {
+        title: p.name,
+        date: fmtRange(p.start, p.end, p.approx, p.continues),
+        meta: lane.name + (p.style === "hatched" ? " · under foreign rule" : ""),
+        note: p.note,
+      }, [`lane-${p.lane}`, `touch-${p.lane}`]);
+    }
+  }
+
+  function drawFlows(g, L) {
+    for (const f of FLOWS) {
+      const yy = Y(f.year);
+      for (const a of f.from) {
+        for (const b of f.to) {
+          const xa = laneX(L, a), xb = laneX(L, b);
+          const d = `M${xa},${yy - 22} C${xa},${yy} ${xb},${yy} ${xb},${yy + 22}`;
+          const grp = el("g", { class: `flow dim lane-${a} lane-${b}` }, g);
+          el("path", { d, class: "flow-curve", style: `stroke:${laneById[a].color}` }, grp);
+          const hit = el("path", { d, class: "flow-hit" }, grp);
+          interactive(hit, {
+            title: f.label,
+            date: fmtRange(f.year, null, f.year < -1000),
+            meta: `${f.from.map(id => laneById[id].name).join(" + ")} → ${f.to.map(id => laneById[id].name).join(" + ")}`,
+          }, [`lane-${a}`, `lane-${b}`]);
+        }
+      }
+    }
+  }
+
+  function drawMarker(g, type, x, y) {
+    const c = TYPE_COLOR[type];
+    switch (type) {
+      case "construction":
+        el("path", { d: `M${x},${y - 7} L${x + 7.5},${y + 5} L${x - 7.5},${y + 5} Z`, style: `fill:${c};stroke:var(--bg);stroke-width:1.5` }, g);
+        break;
+      case "ruler":
+        el("circle", { cx: x, cy: y, r: 5.5, style: `fill:${c};stroke:var(--bg);stroke-width:1.5` }, g);
+        break;
+      case "battle":
+        el("circle", { cx: x, cy: y, r: 8, style: "fill:var(--bg)" }, g);
+        el("path", { d: `M${x - 5},${y - 5} L${x + 5},${y + 5} M${x + 5},${y - 5} L${x - 5},${y + 5}`, style: `stroke:${c};stroke-width:2.6;stroke-linecap:round` }, g);
+        break;
+      default:
+        el("path", { d: `M${x},${y - 7} L${x + 6.5},${y} L${x},${y + 7} L${x - 6.5},${y} Z`, style: `fill:${c};stroke:var(--bg);stroke-width:1.5` }, g);
+    }
+  }
+
+  function drawEvents(gConn, gDots, gEvents, gLabels, L) {
+    const items = EVENTS
+      .map((e, i) => ({ e, i, yr: e.year ?? e.start }))
+      .filter(({ e }) => !hiddenTypes.has(e.type))
+      .sort((a, b) => a.yr - b.yr);
+
+    let lastBottom = -Infinity;
+    for (const { e, i, yr } of items) {
+      const y = Y(yr);
+      const lanes = e.lanes || [];
+      const cls = `dim ev-${i} ${lanes.map(l => `touch-${l}`).join(" ")}`;
+      const color = TYPE_COLOR[e.type];
+      const focusClasses = [`ev-${i}`, ...lanes.map(l => `lane-${l}`)];
+      const info = {
+        title: e.name,
+        date: e.end != null ? fmtRange(e.start, e.end, e.approx) : fmtRange(e.year, null, e.approx),
+        meta: [TYPES.find(t => t.id === e.type).name, ...lanes.map(l => laneById[l].name)].join(" · "),
+        note: e.note,
+      };
+
+      // Connectors across to the kingdom lanes
+      if (lanes.length) {
+        const xs = lanes.map(l => laneX(L, l));
+        el("line", { x1: L.markX + 10, x2: L.lanesX, y1: y, y2: y, class: `${cls} conn-dotted` }, gConn);
+        el("line", { x1: L.lanesX, x2: Math.max(...xs), y1: y, y2: y, class: `${cls} conn`, style: `stroke:${color}` }, gConn);
+        if (e.flow) {
+          const xa = laneX(L, e.flow.from), xb = laneX(L, e.flow.to);
+          const dir = Math.sign(xb - xa);
+          el("line", {
+            x1: xa + (e.flow.both ? dir * 7 : 0), x2: xb - dir * 7, y1: y, y2: y,
+            class: `${cls} flow-arrow`, style: `stroke:${color}`,
+            "marker-end": `url(#arrow-${e.type})`,
+            "marker-start": e.flow.both ? `url(#arrow-${e.type})` : null,
+          }, gConn);
+        }
+        for (const l of lanes) {
+          el("circle", { cx: laneX(L, l), cy: y, r: 4.5, class: `${cls} lane-dot`, style: `fill:${laneById[l].color}` }, gDots);
+        }
+      }
+
+      // Marker (and reign bar for rulers with a range)
+      const mg = el("g", { class: cls }, gEvents);
+      if (e.end != null) {
+        const y2 = Y(e.end);
+        el("rect", { x: L.railX - 3, y, width: 6, height: Math.max(4, y2 - y), rx: 3, class: "reign-bar", style: `fill:${color}` }, mg);
+        el("line", { x1: L.railX, x2: L.markX - 5, y1: y, y2: y, class: "reign-link" }, mg);
+      }
+      drawMarker(mg, e.type, L.markX, y);
+      interactive(el("circle", { cx: L.markX, cy: y, r: 12, class: "marker-hit" }, mg), info, focusClasses);
+
+      // Label with collision avoidance (shift down if needed)
+      const dateStr = info.date;
+      const nameLines = wrap(e.name, L.labelMax, LABEL_FONT);
+      const last = nameLines[nameLines.length - 1];
+      const dateInline = textW(last, LABEL_FONT) + 8 + textW(dateStr, DATE_FONT) <= L.labelMax;
+      const lineCount = nameLines.length + (dateInline ? 0 : 1);
+      const h = lineCount * 16;
+      const natural = y - 10;
+      const top = Math.max(natural, lastBottom + 3);
+      lastBottom = top + h;
+
+      const lg = el("g", { class: `${cls} event-label` }, gLabels);
+      if (top - natural > 3) {
+        el("polyline", {
+          points: `${L.markX + 9},${y} ${L.labelX - 10},${top + 8} ${L.labelX - 4},${top + 8}`,
+          class: "leader",
+        }, lg);
+      }
+      const maxW = Math.max(...nameLines.map(s => textW(s, LABEL_FONT)), dateInline ? 0 : textW(dateStr, DATE_FONT));
+      el("rect", { x: L.labelX - 2, y: top, width: maxW + (dateInline ? textW(dateStr, DATE_FONT) + 12 : 6), height: h, class: "label-hit" }, lg);
+      const t = el("text", { x: L.labelX, y: top + 12 }, lg);
+      nameLines.forEach((s, k) => {
+        const ts = el("tspan", { x: L.labelX, dy: k === 0 ? 0 : 16 }, t);
+        ts.textContent = s;
+      });
+      const ds = el("tspan", dateInline ? { class: "date", dx: 8 } : { class: "date", x: L.labelX, dy: 16 }, t);
+      ds.textContent = dateStr;
+      interactive(lg, info, focusClasses);
+    }
+  }
+
+  function drawColumnHeads(L) {
+    cols.innerHTML = "";
+    cols.style.width = `${L.W}px`;
+    const head = (text, left, extra) => {
+      const d = document.createElement("div");
+      d.className = `col-head ${extra || ""}`;
+      d.style.left = `${left}px`;
+      d.textContent = text;
+      cols.appendChild(d);
+      return d;
+    };
+    head("Year", 0);
+    head("Events", L.markX - 12);
+    for (const l of LANES) {
+      const x = laneX(L, l.id);
+      const d = head("", 0, "lane-head");
+      const sw = document.createElement("span");
+      sw.className = "swatch";
+      sw.style.background = l.color;
+      const name = document.createElement("span");
+      name.textContent = L.laneW < 80 ? l.short : l.name;
+      d.append(sw, name);
+      d.style.width = `${L.laneW}px`;
+      d.style.left = `${x - L.laneW / 2}px`;
+      d.style.whiteSpace = "normal";
+    }
+  }
+
+  // ---- Controls ----------------------------------------------------------
+  function buildLegend() {
+    const box = document.getElementById("type-legend");
+    for (const t of TYPES) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "type-toggle";
+      b.setAttribute("aria-pressed", "true");
+      const s = el("svg", { width: 16, height: 16, viewBox: "0 0 16 16", "aria-hidden": "true" });
+      drawMarker(s, t.id, 8, 8.5);
+      const label = document.createElement("span");
+      label.className = "type-name";
+      label.textContent = t.name;
+      b.append(s, label);
+      b.addEventListener("click", ev => {
+        ev.stopPropagation();
+        const on = hiddenTypes.has(t.id);
+        if (on) hiddenTypes.delete(t.id); else hiddenTypes.add(t.id);
+        b.setAttribute("aria-pressed", String(on));
+        render();
+      });
+      box.appendChild(b);
+    }
+  }
+
+  function buildJump() {
+    const sel = document.getElementById("jump");
+    const first = document.createElement("option");
+    first.textContent = "Choose an era…";
+    first.value = "";
+    sel.appendChild(first);
+    ERAS.forEach((e, i) => {
+      const o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = `${e.name} (${fmtRange(e.start, e.end, false)})`;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", () => {
+      if (sel.value === "") return;
+      const era = ERAS[Number(sel.value)];
+      const barH = document.getElementById("lanebar").getBoundingClientRect().height;
+      const top = chart.getBoundingClientRect().top + window.scrollY + Y(era.start) - barH - 12;
+      window.scrollTo({ top, behavior: "smooth" });
+    });
+  }
+
+  // ---- Boot --------------------------------------------------------------
+  buildLegend();
+  buildJump();
+
+  let lastW = 0;
+  let timer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; render(); }
+    }, 120);
+  });
+
+  const start = () => { lastW = chart.clientWidth; render(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
