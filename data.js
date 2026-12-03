@@ -199,30 +199,33 @@ const STORIES = [
 
 // Text copied exactly from the initial hit list for the Gods.
 const GODS = [
-  { id: "north", name: "Twelth", title: "Goddess of Exile", faction: "Loyalist",
+  { id: "north", name: "Twelth", title: "Goddess of Exile", faction: "Loyalist", alignment: "Chaotic Neutral",
     text: [
       "specific God for northern islands, maybe loyalist brought initial settlers",
       "loyalist island founder is the Goddess of Exile, she took in the banished couple The Toreshas",
       "her name is twelth because she is the twelth child of (placeholder) and she was exiled because he wanted a boy for his twelth so she has a heart for exiled.",
       "she founded Avia the first country for 50 yrs then Toro came then the war",
     ] },
-  { id: "south", name: "[Note: name needed]", faction: "Unaligned",
-    text: "specific God for southern, unaligned" },
-  { id: "fake", name: "[Note: name needed]", faction: "[Note: faction needed]",
+  { id: "south", name: "The Pact of Whispers", title: "Warlock patron (not a god)", faction: "Unaligned", alignment: "True Neutral",
+    text: [
+      "specific God for southern, unaligned",
+      "not a God but the worship of the Pact of Whispers, this pact is warlock patron worshipped via ritual whispering who grants magical powers",
+    ] },
+  { id: "fake", name: "[Note: name needed]", faction: "[Note: faction needed]", alignment: "Lawful Neutral",
     text: "fake God of the islands that people worship but isn't real" },
-  { id: "cobris", name: "The Grim Three", faction: "Cobris",
+  { id: "cobris", name: "The Grim Three", faction: "Cobris", alignment: "Lawful Evil",
     text: [
       "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
       "they reside in the plane of dusk",
       "they are the founders of the Toro, it didn't exist before them",
     ],
     members: [
-      { name: "The Falcon", title: "god of the east trade wind" },
-      { name: "The Jackal", title: "Goddess of The Fishermen, the steady mast and the ocean grave" },
-      { name: "The Stonefish", title: "god of dusk" },
+      { name: "The Falcon", title: "god of the east trade wind", alignment: "Neutral Evil" },
+      { name: "The Jackal", title: "Goddess of The Fishermen, the steady mast and the ocean grave", alignment: "Lawful Neutral" },
+      { name: "The Stonefish", title: "god of dusk", alignment: "Chaotic Evil" },
     ],
   },
-  { id: "keeper", name: "[Note: name needed]", faction: "Loyalist",
+  { id: "keeper", name: "[Note: name needed]", faction: "Loyalist", alignment: "Lawful Good",
     text: "loyalist god who was a planar keeper for other loyalist gods, holiday home vibes" },
 ];
 

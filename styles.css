@@ -660,3 +660,5 @@ svg.focusing .event-label.active text { font-weight: 600; }
 .god-members li { margin: 2px 0; }
 .god-members li::marker { color: var(--accent); }
 .god-faction { margin: 0 0 2px; color: var(--gold); font: 600 11px/1.2 Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.god-alignment { margin: 4px 0 0; display: inline-block; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 999px; font-size: 12px; font-weight: 600; }
+.god-alignment-inline { color: var(--muted); font-size: 13px; }
