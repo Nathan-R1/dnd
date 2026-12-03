@@ -453,8 +453,18 @@
     }
   }
 
-  // Keep the column headings lined up when the chart scrolls sideways on narrow screens.
-  chart.addEventListener("scroll", () => { cols.style.transform = `translateX(${-chart.scrollLeft}px)`; }, { passive: true });
+  // On narrow screens the chart scrolls sideways. The column headings sit in their own
+  // scroll strip, kept in step with the chart whichever one is swiped.
+  const colsScroll = document.getElementById("lanebar-scroll");
+  let syncing = null;
+  const sync = (from, to) => () => {
+    if (syncing && syncing !== from) return;
+    syncing = from;
+    to.scrollLeft = from.scrollLeft;
+    requestAnimationFrame(() => { syncing = null; });
+  };
+  chart.addEventListener("scroll", sync(chart, colsScroll), { passive: true });
+  colsScroll.addEventListener("scroll", sync(colsScroll, chart), { passive: true });
 
   // ---- Controls ----------------------------------------------------------
   function buildLegend() {

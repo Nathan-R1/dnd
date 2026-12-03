@@ -65,7 +65,7 @@
 
 * { box-sizing: border-box; }
 
-html, body { margin: 0; }
+html, body { margin: 0; overflow-x: clip; }
 
 body {
   background: var(--bg);
@@ -213,7 +213,8 @@ h1 {
 }
 a.lane-head:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 a.lane-head:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
-.lanebar .wrap { overflow: hidden; }
+.lanebar-scroll { overflow-x: auto; scrollbar-width: none; }
+.lanebar-scroll::-webkit-scrollbar { display: none; }
 
 .lane-head .swatch {
   width: 12px;
