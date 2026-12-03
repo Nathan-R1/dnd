@@ -39,10 +39,16 @@ const PHASES = [
 const EVENTS = [
   { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "[Note: description needed.]" },
+  { year: 3, name: "Cobris wage war against Twelth", story: "cobris-war", type: "battle", lanes: [],
+    note: "Cobris wage war against Twelth. [Note: description needed.]" },
+  { year: 6, name: "Cobris found Toro", story: "cobris-found-toro", type: "political", lanes: ["toro"],
+    note: "they are the founders of the Toro, it didn't exist before them" },
   { year: 20, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
     note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants." },
   { year: 300, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
+  { year: 40, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
+    note: "then Toro and Avia fought. [Note: description needed.]" },
   { year: 100, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
   { year: 400, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
@@ -90,12 +96,30 @@ const STORIES = [
     note: "[Note: story text, steps and a date needed.]",
   },
   {
+    id: "cobris-war",
+    title: "Cobris wage war against Twelth",
+    paragraphs: ["Cobris wage war against Twelth."],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
+    id: "cobris-found-toro",
+    title: "Cobris found Toro",
+    paragraphs: ["they are the founders of the Toro, it didn't exist before them"],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
     id: "the-walk",
     title: "The walk",
     paragraphs: [
       "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
+    id: "toro-avia",
+    title: "Toro and Avia fought",
+    paragraphs: ["then Toro and Avia fought"],
+    note: "[Note: story text, steps and a date needed.]",
   },
   {
     id: "first-island",
@@ -153,13 +177,17 @@ const GODS = [
   { id: "fake", name: "[Note: name needed]",
     text: "fake God of the islands that people worship but isn't real" },
   { id: "cobris", name: "Cobris",
-    text: "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
+    text: [
+      "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
+      "they reside in the plane of dusk",
+      "they are the founders of the Toro, it didn't exist before them",
+    ],
     members: [
       { name: "The Falcon", title: "god of the east trade wind" },
       { name: "The Jackal", title: "Goddess of The Fishermen, the steady mast and the ocean grave" },
       { name: "The Stonefish", title: "god of dusk" },
     ],
-    note: "[Note: their planar domain needed.]" },
+  },
   { id: "keeper", name: "[Note: name needed]",
     text: "loyalist god who was a planar keeper for other loyalist gods, holiday home vibes" },
 ];
