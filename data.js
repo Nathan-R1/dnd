@@ -186,7 +186,7 @@ const GODS = [
     text: "specific God for southern, unaligned" },
   { id: "fake", name: "[Note: name needed]", faction: "[Note: faction needed]",
     text: "fake God of the islands that people worship but isn't real" },
-  { id: "cobris", name: "Cobris", faction: "Cobris",
+  { id: "cobris", name: "The Grim Three", faction: "Cobris",
     text: [
       "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
       "they reside in the plane of dusk",
