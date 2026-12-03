@@ -10,11 +10,12 @@
   --lapis: #1f4e8c;
   --red: #a3362a;
   --political: #2b2118;
-  --lane-zulu: #8b3a2b;
-  --lane-egypt: #c98a2b;
-  --lane-nubia: #2a7f76;
-  --lane-coll: #4f6a8a;
-  --lane-five: #74407f;
+  --lane-toro: #8b3a2b;
+  --lane-avia: #c98a2b;
+  --lane-torlius: #2a7f76;
+  --lane-rix: #4f6a8a;
+  --lane-hedria: #74407f;
+  --lane-intite: #5f8a3a;
   --shadow: 0 8px 24px rgba(43, 33, 24, 0.18);
   color-scheme: light;
 }
@@ -32,11 +33,12 @@
     --lapis: #7aa5e6;
     --red: #e7735f;
     --political: #f1e4c4;
-    --lane-zulu: #d0705a;
-    --lane-egypt: #e2a548;
-    --lane-nubia: #5fc0b4;
-    --lane-coll: #8fb0d6;
-    --lane-five: #b884c8;
+    --lane-toro: #d0705a;
+    --lane-avia: #e2a548;
+    --lane-torlius: #5fc0b4;
+    --lane-rix: #8fb0d6;
+    --lane-hedria: #b884c8;
+    --lane-intite: #8cbf63;
     --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
@@ -54,11 +56,12 @@
   --lapis: #7aa5e6;
   --red: #e7735f;
   --political: #f1e4c4;
-  --lane-zulu: #d0705a;
-  --lane-egypt: #e2a548;
-  --lane-nubia: #5fc0b4;
-  --lane-coll: #8fb0d6;
-  --lane-five: #b884c8;
+  --lane-toro: #d0705a;
+  --lane-avia: #e2a548;
+  --lane-torlius: #5fc0b4;
+  --lane-rix: #8fb0d6;
+  --lane-hedria: #b884c8;
+  --lane-intite: #8cbf63;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
@@ -143,12 +146,12 @@ h1 {
   font-size: 13px;
 }
 
-.key-bar { fill: var(--lane-egypt); }
-.key-bar-outline { stroke: var(--lane-zulu); stroke-width: 1; }
-.key-hatch-line { stroke: var(--lane-zulu); stroke-width: 2.5; }
-.key-flow { fill: none; stroke: var(--lane-nubia); stroke-width: 3; stroke-linecap: round; }
+.key-bar { fill: var(--lane-avia); }
+.key-bar-outline { stroke: var(--lane-toro); stroke-width: 1; }
+.key-hatch-line { stroke: var(--lane-toro); stroke-width: 2.5; }
+.key-flow { fill: none; stroke: var(--lane-torlius); stroke-width: 3; stroke-linecap: round; }
 .key-conn { stroke: var(--muted); stroke-width: 1.2; }
-.key-dot { fill: var(--lane-coll); }
+.key-dot { fill: var(--lane-rix); }
 
 /* Sticky lane header */
 .lanebar {
@@ -371,9 +374,9 @@ svg.focusing .event-label.active text { font-weight: 600; }
 }
 .lifelines-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 8px; }
 .lifelines-chart svg { display: block; }
-.key-life { stroke: var(--lane-egypt); stroke-width: 2; }
-.key-reign { fill: var(--lane-egypt); }
-.key-active { fill: var(--lane-egypt); }
+.key-life { stroke: var(--lane-avia); stroke-width: 2; }
+.key-reign { fill: var(--lane-avia); }
+.key-active { fill: var(--lane-avia); }
 .life-row { cursor: pointer; outline: none; }
 .row-hit { fill: transparent; }
 .life-row:hover .row-hit, .life-row:focus-visible .row-hit { fill: var(--band); }
@@ -599,6 +602,7 @@ svg.focusing .event-label.active text { font-weight: 600; }
   scroll-margin: 24px;
 }
 .country:target { box-shadow: 0 0 0 2px var(--accent); }
+.country-type { margin: 0 0 2px; color: var(--accent); font: 600 12px/1.2 Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .country h2 { margin: 0 0 8px; font: 700 24px/1.15 Cinzel, Georgia, serif; letter-spacing: 0.02em; }
 .country-desc { margin: 0 0 16px; max-width: 80ch; font-size: 15px; line-height: 1.6; }
 .country-grid {

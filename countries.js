@@ -46,6 +46,7 @@
     card.id = `c-${lane.id}`;
     card.style.setProperty("--accent", lane.color);
 
+    if (lane.type) card.appendChild(make("p", "country-type", lane.type));
     card.appendChild(make("h2", null, lane.name));
     card.appendChild(make("p", "country-desc", c.description || "[Note: description needed.]"));
 

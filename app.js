@@ -440,7 +440,7 @@
       const x = laneX(L, l.id);
       const d = head("", 0, "lane-head", "a");
       d.href = `countries.html#c-${l.id}`;
-      d.title = `${l.name}: see it on the Countries page`;
+      d.title = `${l.name}${l.type ? ` (${l.type})` : ""}: see it on the Countries page`;
       const sw = document.createElement("span");
       sw.className = "swatch";
       sw.style.background = l.color;

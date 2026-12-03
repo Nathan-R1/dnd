@@ -11,42 +11,45 @@ const SITE = {
 };
 
 const LANES = [
-  { id: "zulu",   name: "Zulu Kingdom",               short: "Zulu",       color: "var(--lane-zulu)" },
-  { id: "egypt",  name: "Egyptian Kingdom",           short: "Egyptian",   color: "var(--lane-egypt)" },
-  { id: "nubia",  name: "Nubian Kingom",              short: "Nubian",     color: "var(--lane-nubia)" },
-  { id: "coll",   name: "The Nation State Collective", short: "Collective", color: "var(--lane-coll)" },
-  { id: "five",   name: "Kingdom V",                  short: "V",          color: "var(--lane-five)" },
+  { id: "toro",    name: "Toro",            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
+  { id: "torlius", name: "Torlius",         type: "Democracy",         short: "Torlius", color: "var(--lane-torlius)" },
+  { id: "avia",    name: "Avia",            type: "Monarchy",          short: "Avia",    color: "var(--lane-avia)" },
+  { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
+  { id: "hedria",  name: "State of Hedria", type: "Monarchy",          short: "Hedria",  color: "var(--lane-hedria)" },
+  { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
 ];
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
-  { lane: "zulu", name: "Zulu Kingdom", start: 1, end: 1200,
+  { lane: "toro", name: "Toro", start: 1, end: 1200,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Zulu did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Zulu occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Zulu consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
-  { lane: "egypt", name: "Egyptian Kingdom", start: 1, end: 1200,
+  { lane: "avia", name: "Avia", start: 1, end: 1200,
     note: "Perhaps the contrast to the zoo Egyptians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Egyptians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
-  { lane: "nubia", name: "Nubian Kingom", start: 1, end: 1200,
+  { lane: "torlius", name: "Torlius", start: 1, end: 1200,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
-  { lane: "coll", name: "The Nation State Collective", start: 1, end: 1200,
+  { lane: "rix", name: "Rix Collective", start: 1, end: 1200,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Egyptian kingdom began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
-  { lane: "five", name: "Kingdom V", start: 1, end: 1200,
-    note: "[Note: name, description and dates needed.]" },
+  { lane: "hedria", name: "State of Hedria", start: 1, end: 1200,
+    note: "[Note: description and dates needed.]" },
+  { lane: "intite", name: "Intite Empire", start: 1, end: 1200,
+    note: "[Note: description and dates needed.]" },
 ];
 
 // type: construction | ruler | battle | political. All years are placeholders.
 const EVENTS = [
-  { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
+  { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "[Note: description needed.]" },
-  { year: 20, name: "The walk", story: "the-walk", type: "political", lanes: ["zulu"],
+  { year: 20, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
     note: "The Zulu claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants." },
-  { year: 300, name: "The great event", story: "great-event", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
+  { year: 300, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
-  { year: 100, name: "The first island is built", story: "first-island", type: "construction", lanes: ["egypt"],
+  { year: 100, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Egyptian Kingdom this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
-  { year: 400, name: "The great union", story: "great-union", type: "political", lanes: ["coll"],
+  { year: 400, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
     note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the collective." },
-  { year: 450, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["coll"],
+  { year: 450, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
     note: "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power." },
-  { year: 500, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["zulu", "nubia"], flow: { from: "zulu", to: "nubia" },
+  { year: 500, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["toro", "torlius"], flow: { from: "toro", to: "torlius" },
     note: "The Zulu kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Nubian falls. More than 100000 Nubian warriors and 500 ships are sunk by under 1000 Zulu strike craft. After this, no one fights the Zulu for 100 yrs. Magic of the water becomes a secret dark art." },
 ];
 
@@ -60,15 +63,15 @@ const ERAS = [
   { name: "Phase 4 the second conquerors", start: 900, end: 1200 },
 ];
 
-// All years are placeholders. [Note: notable people needed for the Zulu Kingdom, Egyptian Kingdom and Kingdom V.]
+// All years are placeholders. [Note: notable people needed for Toro, Avia, State of Hedria and Intite Empire.]
 const PEOPLE = [
-  { id: "norhuba", name: "Norhuba", role: "Nubian Kingom", lane: "nubia", active: 50,
+  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 50,
     bio: "she was just a random woman but her body was found petrified in a formerly volcanic island and those who found her named her a God and built a temple around her encased form.",
     deed: "The legends say has a human form where she comes and is the guiding light for ships and she calms storms." },
-  { id: "norhub", name: "Norhub", role: "Nubian Kingom", lane: "nubia", active: 350,
+  { id: "norhub", name: "Norhub", role: "Torlius", lane: "torlius", active: 350,
     bio: "a famous ship captain who's writing is almost all attributed to Norhuba.",
     deed: "He was the discovered of (place) and won the battle of (battle)." },
-  { id: "bashteth", name: "Bashteth", role: "The Nation State Collective", lane: "coll", active: 400,
+  { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 400,
     bio: "Great matron who united the kingdoms.",
     deed: "She is also credited with finding the \"island of salt\"." },
 ];
@@ -153,31 +156,35 @@ const GODS = [
 // Notable people and historical events are not listed here: the Countries page
 // pulls them from PEOPLE and EVENTS by lane.
 const COUNTRIES = [
-  { lane: "zulu",
+  { lane: "toro",
     description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Zulu did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
     cultural: [],
     facts: [
       { name: "Planar Portals", text: "the Zulu occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Zulu consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
-  { lane: "egypt",
+  { lane: "avia",
     description: "Perhaps the contrast to the zoo Egyptians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
       { name: "the royal curse", text: "something about the genetics or environment means 5% or Egyptians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
       { name: "Balloons", text: "[Note: more text needed.]" },
     ],
     facts: [] },
-  { lane: "nubia",
+  { lane: "torlius",
     description: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba.",
     cultural: [],
     facts: [] },
-  { lane: "coll",
+  { lane: "rix",
     description: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Egyptian kingdom began to encroach the great union brought the 6 largest states together under one leader.",
     cultural: [
       { name: "Matriarchal", text: "" },
     ],
     facts: [] },
-  { lane: "five",
-    description: "[Note: name and description needed.]",
+  { lane: "hedria",
+    description: "[Note: description needed.]",
+    cultural: [],
+    facts: [] },
+  { lane: "intite",
+    description: "[Note: description needed.]",
     cultural: [],
     facts: [] },
 ];

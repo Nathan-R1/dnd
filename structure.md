@@ -146,7 +146,7 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 ## Countries page (`countries.html`, `countries.js`)
 
 - The standard frame and masthead, then one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
-- Each panel has the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Historical events**, **Cultural notes** and **Unique facts**.
+- Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Historical events**, **Cultural notes** and **Unique facts**.
 - Notable people come from `PEOPLE` and historical events from `EVENTS` with that lane, sorted by year. People link to their card on the People page. The other parts and the description come from `COUNTRIES`.
 - An empty part shows a muted `[Note: … needed.]`.
 
@@ -162,7 +162,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | Global | Shape |
 |---|---|
 | `SITE` | `{ name, calendar: { after, before, zero }, timeline: { start, end, break, pxEarly, pxMain, major, minor } }`. `zero` labels the axis at year 0. `start` must be a multiple of `minor` |
-| `LANES` | `{ id, name, short, color }`. `color` is a `var(--lane-…)` token |
+| `LANES` | `{ id, name, type?, short, color }`. `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, story?, note }`. `story` is an id in `STORIES`; every event should have one |
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
