@@ -68,6 +68,26 @@ const PHASES = [
     note: "isolationist kingdom in southern west islands, migrated from west in 1350 and runs their kingdom there for 200 years" },
   { lane: "intite", name: "Intite Empire", start: 2150, end: 3520,
     note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
+
+  // Minor countries (not drawn on the timeline; used by the Countries map at a given year)
+  { lane: "pch", name: "Placeholder H", start: 1650, end: 3520,
+    note: "Appears 1600 under Hedria rule; splits off 1650." },
+  { lane: "pci", name: "Placeholder I", start: 1675, end: 3520,
+    note: "Appears 1625 under Hedria rule; splits off 1675." },
+  { lane: "pca", name: "Placeholder A", start: 1700, end: 3520,
+    note: "Appears 1650 under Hedria rule; splits off 1700." },
+  { lane: "pcb", name: "Placeholder B", start: 1725, end: 3520,
+    note: "Appears 1675 under Hedria rule; splits off 1725." },
+  { lane: "pcc", name: "Placeholder C", start: 1750, end: 3520,
+    note: "Appears 1700 under Hedria rule; splits off 1750." },
+  { lane: "pcd", name: "Placeholder D", start: 1775, end: 3520,
+    note: "Appears 1725 under Hedria rule; splits off 1775." },
+  { lane: "pcj", name: "Placeholder J", start: 1750, end: 3520,
+    note: "Appears 1750." },
+  { lane: "pck", name: "Placeholder K", start: 1775, end: 3520,
+    note: "Appears 1775." },
+  { lane: "ion", name: "Ion Annex", start: 3000, end: 3520,
+    note: "Ruled by Torlius until 2000, then a break until the annex in 3000." },
 ];
 
 // type: construction | ruler | battle | political. All years are placeholders.
@@ -134,6 +154,21 @@ const CONTROL = [
   { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
   { lane: "pcf", start: 900, end: 2600, by: "toro", absorbed: true },   // just Toro until the split
   { lane: "pcg", start: 900, end: 2600, by: "toro", absorbed: true },
+  { lane: "pch", start: 900, end: 1600, by: "hedria", absorbed: true },   // H: part of Hedria until it appears
+  { lane: "pch", start: 1600, end: 1650, by: "hedria", as: "Hedria rule" },
+  { lane: "pci", start: 900, end: 1625, by: "hedria", absorbed: true },   // I: part of Hedria until it appears
+  { lane: "pci", start: 1625, end: 1675, by: "hedria", as: "Hedria rule" },
+  { lane: "pca", start: 900, end: 1650, by: "hedria", absorbed: true },   // A: part of Hedria until it appears
+  { lane: "pca", start: 1650, end: 1700, by: "hedria", as: "Hedria rule" },
+  { lane: "pcb", start: 900, end: 1675, by: "hedria", absorbed: true },   // B: part of Hedria until it appears
+  { lane: "pcb", start: 1675, end: 1725, by: "hedria", as: "Hedria rule" },
+  { lane: "pcc", start: 900, end: 1700, by: "hedria", absorbed: true },   // C: part of Hedria until it appears
+  { lane: "pcc", start: 1700, end: 1750, by: "hedria", as: "Hedria rule" },
+  { lane: "pcd", start: 900, end: 1725, by: "rix", absorbed: true },   // D: part of Rix until it appears
+  { lane: "pcd", start: 1725, end: 1775, by: "hedria", as: "Hedria rule" },
+  { lane: "pcj", start: 900, end: 1750, by: "toro", absorbed: true },   // J: part of Toro until it appears
+  { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
+  { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
 ];
 
 const FLOWS = [
