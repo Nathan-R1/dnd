@@ -52,8 +52,8 @@ const EVENTS = [
     note: "she founded Avia the first country for 50 yrs then Toro came then the war" },
   { start: 1309, end: 1311, name: "Cobris wage war against Twelth", story: "cobris-war", type: "battle", lanes: ["toro", "avia"],
     note: "Cobris wage war against Twelth. [Note: description needed.]" },
-  { year: 1257, name: "Cobris found Toro", story: "cobris-found-toro", type: "political", lanes: ["toro"],
-    note: "they are the founders of the Toro, it didn't exist before them" },
+  { year: 1257, name: "Toro founded", story: "cobris-found-toro", type: "political", lanes: ["toro"],
+    note: "they are the founders of the Toro, it didn't exist before them. It was the Grim Three of the Cobris." },
   { year: 1259, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
     note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants. the walk is where Toro came from, they walked from the plane of dusk." },
   { year: 1554, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
@@ -123,8 +123,8 @@ const STORIES = [
   },
   {
     id: "cobris-found-toro",
-    title: "Cobris found Toro",
-    paragraphs: ["they are the founders of the Toro, it didn't exist before them"],
+    title: "Toro founded",
+    paragraphs: ["they are the founders of the Toro, it didn't exist before them", "It was the Grim Three of the Cobris."],
     note: "[Note: story text, steps and a date needed.]",
   },
   {
