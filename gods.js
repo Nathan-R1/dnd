@@ -39,4 +39,24 @@
     if (g.note) card.appendChild(make("p", "card-role", g.note));
     box.appendChild(card);
   });
+  // Pantheons: one section per faction, titled with the faction name.
+  const pantheons = document.getElementById("pantheons");
+  for (const p of (typeof PANTHEONS !== "undefined" ? PANTHEONS : [])) {
+    const sec = make("section", "pantheon");
+    sec.id = `f-${p.id}`;
+    sec.setAttribute("aria-label", p.name);
+    sec.appendChild(make("h2", "pantheon-title", p.name));
+    if (p.description) sec.appendChild(make("p", "pantheon-desc", p.description));
+    const grid = make("div", "cards pantheon-cards");
+    for (const g of p.gods) {
+      const card = make("article", "card card-compact");
+      card.style.setProperty("--accent", "var(--gold)");
+      card.appendChild(make("h3", null, g.name));
+      if (g.title) card.appendChild(make("p", "card-role", g.title));
+      if (g.alignment) card.appendChild(make("p", "god-alignment", g.alignment));
+      grid.appendChild(card);
+    }
+    sec.appendChild(grid);
+    pantheons.appendChild(sec);
+  }
 })();

@@ -157,6 +157,8 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 - The standard frame and masthead, then a grid of cards in `GODS` order, using the same card styles as the People page with a gold accent.
 - Each card has a number, the god's `faction` (Loyalist, Cobris or Unaligned; small uppercase gold), the god's name (display serif) with their `title` underneath (muted), their D&D `alignment` as a small pill, a bulleted list of `members` for a group of gods, the god's description, and an optional muted note.
 
+- Below the cards, one section per entry in `PANTHEONS`, titled with the pantheon (faction) name in the display serif, then its optional description, then a grid of compact cards (name, title, optional alignment).
+
 ## Data contract (`data.js`)
 
 Years are signed integers in the setting's own calendar: negative is before year 1 and positive is after it, with suffixes from `SITE.calendar`. There is no year 0. Set `approx: true` to add a "c." prefix.
@@ -172,6 +174,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
 | `COUNTRIES` | `{ lane, description, cultural: [{ name, text }], facts: [{ name, text }] }`. `lane` is an id in `LANES` |
 | `GODS` | `{ id, name, faction?, title?, alignment?, members?: [{ name, title?, alignment? }], text: string \| [string], note? }`. Each string in `text` is a paragraph |
+| `PANTHEONS` | `{ id, name, description?, gods: [{ name, title?, alignment? }] }`. `name` is the faction |
 | `STORIES` | `{ id, person?, kicker?, title, dek?, caption?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |
 
 `type` is one of `construction`, `ruler`, `battle` or `political`. Every lane id used anywhere must exist in `LANES`.

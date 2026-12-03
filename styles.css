@@ -662,3 +662,13 @@ svg.focusing .event-label.active text { font-weight: 600; }
 .god-faction { margin: 0 0 2px; color: var(--gold); font: 600 11px/1.2 Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .god-alignment { margin: 4px 0 0; display: inline-block; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 999px; font-size: 12px; font-weight: 600; }
 .god-alignment-inline { color: var(--muted); font-size: 13px; }
+
+/* Gods page: pantheons */
+.pantheon { margin: 40px 0 8px; }
+.pantheon-title { margin: 0; font: 700 28px/1.15 Cinzel, Georgia, serif; letter-spacing: 0.02em; }
+.pantheon-desc { margin: 6px 0 0; color: var(--muted); }
+.pantheon-cards { margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.card-compact { gap: 4px; padding: 14px 16px; }
+.card-compact h3 { margin: 0; font: 700 18px/1.2 Cinzel, Georgia, serif; letter-spacing: 0.02em; }
+.card-compact .card-role { margin: 0; }
+.card-compact .god-alignment { align-self: flex-start; }

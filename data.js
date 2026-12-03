@@ -211,7 +211,7 @@ const GODS = [
       "specific God for southern, unaligned",
       "not a God but the worship of the Pact of Whispers, this pact is warlock patron worshipped via ritual whispering who grants magical powers",
     ] },
-  { id: "fake", name: "[Note: name needed]", faction: "[Note: faction needed]", alignment: "Lawful Neutral",
+  { id: "fake", name: "Norhuba", title: "Goddess of Storms", alignment: "Lawful Neutral",
     text: "fake God of the islands that people worship but isn't real" },
   { id: "cobris", name: "The Grim Three", faction: "Cobris", alignment: "Lawful Evil",
     text: [
@@ -264,4 +264,33 @@ const COUNTRIES = [
     description: "[Note: description needed.]",
     cultural: [],
     facts: [] },
+];
+
+// Pantheons listed at the bottom of the Gods page. Each pantheon's name is its faction.
+// Text copied exactly from the setting notes.
+const PANTHEONS = [
+  { id: "larencourt", name: "The Larencourt",
+    description: "A pantheon concentrated around Larenshire",
+    gods: [
+      { name: "Kirarin", title: "Goddess Patron of Elves and wolves" },
+      { name: "Elyir", title: "God Patron of Dwarves and Silver" },
+      { name: "Varus", title: "God Patron of Humans and Beer" },
+      { name: "Laren", title: "Patron of Larenshire" },
+      { name: "Veilan", title: "God of divination" },
+      { name: "Calio", title: "Goddess of Illusion" },
+      { name: "Leodara", title: "Goddess of Alchemy" },
+      { name: "Galika", title: "God of Charity" },
+      { name: "Andius", title: "Goddess of Luck" },
+      { name: "Thlodius", title: "God of Wind" },
+      { name: "Jani", title: "Patron of Halflings and god of messengers" },
+      { name: "Diast", title: "God of fire" },
+    ] },
+  { id: "first-five", name: "The First Five",
+    gods: [
+      { name: "Zonoz", title: "The Sun god" },
+      { name: "Erie", title: "The moon god" },
+      { name: "Sedlo", title: "The bell god" },
+      { name: "Iris", title: "The elder twin" },
+      { name: "Ithys", title: "The younger twin" },
+    ] },
 ];
