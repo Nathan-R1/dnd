@@ -70,18 +70,18 @@ const PHASES = [
     note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
 
   // Minor countries (not drawn on the timeline; used by the Countries map at a given year)
-  { lane: "pch", name: "Placeholder H", start: 1650, end: 3520,
-    note: "Appears 1600 under Hedria rule; splits off 1650." },
-  { lane: "pci", name: "Placeholder I", start: 1675, end: 3520,
-    note: "Appears 1625 under Hedria rule; splits off 1675." },
-  { lane: "pca", name: "Placeholder A", start: 1700, end: 3520,
-    note: "Appears 1650 under Hedria rule; splits off 1700." },
-  { lane: "pcb", name: "Placeholder B", start: 1725, end: 3520,
-    note: "Appears 1675 under Hedria rule; splits off 1725." },
-  { lane: "pcc", name: "Placeholder C", start: 1750, end: 3520,
-    note: "Appears 1700 under Hedria rule; splits off 1750." },
-  { lane: "pcd", name: "Placeholder D", start: 1775, end: 3520,
-    note: "Appears 1725 under Hedria rule; splits off 1775." },
+  { lane: "pch", name: "Placeholder H", start: 1755, end: 3520,
+    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1755." },
+  { lane: "pci", name: "Placeholder I", start: 1762, end: 3520,
+    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1762." },
+  { lane: "pca", name: "Placeholder A", start: 1770, end: 3520,
+    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1770." },
+  { lane: "pcb", name: "Placeholder B", start: 1778, end: 3520,
+    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1778." },
+  { lane: "pcc", name: "Placeholder C", start: 1786, end: 3520,
+    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1786." },
+  { lane: "pcd", name: "Placeholder D", start: 1794, end: 3520,
+    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1794." },
   { lane: "pcj", name: "Placeholder J", start: 1750, end: 3520,
     note: "Appears 1750." },
   { lane: "pck", name: "Placeholder K", start: 1775, end: 3520,
@@ -116,6 +116,8 @@ const EVENTS = [
     note: "Norhuba's tomb is found by pioneers and this is the start of the country of Torlius" },
   { year: 1432, name: "Avia back on its own under Osris the Terrible", story: "osris", type: "ruler", lanes: ["avia"],
     note: "after Toro and Avia fought Toro rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
+  { year: 1750, name: "Hedria takes the placeholders back", story: "hedria-takes-back", type: "political", lanes: ["hedria", "torlius"],
+    note: "Hedria owns them again by 1750 and then the break offs begin up until 1800" },
   { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
     note: "avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs" },
   { year: 1350, name: "Intite migrate from the west", story: "intite-migration", type: "political", lanes: ["intite"],
@@ -128,6 +130,8 @@ const EVENTS = [
     note: "after Osris Avia becomes religious monarchy around 1600. religious is Torlius's doing" },
   { year: 1550, approx: true, name: "First monument island built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
+  { year: 1605, name: "Torlius takes the placeholders from Hedria", story: "torlius-takes-placeholders", type: "battle", lanes: ["torlius", "hedria"], flow: { from: "torlius", to: "hedria" },
+    note: "Torlius takes from Hedria all the placeholders right before the collective forms" },
   { year: 1609, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
     note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective. the great union is the start of Rix Collective" },
   { year: 1704, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
@@ -156,18 +160,24 @@ const CONTROL = [
   { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
   { lane: "pcf", start: 900, end: 2600, by: "toro", absorbed: true },   // just Toro until the split
   { lane: "pcg", start: 900, end: 2600, by: "toro", absorbed: true },
-  { lane: "pch", start: 900, end: 1600, by: "hedria", absorbed: true },   // H: part of Hedria until it appears
-  { lane: "pch", start: 1600, end: 1650, by: "hedria", as: "Hedria rule" },
-  { lane: "pci", start: 900, end: 1625, by: "hedria", absorbed: true },   // I: part of Hedria until it appears
-  { lane: "pci", start: 1625, end: 1675, by: "hedria", as: "Hedria rule" },
-  { lane: "pca", start: 900, end: 1650, by: "hedria", absorbed: true },   // A: part of Hedria until it appears
-  { lane: "pca", start: 1650, end: 1700, by: "hedria", as: "Hedria rule" },
-  { lane: "pcb", start: 900, end: 1675, by: "hedria", absorbed: true },   // B: part of Hedria until it appears
-  { lane: "pcb", start: 1675, end: 1725, by: "hedria", as: "Hedria rule" },
-  { lane: "pcc", start: 900, end: 1700, by: "hedria", absorbed: true },   // C: part of Hedria until it appears
-  { lane: "pcc", start: 1700, end: 1750, by: "hedria", as: "Hedria rule" },
-  { lane: "pcd", start: 900, end: 1725, by: "rix", absorbed: true },   // D: part of Rix until it appears
-  { lane: "pcd", start: 1725, end: 1775, by: "hedria", as: "Hedria rule" },
+  { lane: "pch", start: 900, end: 1605, by: "hedria", absorbed: true },    // H: part of Hedria
+  { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pch", start: 1750, end: 1755, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1755
+  { lane: "pci", start: 900, end: 1605, by: "hedria", absorbed: true },    // I: part of Hedria
+  { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pci", start: 1750, end: 1762, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1762
+  { lane: "pca", start: 900, end: 1605, by: "hedria", absorbed: true },    // A: part of Hedria
+  { lane: "pca", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pca", start: 1750, end: 1770, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1770
+  { lane: "pcb", start: 900, end: 1605, by: "hedria", absorbed: true },    // B: part of Hedria
+  { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pcb", start: 1750, end: 1778, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1778
+  { lane: "pcc", start: 900, end: 1605, by: "hedria", absorbed: true },    // C: part of Hedria
+  { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pcc", start: 1750, end: 1786, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1786
+  { lane: "pcd", start: 900, end: 1605, by: "hedria", absorbed: true },    // D: part of Hedria
+  { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pcd", start: 1750, end: 1794, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1794
   { lane: "pcj", start: 900, end: 1750, by: "toro", absorbed: true },   // J: part of Toro until it appears
   { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
@@ -321,6 +331,12 @@ const STORIES = [
     note: "[Note: story text and steps needed.]",
   },
   {
+    id: "torlius-takes-placeholders",
+    title: "Torlius takes the placeholders from Hedria",
+    paragraphs: ["Torlius takes from Hedria all the placeholders right before the collective forms"],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
     id: "great-union",
     person: "bashteth",
     title: "The great union",
@@ -337,6 +353,12 @@ const STORIES = [
       "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
+    id: "hedria-takes-back",
+    title: "Hedria takes the placeholders back",
+    paragraphs: ["Hedria owns them again by 1750 and then the break offs begin up until 1800"],
+    note: "[Note: story text and steps needed.]",
   },
   {
     id: "water-benders",
