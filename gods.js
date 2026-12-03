@@ -18,6 +18,7 @@
     const head = make("div", "card-head");
     const titles = make("div");
     titles.appendChild(make("h2", null, g.name));
+    if (g.title) titles.appendChild(make("p", "card-role", g.title));
     head.append(make("span", "card-num", String(i + 1).padStart(2, "0")), titles);
 
     card.appendChild(head);
