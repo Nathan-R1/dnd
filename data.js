@@ -21,33 +21,35 @@ const LANES = [
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
-  { lane: "toro", name: "Toro", start: 1, end: 1200,
+  { lane: "toro", name: "Toro", start: 50, end: 1200,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Avia", start: 1, end: 1200,
     note: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
-  { lane: "torlius", name: "Torlius", start: 1, end: 1200,
+  { lane: "torlius", name: "Torlius", start: 60, end: 1200,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
-  { lane: "rix", name: "Rix Collective", start: 1, end: 1200,
+  { lane: "rix", name: "Rix Collective", start: 60, end: 1200,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
-  { lane: "hedria", name: "State of Hedria", start: 1, end: 1200,
+  { lane: "hedria", name: "State of Hedria", start: 60, end: 1200,
     note: "[Note: description and dates needed.]" },
-  { lane: "intite", name: "Intite Empire", start: 1, end: 1200,
+  { lane: "intite", name: "Intite Empire", start: 60, end: 1200,
     note: "[Note: description and dates needed.]" },
 ];
 
 // type: construction | ruler | battle | political. All years are placeholders.
 const EVENTS = [
-  { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
+  { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: [],
     note: "[Note: description needed.]" },
-  { year: 3, name: "Cobris wage war against Twelth", story: "cobris-war", type: "battle", lanes: [],
+  { year: 1, name: "Twelth founds Avia", story: "twelth-founds-avia", type: "political", lanes: ["avia"],
+    note: "she founded Avia the first country for 50 yrs then Toro came then the war" },
+  { year: 55, name: "Cobris wage war against Twelth", story: "cobris-war", type: "battle", lanes: ["toro", "avia"],
     note: "Cobris wage war against Twelth. [Note: description needed.]" },
-  { year: 6, name: "Cobris found Toro", story: "cobris-found-toro", type: "political", lanes: ["toro"],
+  { year: 48, name: "Cobris found Toro", story: "cobris-found-toro", type: "political", lanes: ["toro"],
     note: "they are the founders of the Toro, it didn't exist before them" },
-  { year: 20, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
-    note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants." },
+  { year: 50, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
+    note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants. the walk is where Toro came from, they walked from the plane of dusk." },
   { year: 300, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
-  { year: 40, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
+  { year: 58, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
     note: "then Toro and Avia fought. [Note: description needed.]" },
   { year: 100, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
@@ -96,6 +98,12 @@ const STORIES = [
     note: "[Note: story text, steps and a date needed.]",
   },
   {
+    id: "twelth-founds-avia",
+    title: "Twelth founds Avia",
+    paragraphs: ["she founded Avia the first country for 50 yrs then Toro came then the war"],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
     id: "cobris-war",
     title: "Cobris wage war against Twelth",
     paragraphs: ["Cobris wage war against Twelth."],
@@ -112,6 +120,7 @@ const STORIES = [
     title: "The walk",
     paragraphs: [
       "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
+      "the walk is where Toro came from, they walked from the plane of dusk",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
@@ -166,17 +175,18 @@ const STORIES = [
 
 // Text copied exactly from the initial hit list for the Gods.
 const GODS = [
-  { id: "north", name: "Twelth", title: "Goddess of Exile",
+  { id: "north", name: "Twelth", title: "Goddess of Exile", faction: "Loyalist",
     text: [
       "specific God for northern islands, maybe loyalist brought initial settlers",
       "loyalist island founder is the Goddess of Exile, she took in the banished couple The Toreshas",
       "her name is twelth because she is the twelth child of (placeholder) and she was exiled because he wanted a boy for his twelth so she has a heart for exiled.",
+      "she founded Avia the first country for 50 yrs then Toro came then the war",
     ] },
-  { id: "south", name: "[Note: name needed]",
+  { id: "south", name: "[Note: name needed]", faction: "Unaligned",
     text: "specific God for southern, unaligned" },
-  { id: "fake", name: "[Note: name needed]",
+  { id: "fake", name: "[Note: name needed]", faction: "[Note: faction needed]",
     text: "fake God of the islands that people worship but isn't real" },
-  { id: "cobris", name: "Cobris",
+  { id: "cobris", name: "Cobris", faction: "Cobris",
     text: [
       "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
       "they reside in the plane of dusk",
@@ -188,7 +198,7 @@ const GODS = [
       { name: "The Stonefish", title: "god of dusk" },
     ],
   },
-  { id: "keeper", name: "[Note: name needed]",
+  { id: "keeper", name: "[Note: name needed]", faction: "Loyalist",
     text: "loyalist god who was a planar keeper for other loyalist gods, holiday home vibes" },
 ];
 
