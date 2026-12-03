@@ -120,6 +120,15 @@ const STORIES = [
     note: "[Note: story text, steps and a date needed.]",
   },
   {
+    id: "the-walk",
+    title: "The walk",
+    paragraphs: [
+      "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
+      "the walk is where Toro came from, they walked from the plane of dusk",
+    ],
+    note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
     id: "colite",
     title: "The Colite",
     paragraphs: ["Ascension of the god of writing."],
@@ -138,15 +147,6 @@ const STORIES = [
       "After which gods leave the islands and go loose and not really interacting.",
     ],
     note: "[Note: story text, steps and a date needed.]",
-  },
-  {
-    id: "the-walk",
-    title: "The walk",
-    paragraphs: [
-      "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
-      "the walk is where Toro came from, they walked from the plane of dusk",
-    ],
-    note: "[Note: two more paragraphs, steps and a date needed.]",
   },
   {
     id: "cobris-war",
