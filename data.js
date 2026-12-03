@@ -256,7 +256,9 @@ const COUNTRIES = [
     facts: [] },
   { lane: "torlius",
     description: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba.",
-    cultural: [],
+    cultural: [
+      { name: "Tortle folk", text: "Tortle folk are high population" },
+    ],
     facts: [] },
   { lane: "rix",
     description: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader.",
