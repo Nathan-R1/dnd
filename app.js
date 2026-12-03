@@ -101,16 +101,26 @@
   const tip = document.getElementById("tip");
   let svgRoot = null;
 
+  // The tip follows the pointer while hovering. Moving the pointer into it, or
+  // clicking a mark, holds it in place so its Details link can be clicked.
+  const tipLink = tip.querySelector(".tip-link");
+  let held = false, hideTimer = 0;
+
   function showTip(info, ev) {
+    clearTimeout(hideTimer);
+    held = false;
+    tip.classList.remove("held");
     tip.querySelector(".tip-title").textContent = info.title;
     tip.querySelector(".tip-date").textContent = info.date || "";
     tip.querySelector(".tip-meta").textContent = info.meta || "";
     tip.querySelector(".tip-note").textContent = info.note || "";
+    tipLink.hidden = !info.href;
+    if (info.href) tipLink.href = info.href; else tipLink.removeAttribute("href");
     tip.hidden = false;
     moveTip(ev);
   }
   function moveTip(ev) {
-    if (tip.hidden) return;
+    if (tip.hidden || held) return;
     const pad = 14;
     const r = tip.getBoundingClientRect();
     let x = ev.clientX + pad;
@@ -120,7 +130,11 @@
     tip.style.left = `${Math.max(8, x)}px`;
     tip.style.top = `${Math.max(8, y)}px`;
   }
-  function hideTip() { tip.hidden = true; }
+  function hideTip() { clearTimeout(hideTimer); held = false; tip.classList.remove("held"); tip.hidden = true; }
+  function hold() { clearTimeout(hideTimer); held = true; tip.classList.add("held"); }
+  tip.addEventListener("mouseenter", hold);
+  tip.addEventListener("mouseleave", () => { hideTip(); unfocus(); });
+  tip.addEventListener("click", ev => ev.stopPropagation());
 
   function focus(classes) {
     if (!svgRoot) return;
@@ -138,8 +152,17 @@
   function interactive(node, info, classes) {
     node.addEventListener("mouseenter", ev => { showTip(info, ev); focus(classes); });
     node.addEventListener("mousemove", moveTip);
-    node.addEventListener("mouseleave", () => { hideTip(); unfocus(); });
-    node.addEventListener("click", ev => { ev.stopPropagation(); showTip(info, ev); focus(classes); });
+    node.addEventListener("mouseleave", () => {
+      if (held) return;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { hideTip(); unfocus(); }, info.href ? 400 : 0);
+    });
+    node.addEventListener("click", ev => {
+      ev.stopPropagation();
+      showTip(info, ev);
+      focus(classes);
+      if (info.href) hold();
+    });
   }
   document.addEventListener("click", () => { hideTip(); unfocus(); });
   window.addEventListener("scroll", hideTip, { passive: true });
@@ -336,6 +359,7 @@
         date: e.end != null ? fmtRange(e.start, e.end, e.approx) : fmtRange(e.year, null, e.approx),
         meta: [TYPES.find(t => t.id === e.type).name, ...lanes.map(l => laneById[l].name)].join(" · "),
         note: e.note,
+        href: e.story ? `story.html?story=${encodeURIComponent(e.story)}` : null,
       };
 
       // Connectors across to the kingdom lanes

@@ -34,19 +34,19 @@ const PHASES = [
 
 // type: construction | ruler | battle | political. All years are placeholders.
 const EVENTS = [
-  { year: 1, name: "Gods founding the islands", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
+  { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
     note: "[Note: description needed.]" },
-  { year: 20, name: "The walk", type: "political", lanes: ["zulu"],
+  { year: 20, name: "The walk", story: "the-walk", type: "political", lanes: ["zulu"],
     note: "The Zulu claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants." },
-  { year: 300, name: "The great event", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
+  { year: 300, name: "The great event", story: "great-event", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
-  { year: 100, name: "The first island is built", type: "construction", lanes: ["egypt"],
+  { year: 100, name: "The first island is built", story: "first-island", type: "construction", lanes: ["egypt"],
     note: "In insert date the first island was completed by the Egyptian Kingdom this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
-  { year: 400, name: "The great union", type: "political", lanes: ["coll"],
+  { year: 400, name: "The great union", story: "great-union", type: "political", lanes: ["coll"],
     note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the collective." },
-  { year: 450, name: "Island of salt", type: "political", lanes: ["coll"],
+  { year: 450, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["coll"],
     note: "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power." },
-  { year: 500, name: "The battle of water benders", type: "battle", lanes: ["zulu", "nubia"], flow: { from: "zulu", to: "nubia" },
+  { year: 500, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["zulu", "nubia"], flow: { from: "zulu", to: "nubia" },
     note: "The Zulu kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Nubian falls. More than 100000 Nubian warriors and 500 ships are sunk by under 1000 Zulu strike craft. After this, no one fights the Zulu for 100 yrs. Magic of the water becomes a secret dark art." },
 ];
 
@@ -73,13 +73,54 @@ const PEOPLE = [
     deed: "She is also credited with finding the \"island of salt\"." },
 ];
 
-// [Note: the story format uses three paragraphs (setup, turning point, payoff) and 4–7 steps. More text needed for both stories.]
+// One story per timeline event, linked by the event's `story` id. Text is copied
+// exactly from the setting notes. [Note: the story format uses three paragraphs
+// (setup, turning point, payoff) and 4–7 steps. More text needed for every story.]
 const STORIES = [
+  {
+    id: "gods-founding",
+    title: "Gods founding the islands",
+    paragraphs: ["[Note: story text needed.]"],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
+    id: "the-walk",
+    title: "The walk",
+    paragraphs: [
+      "The Zulu claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
+    ],
+    note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
   {
     id: "first-island",
     title: "The first island is built",
     paragraphs: [
       "In insert date the first island was completed by the Egyptian Kingdom this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea.",
+    ],
+    note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
+    id: "great-event",
+    title: "The great event",
+    paragraphs: [
+      "After which gods leave the islands and go loose and not really interacting.",
+    ],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
+    id: "great-union",
+    person: "bashteth",
+    title: "The great union",
+    paragraphs: [
+      "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the collective.",
+    ],
+    note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
+    id: "island-of-salt",
+    title: "Island of salt",
+    paragraphs: [
+      "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
@@ -106,4 +147,37 @@ const GODS = [
     note: "[Note: names of the three gods and their planar domain needed.]" },
   { id: "keeper", name: "[Note: name needed]",
     text: "loyalist god who was a planar keeper for other loyalist gods, holiday home vibes" },
+];
+
+// Country info, copied exactly from the setting notes. `lane` is an id in LANES.
+// Notable people and historical events are not listed here: the Countries page
+// pulls them from PEOPLE and EVENTS by lane.
+const COUNTRIES = [
+  { lane: "zulu",
+    description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Zulu did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
+    cultural: [],
+    facts: [
+      { name: "Planar Portals", text: "the Zulu occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Zulu consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
+    ] },
+  { lane: "egypt",
+    description: "Perhaps the contrast to the zoo Egyptians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
+    cultural: [
+      { name: "the royal curse", text: "something about the genetics or environment means 5% or Egyptians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
+      { name: "Balloons", text: "[Note: more text needed.]" },
+    ],
+    facts: [] },
+  { lane: "nubia",
+    description: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba.",
+    cultural: [],
+    facts: [] },
+  { lane: "coll",
+    description: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Egyptian kingdom began to encroach the great union brought the 6 largest states together under one leader.",
+    cultural: [
+      { name: "Matriarchal", text: "" },
+    ],
+    facts: [] },
+  { lane: "five",
+    description: "[Note: name and description needed.]",
+    cultural: [],
+    facts: [] },
 ];

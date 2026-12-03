@@ -9,12 +9,14 @@ This file describes how the pages are built and how they should look. It deliber
 ├── index.html    # Timeline page
 ├── people.html   # People page
 ├── story.html    # Story page
+├── countries.html # Countries page
 ├── gods.html     # Gods page
 ├── styles.css    # shared styles and theme tokens for all pages
-├── data.js       # all content (SITE, LANES, PHASES, EVENTS, FLOWS, ERAS, PEOPLE, STORIES, GODS)
+├── data.js       # all content (SITE, LANES, PHASES, EVENTS, FLOWS, ERAS, PEOPLE, STORIES, GODS, COUNTRIES)
 ├── app.js        # Timeline renderer
 ├── people.js     # People renderer
 ├── story.js      # Story renderer
+├── countries.js  # Countries renderer
 └── gods.js       # Gods renderer
 ```
 
@@ -29,10 +31,10 @@ Every page has the same frame, from top to bottom:
 
 1. **Top menu**: a full-width bar with the site name on the left (linking to the Timeline) and a pill-style link for each page on the right. The current page's link has `aria-current="page"` and is shown as a filled (inverted) pill.
 2. **Masthead**: a small uppercase eyebrow line in the accent color, a large display-serif title, and a one- or two-sentence muted subtitle.
-3. **Main content**, centred, with a maximum width of 1280px and a 16px side gutter.
+3. **Main content**, full screen width, with a side gutter of `clamp(12px, 3vw, 40px)`. The top menu wraps onto a second line on narrow screens.
 4. **Footnote**: small muted text with caveats about the data.
 
-To add a page, copy this frame, add a link for it in the menu on every page, and keep the menu order the same everywhere. The menu order is Timeline, People, Story, Gods.
+To add a page, copy this frame, add a link for it in the menu on every page, and keep the menu order the same everywhere. The menu order is Timeline, Countries, People, Story, Gods.
 
 The Story page is the one exception: it replaces the masthead with a centred story header (see below).
 
@@ -75,6 +77,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 - **Hover or tap any mark**: show a tooltip with the title, date, type or lane, and a note. Related marks stay at full strength and everything else dims.
   - Hovering an event highlights its lanes.
   - Hovering a phase highlights the events that touch its lane.
+- **Event tooltips have a "Details →" button** when the event has a `story`; it opens `story.html?story=<id>`. To make it clickable, the tooltip stops following the pointer once the pointer moves into it, and stays open when an event is clicked or tapped. Moving out of the tooltip closes it.
 - **Clicking empty space** clears the focus.
 - **Type toggles** re-render the chart without that type.
 - **"Jump to"** smooth-scrolls to an era's start, allowing for the height of the sticky bar.
@@ -139,6 +142,13 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 - Anything uncertain, legendary or still a placeholder is flagged in the text ("legend says…") or in the `note`.
 - Steps are short labels (about 2–6 words) with a date or era. Use 4–7 of them.
 
+## Countries page (`countries.html`, `countries.js`)
+
+- The standard frame and masthead, then one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
+- Each panel has the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Historical events**, **Cultural notes** and **Unique facts**.
+- Notable people come from `PEOPLE` and historical events from `EVENTS` with that lane, sorted by year. People link to their card on the People page. The other parts and the description come from `COUNTRIES`.
+- An empty part shows a muted `[Note: … needed.]`.
+
 ## Gods page (`gods.html`, `gods.js`)
 
 - The standard frame and masthead, then a grid of cards in `GODS` order, using the same card styles as the People page with a gold accent.
@@ -153,10 +163,11 @@ Years are signed integers in the setting's own calendar: negative is before year
 | `SITE` | `{ name, calendar: { after, before, zero }, timeline: { start, end, break, pxEarly, pxMain, major, minor } }`. `zero` labels the axis at year 0. `start` must be a multiple of `minor` |
 | `LANES` | `{ id, name, short, color }`. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
-| `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, note }` |
+| `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, story?, note }`. `story` is an id in `STORIES`; every event should have one |
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
+| `COUNTRIES` | `{ lane, description, cultural: [{ name, text }], facts: [{ name, text }] }`. `lane` is an id in `LANES` |
 | `GODS` | `{ id, name, text, note? }` |
 | `STORIES` | `{ id, person?, kicker?, title, dek?, caption?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |
 
