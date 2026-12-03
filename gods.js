@@ -25,7 +25,12 @@
     for (const para of [].concat(g.text)) card.appendChild(make("p", "card-bio", para));
     if (g.members && g.members.length) {
       const list = make("ul", "god-members");
-      for (const m of g.members) list.appendChild(make("li", null, m));
+      for (const m of g.members) {
+        const li = make("li");
+        li.appendChild(make("strong", null, typeof m === "string" ? m : m.name));
+        if (m.title) li.append(` — ${m.title}`);
+        list.appendChild(li);
+      }
       card.appendChild(list);
     }
     if (g.note) card.appendChild(make("p", "card-role", g.note));

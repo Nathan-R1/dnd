@@ -170,7 +170,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
 | `COUNTRIES` | `{ lane, description, cultural: [{ name, text }], facts: [{ name, text }] }`. `lane` is an id in `LANES` |
-| `GODS` | `{ id, name, title?, members?: [string], text: string \| [string], note? }`. Each string in `text` is a paragraph |
+| `GODS` | `{ id, name, title?, members?: [{ name, title? }], text: string \| [string], note? }`. Each string in `text` is a paragraph |
 | `STORIES` | `{ id, person?, kicker?, title, dek?, caption?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |
 
 `type` is one of `construction`, `ruler`, `battle` or `political`. Every lane id used anywhere must exist in `LANES`.
