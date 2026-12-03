@@ -211,7 +211,7 @@ const GODS = [
       "specific God for southern, unaligned",
       "not a God but the worship of the Pact of Whispers, this pact is warlock patron worshipped via ritual whispering who grants magical powers",
     ] },
-  { id: "fake", name: "Norhuba", title: "Goddess of Storms", alignment: "Lawful Neutral",
+  { id: "fake", name: "Norhuba", title: "Goddess of the Lighthouse", alignment: "Lawful Neutral",
     text: "fake God of the islands that people worship but isn't real" },
   { id: "cobris", name: "The Grim Three", faction: "Cobris", alignment: "Lawful Evil",
     text: [
