@@ -19,6 +19,7 @@
   --lane-pca: #8c8c8c;
   --lane-pcb: #8c8c8c;
   --lane-pcc: #8c8c8c;
+  --lane-pcd: #8c8c8c;
   --shadow: 0 8px 24px rgba(43, 33, 24, 0.18);
   color-scheme: light;
 }
@@ -45,6 +46,7 @@
     --lane-pca: #a3a3a3;
     --lane-pcb: #a3a3a3;
     --lane-pcc: #a3a3a3;
+    --lane-pcd: #a3a3a3;
     --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
@@ -71,6 +73,7 @@
   --lane-pca: #a3a3a3;
   --lane-pcb: #a3a3a3;
   --lane-pcc: #a3a3a3;
+  --lane-pcd: #a3a3a3;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }

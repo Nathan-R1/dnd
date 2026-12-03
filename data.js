@@ -27,6 +27,7 @@ const LANES = [
   { id: "pca",     name: "Placeholder A",   short: "A",       color: "var(--lane-pca)" },
   { id: "pcb",     name: "Placeholder B",   short: "B",       color: "var(--lane-pcb)" },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)" },
+  { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)" },
 ];
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
@@ -388,6 +389,7 @@ const COUNTRIES = [
   { lane: "pca", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcb", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcc", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pcd", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
 ];
 
 // Pantheons listed at the bottom of the Gods page. Each pantheon's name is its faction.
