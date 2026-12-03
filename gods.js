@@ -23,6 +23,11 @@
 
     card.appendChild(head);
     for (const para of [].concat(g.text)) card.appendChild(make("p", "card-bio", para));
+    if (g.members && g.members.length) {
+      const list = make("ul", "god-members");
+      for (const m of g.members) list.appendChild(make("li", null, m));
+      card.appendChild(list);
+    }
     if (g.note) card.appendChild(make("p", "card-role", g.note));
     box.appendChild(card);
   });

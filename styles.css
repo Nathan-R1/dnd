@@ -651,3 +651,8 @@ svg.focusing .event-label.active text { font-weight: 600; }
 .map-type { fill: var(--ink); opacity: 0.75; font: 600 15px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .map-caption { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .map-shape { transition: none; } }
+
+/* Gods page: members of a group of gods */
+.god-members { margin: 0; padding-left: 18px; font-size: 14px; }
+.god-members li { margin: 2px 0; }
+.god-members li::marker { color: var(--accent); }
