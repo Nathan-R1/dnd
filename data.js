@@ -10,7 +10,7 @@ const SITE = {
   // has little in it, so it is drawn compressed.
   timeline: {
     segments: [
-      { from: 1100, to: 2000, px: 2 },
+      { from: 900, to: 2000, px: 2 },
       { from: 2000, to: 3520, px: 0.25 },
     ],
     major: 100, minor: 25,
@@ -30,6 +30,8 @@ const LANES = [
 const PHASES = [
   { lane: "toro", name: "Toro", start: 1157, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
+  { lane: "avia", name: "Alpha", start: 910, end: 1110,
+    note: "pre Avia 200 yrs of Avia called Alpha. Avia is the second country." },
   { lane: "avia", name: "Avia", start: 1110, end: 1312,
     note: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
   { lane: "avia", name: "Toro rule", start: 1312, end: 1432, style: "hatched",
@@ -58,6 +60,8 @@ const EVENTS = [
     note: "Ascension of the god of writing. [Note: description needed.]" },
   { year: 1205, name: "Loyalists emerge", story: "gods-founding", type: "political", lanes: [],
     note: "all the loyalists etc appear. [Note: description needed.]" },
+  { year: 910, name: "Initial tribal migration", story: "tribal-migration", type: "political", lanes: ["avia"],
+    note: "the start of Alpha. [Note: description needed.]" },
   { year: 1110, name: "Twelth founds Avia", story: "twelth-founds-avia", type: "political", lanes: ["avia"],
     note: "she founded Avia the first country for 50 yrs then Toro came then the war" },
   { start: 1309, end: 1311, name: "Religious campaign against Twelth", story: "cobris-war", type: "battle", lanes: ["toro", "avia"],
@@ -101,7 +105,7 @@ const FLOWS = [
 
 // Phase years are placeholders. Present day is 3520.
 const ERAS = [
-  { name: "Phase 1 the initial Settlers",  start: 1100, end: 1554 },
+  { name: "Phase 1 the initial Settlers",  start: 900, end: 1554 },
   { name: "Phase 2 the initial conquers",  start: 1554, end: 1800 },
   { name: "Phase three infighting",        start: 1800, end: 1900 },
   { name: "Phase 4 the second conquerors", start: 1900, end: 2000 },
@@ -131,6 +135,12 @@ const PEOPLE = [
 // exactly from the setting notes. [Note: the story format uses three paragraphs
 // (setup, turning point, payoff) and 4–7 steps. More text needed for every story.]
 const STORIES = [
+  {
+    id: "tribal-migration",
+    title: "Initial tribal migration",
+    paragraphs: ["the start of Alpha. [Note: story text needed.]"],
+    note: "[Note: story text and steps needed.]",
+  },
   {
     id: "twelth-founds-avia",
     title: "Twelth founds Avia",
