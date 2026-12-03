@@ -34,8 +34,12 @@ const PHASES = [
 
 // type: construction | ruler | battle | political. All years are placeholders.
 const EVENTS = [
-  { year: 1, name: "The walk", type: "political", lanes: ["zulu"],
+  { year: 1, name: "Gods founding the islands", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
+    note: "[Note: description needed.]" },
+  { year: 20, name: "The walk", type: "political", lanes: ["zulu"],
     note: "The Zulu claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants." },
+  { year: 300, name: "The great event", type: "political", lanes: ["zulu", "egypt", "nubia", "coll", "five"],
+    note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
   { year: 100, name: "The first island is built", type: "construction", lanes: ["egypt"],
     note: "In insert date the first island was completed by the Egyptian Kingdom this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
   { year: 400, name: "The great union", type: "political", lanes: ["coll"],
@@ -87,4 +91,19 @@ const STORIES = [
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
+];
+
+// Text copied exactly from the initial hit list for the Gods.
+const GODS = [
+  { id: "north", name: "[Note: name needed]",
+    text: "specific God for northern islands, maybe loyalist brought initial settlers" },
+  { id: "south", name: "[Note: name needed]",
+    text: "specific God for southern, unaligned" },
+  { id: "fake", name: "[Note: name needed]",
+    text: "fake God of the islands that people worship but isn't real" },
+  { id: "cobris", name: "Cobris",
+    text: "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
+    note: "[Note: names of the three gods and their planar domain needed.]" },
+  { id: "keeper", name: "[Note: name needed]",
+    text: "loyalist god who was a planar keeper for other loyalist gods, holiday home vibes" },
 ];

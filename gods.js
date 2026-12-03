@@ -1,0 +1,27 @@
+/* Gods page renderer. All content comes from GODS in data.js. */
+(() => {
+  "use strict";
+
+  const make = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  const box = document.getElementById("gods");
+  GODS.forEach((g, i) => {
+    const card = make("article", "card");
+    card.id = `g-${g.id}`;
+    card.style.setProperty("--accent", "var(--gold)");
+
+    const head = make("div", "card-head");
+    const titles = make("div");
+    titles.appendChild(make("h2", null, g.name));
+    head.append(make("span", "card-num", String(i + 1).padStart(2, "0")), titles);
+
+    card.append(head, make("p", "card-bio", g.text));
+    if (g.note) card.appendChild(make("p", "card-role", g.note));
+    box.appendChild(card);
+  });
+})();
