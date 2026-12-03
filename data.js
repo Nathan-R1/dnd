@@ -78,9 +78,11 @@ const EVENTS = [
     note: "after Toro and Avia fought Toro rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
   { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
     note: "avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs" },
+  { year: 1600, approx: true, name: "Torlius conquers Avia", story: "torlius-conquers-avia", type: "battle", lanes: ["torlius", "avia"], flow: { from: "torlius", to: "avia" },
+    note: "1600 Torlius conquers Avia. [Note: description needed.]" },
   { year: 1600, approx: true, name: "Avia becomes a religious monarchy", story: "avia-religious", type: "ruler", lanes: ["avia"],
-    note: "after Osris Avia becomes religious monarchy around 1600 and the first island is built" },
-  { year: 1600, approx: true, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
+    note: "after Osris Avia becomes religious monarchy around 1600" },
+  { year: 1550, approx: true, name: "First monument island built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
   { year: 1654, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
     note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective. the great union is the start of Rix Collective" },
@@ -208,7 +210,7 @@ const STORIES = [
   },
   {
     id: "first-island",
-    title: "The first island is built",
+    title: "First monument island built",
     paragraphs: [
       "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea.",
     ],
@@ -217,7 +219,13 @@ const STORIES = [
   {
     id: "avia-religious",
     title: "Avia becomes a religious monarchy",
-    paragraphs: ["after Osris Avia becomes religious monarchy around 1600 and the first island is built"],
+    paragraphs: ["after Osris Avia becomes religious monarchy around 1600"],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
+    id: "torlius-conquers-avia",
+    title: "Torlius conquers Avia",
+    paragraphs: ["1600 Torlius conquers Avia. [Note: story text needed.]"],
     note: "[Note: story text and steps needed.]",
   },
   {
