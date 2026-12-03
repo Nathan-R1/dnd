@@ -53,7 +53,7 @@ const PHASES = [
   { lane: "intite", name: "Intite kingdom", start: 1350, end: 1540,
     note: "isolationist kingdom in southern west islands, migrated from west in 1350 and runs their kingdom there for 200 years" },
   { lane: "intite", name: "Intite Empire", start: 2150, end: 3520,
-    note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the continent uniting the factions" },
+    note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
 ];
 
 // type: construction | ruler | battle | political. All years are placeholders.
@@ -102,8 +102,8 @@ const EVENTS = [
     note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
   { year: 2100, approx: true, name: "Avia returns to being a separate monarchy", story: "avia-separate", type: "ruler", lanes: ["avia", "toro"],
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
-  { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the continent", story: "kiaratarius", type: "ruler", lanes: ["intite"],
-    note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the continent uniting the factions" },
+  { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the country", story: "kiaratarius", type: "ruler", lanes: ["intite"],
+    note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
 ];
@@ -137,7 +137,7 @@ const PEOPLE = [
     bio: "an Avian Warlord and Cursed guy",
     deed: "Avia is back on its own under Osris the Terrible, after Toro rules Avia for 120 yrs." },
   { id: "kiaratarius", name: "Kiaratarius", role: "Intite Empire", lane: "intite", active: 2150,
-    bio: "Kiaratarius and the Pactkeepers reshape the continent uniting the factions",
+    bio: "Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre",
     deed: "[Note: greatest feat needed.]" },
   { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 1609,
     bio: "Great matron who united the kingdoms.",
@@ -300,8 +300,8 @@ const STORIES = [
   {
     id: "kiaratarius",
     person: "kiaratarius",
-    title: "Kiaratarius and the Pactkeepers reshape the continent",
-    paragraphs: ["nothing til 2150 when Kiaratarius and the Pactkeepers reshape the continent uniting the factions"],
+    title: "Kiaratarius and the Pactkeepers reshape the country",
+    paragraphs: ["nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre"],
     note: "[Note: story text and steps needed.]",
   },
   {
@@ -325,6 +325,7 @@ const GODS = [
     text: [
       "specific God for southern, unaligned",
       "not a God but the worship of the Pact of Whispers, this pact is warlock patron worshipped via ritual whispering who grants magical powers",
+      "The Pactkeepers: Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre (2150).",
     ] },
   { id: "fake", name: "Norhuba", title: "Goddess of the Lighthouse", alignment: "Lawful Neutral",
     text: "fake God of the islands that people worship but isn't real" },
