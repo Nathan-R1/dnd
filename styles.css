@@ -751,4 +751,3 @@ body.map-viewer-open { overflow: hidden; }
   background: var(--ink); color: var(--bg); font: 600 12px/1 Inter, sans-serif; cursor: pointer;
 }
 .only-clear:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
-.lane-head-off { opacity: 0.3; }

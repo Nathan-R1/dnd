@@ -67,7 +67,9 @@
   const TYPE_COLOR = Object.fromEntries(TYPES.map(t => [t.id, t.color]));
   // Countries drawn as timeline columns (placeholders without history are left off).
   const TL_LANES = LANES.filter(l => l.timeline !== false);
-  const laneIndex = Object.fromEntries(TL_LANES.map((l, i) => [l.id, i]));
+  // Columns currently drawn: every timeline country, or just the one being shown on its own.
+  let VIS_LANES = TL_LANES;
+  let laneIndex = Object.fromEntries(VIS_LANES.map((l, i) => [l.id, i]));
   const laneById = Object.fromEntries(TL_LANES.map(l => [l.id, l]));
   const hiddenTypes = new Set();
   // When set, only this country's bars, events and merges/splits are drawn.
@@ -132,8 +134,8 @@
     const narrow = W < 900;
     const axisW = narrow ? 86 : 120;
     // Narrow country columns leave the event labels as much room as possible.
-    const laneW = Math.max(44, Math.min(72, (W - axisW - 420) / TL_LANES.length));
-    const lanesW = laneW * TL_LANES.length;
+    const laneW = Math.max(44, Math.min(72, (W - axisW - 420) / VIS_LANES.length));
+    const lanesW = laneW * VIS_LANES.length;
     const eventsX = axisW;
     const eventsW = W - axisW - lanesW;
     return {
@@ -224,6 +226,8 @@
   const onlyBar = document.getElementById("only-bar");
   function showOnly(id) {
     onlyLane = id;
+    VIS_LANES = id ? TL_LANES.filter(l => l.id === id) : TL_LANES;
+    laneIndex = Object.fromEntries(VIS_LANES.map((l, i) => [l.id, i]));
     onlyBar.innerHTML = "";
     if (id) {
       const lane = laneById[id];
@@ -405,7 +409,7 @@
 
   function drawFlows(g, L) {
     for (const f of FLOWS) {
-      if (!touchesOnly([...f.from, ...f.to])) continue;
+      if (![...f.from, ...f.to].every(id => id in laneIndex)) continue; // both columns must be drawn
       const yy = Y(f.year);
       for (const a of f.from) {
         for (const b of f.to) {
@@ -463,12 +467,13 @@
         href: e.story ? `story.html?story=${encodeURIComponent(e.story)}` : null,
       };
 
-      // Connectors across to the kingdom lanes
-      if (lanes.length) {
-        const xs = lanes.map(l => laneX(L, l));
+      // Connectors across to the kingdom lanes (only those with a column drawn)
+      const drawn = lanes.filter(l => l in laneIndex);
+      if (drawn.length) {
+        const xs = drawn.map(l => laneX(L, l));
         el("line", { x1: L.markX + 10, x2: L.lanesX, y1: y, y2: y, class: `${cls} conn-dotted` }, gConn);
         el("line", { x1: L.lanesX, x2: Math.max(...xs), y1: y, y2: y, class: `${cls} conn`, style: `stroke:${color}` }, gConn);
-        if (e.flow) {
+        if (e.flow && e.flow.from in laneIndex && e.flow.to in laneIndex) {
           const xa = laneX(L, e.flow.from), xb = laneX(L, e.flow.to);
           const dir = Math.sign(xb - xa);
           el("line", {
@@ -478,7 +483,7 @@
             "marker-start": e.flow.both ? `url(#arrow-${e.type})` : null,
           }, gConn);
         }
-        for (const l of lanes) {
+        for (const l of drawn) {
           el("circle", { cx: laneX(L, l), cy: y, r: 4.5, class: `${cls} lane-dot`, style: `fill:${laneById[l].color}` }, gDots);
         }
       }
@@ -537,7 +542,7 @@
     };
     head("Year", 0);
     head("Events", L.markX - 12);
-    for (const l of TL_LANES) {
+    for (const l of VIS_LANES) {
       const x = laneX(L, l.id);
       const d = head("", 0, "lane-head", "a");
       d.href = `countries.html#c-${l.id}`;
@@ -549,7 +554,6 @@
       name.textContent = L.laneW < 80 ? l.short : l.name;
       d.append(sw, name);
       d.style.width = `${L.laneW}px`;
-      if (!showsLane(l.id)) d.classList.add("lane-head-off");
       d.style.left = `${x - L.laneW / 2}px`;
       d.style.whiteSpace = "normal";
     }

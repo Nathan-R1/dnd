@@ -76,7 +76,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 
 ### Interaction
 
-- **Click or tap a country's bar**: show only that country. Its bars, the events that involve it and its merges/splits stay; everything else is removed (not dimmed) and the events close up. A "Showing only … · Show all" bar appears in the sticky bar; "Show all" or clicking the same bar again brings everything back. Other column headings fade.
+- **Click or tap a country's bar**: show only that country. Its bars and the events that involve it stay; everything else is removed (not dimmed), the other countries' columns are dropped so the timeline narrows to one column (the event labels get the width), and the events close up. Merge/split curves need both columns, so they are hidden in this view. A "Showing only … · Show all" bar appears in the sticky bar; "Show all" or clicking the same bar again brings everything back.
 - **Hover or tap any mark**: show a tooltip with the title, date, type or lane, and a note. Related marks stay at full strength and everything else dims.
   - Hovering an event highlights its lanes.
   - Hovering a phase highlights the events that touch its lane.
