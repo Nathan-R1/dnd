@@ -38,7 +38,7 @@ const PHASES = [
     note: "Toro rules Avia for 120 yrs." },
   { lane: "avia", name: "Osris the Terrible", start: 1432, end: 1600, approx: true,
     note: "Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
-  { lane: "avia", name: "Religious monarchy", start: 1600, end: 1800, approx: true,
+  { lane: "avia", name: "Religious monarchy", start: 1600, end: 1800, approx: true, style: "hatched",
     note: "after Osris Avia becomes religious monarchy around 1600. avia is only a religious monarchy for 200 yrs" },
   { lane: "avia", name: "Monarchy", start: 2100, end: 3520, approx: true,
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
