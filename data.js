@@ -56,7 +56,7 @@ const EVENTS = [
     note: "they are the founders of the Toro, it didn't exist before them. It was the Grim Three of the Cobris." },
   { year: 1259, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
     note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants. the walk is where Toro came from, they walked from the plane of dusk." },
-  { year: 1554, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
+  { year: 1315, name: "Gods step back", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
   { year: 1312, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
     note: "then Toro and Avia fought. [Note: description needed.]" },
@@ -160,20 +160,20 @@ const STORIES = [
     note: "[Note: story text and steps needed.]",
   },
   {
+    id: "great-event",
+    title: "Gods step back",
+    paragraphs: [
+      "After which gods leave the islands and go loose and not really interacting.",
+    ],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
     id: "first-island",
     title: "The first island is built",
     paragraphs: [
       "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
-  },
-  {
-    id: "great-event",
-    title: "The great event",
-    paragraphs: [
-      "After which gods leave the islands and go loose and not really interacting.",
-    ],
-    note: "[Note: story text, steps and a date needed.]",
   },
   {
     id: "great-union",
