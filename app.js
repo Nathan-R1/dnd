@@ -12,6 +12,7 @@
     TOP: 40,
     BOTTOM: 90,
     MIN_WIDTH: 720,    // below this the chart scrolls sideways
+    SINGLE_EVENTS_MAX: 560, // event column width cap when one country is shown
   };
 
   // ---- Zoom windows -----------------------------------------------------
@@ -130,14 +131,18 @@
   }
 
   function layout(containerW) {
-    const W = Math.max(CFG.MIN_WIDTH, containerW);
+    // Showing one country: fit the screen (no sideways scrolling) and keep its
+    // column right after the event labels instead of at the far edge.
+    const single = VIS_LANES.length === 1;
+    let W = single ? Math.max(300, containerW) : Math.max(CFG.MIN_WIDTH, containerW);
     const narrow = W < 900;
     const axisW = narrow ? 86 : 120;
     // Narrow country columns leave the event labels as much room as possible.
-    const laneW = Math.max(44, Math.min(72, (W - axisW - 420) / VIS_LANES.length));
+    const laneW = single ? 64 : Math.max(44, Math.min(72, (W - axisW - 420) / VIS_LANES.length));
     const lanesW = laneW * VIS_LANES.length;
     const eventsX = axisW;
-    const eventsW = W - axisW - lanesW;
+    let eventsW = W - axisW - lanesW;
+    if (single && eventsW > CFG.SINGLE_EVENTS_MAX) { eventsW = CFG.SINGLE_EVENTS_MAX; W = axisW + eventsW + lanesW; }
     return {
       W, narrow, axisW, laneW, eventsX, eventsW,
       axisX: axisW - 8,
@@ -247,6 +252,8 @@
     }
     onlyBar.hidden = !id;
     render();
+    chart.scrollLeft = 0;
+    if (colsScroll) colsScroll.scrollLeft = 0;
   }
 
   // ---- Rendering ---------------------------------------------------------
