@@ -36,8 +36,12 @@ const PHASES = [
     note: "Toro rules Avia for 120 yrs." },
   { lane: "avia", name: "Osris the Terrible", start: 1432, end: 1600, approx: true,
     note: "Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
-  { lane: "avia", name: "Religious monarchy", start: 1600, end: 3520, approx: true,
-    note: "after Osris Avia becomes religious monarchy around 1600" },
+  { lane: "avia", name: "Religious monarchy", start: 1600, end: 1800, approx: true,
+    note: "after Osris Avia becomes religious monarchy around 1600. avia is only a religious monarchy for 200 yrs" },
+  { lane: "avia", name: "Merged with Toro", start: 1800, end: 2100, approx: true, style: "hatched",
+    note: "merges with Toro after being conquered by them, this lasts for 300 yrs" },
+  { lane: "avia", name: "[Note: needed]", start: 2100, end: 3520, approx: true, style: "faded",
+    note: "[Note: what happens to Avia after 300 yrs merged with Toro?]" },
   { lane: "torlius", name: "Torlius", start: 1500, approx: true, end: 3520,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
   { lane: "rix", name: "Rix Collective", start: 1654, end: 3520,
@@ -70,6 +74,8 @@ const EVENTS = [
     note: "Norhuba's tomb is found by pioneers and this is the start of the country of Torlius" },
   { year: 1432, name: "Avia back on its own under Osris the Terrible", story: "osris", type: "ruler", lanes: ["avia"],
     note: "after Toro and Avia fought Toro rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
+  { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
+    note: "avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs" },
   { year: 1600, approx: true, name: "Avia becomes a religious monarchy", story: "avia-religious", type: "ruler", lanes: ["avia"],
     note: "after Osris Avia becomes religious monarchy around 1600 and the first island is built" },
   { year: 1600, approx: true, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
@@ -86,7 +92,9 @@ const EVENTS = [
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
 ];
 
-const FLOWS = [];
+const FLOWS = [
+  { year: 1800, from: ["avia"], to: ["toro"], label: "Avia merges with Toro after being conquered by them" },
+];
 
 // Phase years are placeholders. Present day is 3520.
 const ERAS = [
@@ -226,6 +234,12 @@ const STORIES = [
       "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
+    id: "toro-conquers-avia",
+    title: "Toro conquers Avia",
+    paragraphs: ["avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs"],
+    note: "[Note: story text and steps needed.]",
   },
   {
     id: "catastrophe",
