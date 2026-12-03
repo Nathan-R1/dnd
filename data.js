@@ -24,10 +24,16 @@ const LANES = [
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
   { id: "hedria",  name: "State of Hedria", type: "Monarchy",          short: "Hedria",  color: "var(--lane-hedria)" },
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
-  { id: "pca",     name: "Placeholder A",   short: "A",       color: "var(--lane-pca)" },
-  { id: "pcb",     name: "Placeholder B",   short: "B",       color: "var(--lane-pcb)" },
-  { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)" },
-  { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)" },
+  { id: "pca",     name: "Placeholder A",   short: "A",       color: "var(--lane-pca)", timeline: false },
+  { id: "pcb",     name: "Placeholder B",   short: "B",       color: "var(--lane-pcb)", timeline: false },
+  { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false },
+  { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false },
+  { id: "pcf",     name: "Placeholder F",   short: "F",       color: "var(--lane-pcf)", timeline: false },
+  { id: "pcg",     name: "Placeholder G",   short: "G",       color: "var(--lane-pcg)", timeline: false },
+  { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false },
+  { id: "pci",     name: "Placeholder I",   short: "I",       color: "var(--lane-pci)", timeline: false },
+  { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false },
+  { id: "pck",     name: "Placeholder K",   short: "K",       color: "var(--lane-pck)", timeline: false },
 ];
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
@@ -390,6 +396,12 @@ const COUNTRIES = [
   { lane: "pcb", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcc", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcd", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pcf", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pcg", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pch", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pci", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pcj", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pck", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
 ];
 
 // Pantheons listed at the bottom of the Gods page. Each pantheon's name is its faction.

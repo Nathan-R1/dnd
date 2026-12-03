@@ -65,8 +65,10 @@
     { id: "political",    name: "Political",    color: "var(--political)" },
   ];
   const TYPE_COLOR = Object.fromEntries(TYPES.map(t => [t.id, t.color]));
-  const laneIndex = Object.fromEntries(LANES.map((l, i) => [l.id, i]));
-  const laneById = Object.fromEntries(LANES.map(l => [l.id, l]));
+  // Countries drawn as timeline columns (placeholders without history are left off).
+  const TL_LANES = LANES.filter(l => l.timeline !== false);
+  const laneIndex = Object.fromEntries(TL_LANES.map((l, i) => [l.id, i]));
+  const laneById = Object.fromEntries(TL_LANES.map(l => [l.id, l]));
   const hiddenTypes = new Set();
 
   const LABEL_FONT = "500 13px Inter, system-ui, sans-serif";
@@ -125,8 +127,8 @@
     const W = Math.max(CFG.MIN_WIDTH, containerW);
     const narrow = W < 900;
     const axisW = narrow ? 86 : 120;
-    const laneW = Math.max(54, Math.min(104, (W - axisW - 300) / LANES.length));
-    const lanesW = laneW * LANES.length;
+    const laneW = Math.max(54, Math.min(104, (W - axisW - 300) / TL_LANES.length));
+    const lanesW = laneW * TL_LANES.length;
     const eventsX = axisW;
     const eventsW = W - axisW - lanesW;
     return {
@@ -222,7 +224,7 @@
     const svg = el("svg", {
       width: L.W, height: HEIGHT, viewBox: `0 0 ${L.W} ${HEIGHT}`,
       role: "img",
-      "aria-label": `Vertical timeline of ${SITE.name} from ${fmt(CFG.START)} to ${fmt(CFG.END)}, with lanes for ${LANES.map(l => l.name).join(", ")}.`,
+      "aria-label": `Vertical timeline of ${SITE.name} from ${fmt(CFG.START)} to ${fmt(CFG.END)}, with lanes for ${TL_LANES.map(l => l.name).join(", ")}.`,
     }, chart);
     svgRoot = svg;
 
@@ -249,7 +251,7 @@
 
   function drawDefs(svg) {
     const defs = el("defs", {}, svg);
-    for (const l of LANES) {
+    for (const l of TL_LANES) {
       const p = el("pattern", {
         id: `hatch-${l.id}`, width: 6, height: 6,
         patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
@@ -331,7 +333,7 @@
   }
 
   function drawLanes(gGuides, gPhases, L) {
-    for (const l of LANES) {
+    for (const l of TL_LANES) {
       const x = laneX(L, l.id);
       el("line", { x1: x, x2: x, y1: CFG.TOP, y2: Y(CFG.END), class: `guide dim lane-${l.id}` }, gGuides);
     }
@@ -501,7 +503,7 @@
     };
     head("Year", 0);
     head("Events", L.markX - 12);
-    for (const l of LANES) {
+    for (const l of TL_LANES) {
       const x = laneX(L, l.id);
       const d = head("", 0, "lane-head", "a");
       d.href = `countries.html#c-${l.id}`;
