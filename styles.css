@@ -625,3 +625,29 @@ svg.focusing .event-label.active text { font-weight: 600; }
 .country-part dd { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
 .country-meta { margin-left: 8px; color: var(--muted); font-weight: 400; font-size: 12px; }
 .country-empty { margin: 0; font-size: 13px; color: var(--muted); }
+.country-part-wide { grid-column: 1 / -1; }
+
+/* Countries page: placeholder map */
+.map {
+  margin: 8px 0 24px;
+  padding: 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.map-chart svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+.map-land { cursor: pointer; text-decoration: none; }
+.map-shape {
+  fill: var(--accent);
+  fill-opacity: 0.35;
+  stroke: var(--accent);
+  stroke-width: 3;
+  transition: fill-opacity 0.15s ease;
+}
+.map-land:hover .map-shape, .map-land:focus-visible .map-shape { fill-opacity: 0.65; }
+.map-land:focus-visible { outline: none; }
+.map-land:focus-visible .map-shape { stroke: var(--ink); stroke-width: 4; }
+.map-name { fill: var(--ink); font: 700 24px Cinzel, Georgia, serif; letter-spacing: 0.02em; }
+.map-type { fill: var(--ink); opacity: 0.75; font: 600 15px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.map-caption { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .map-shape { transition: none; } }

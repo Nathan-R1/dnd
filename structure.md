@@ -145,8 +145,9 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 
 ## Countries page (`countries.html`, `countries.js`)
 
-- The standard frame and masthead, then one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
-- Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Historical events**, **Cultural notes** and **Unique facts**.
+- The standard frame and masthead, then a **placeholder map**: a raised panel with an SVG of one island-shaped blob per country, in `LANES` order, three per row. Each blob is filled with the lane color, labelled with the country name and type, and links to that country's panel. It is drawn by `countries.js` and scales to the page width.
+- Below the map, one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
+- Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Cultural notes**, **Unique facts** and, last and full width, **Historical events**.
 - Notable people come from `PEOPLE` and historical events from `EVENTS` with that lane, sorted by year. People link to their card on the People page. The other parts and the description come from `COUNTRIES`.
 - An empty part shows a muted `[Note: … needed.]`.
 
