@@ -225,7 +225,7 @@ const GODS = [
       { name: "The Stonefish", title: "god of dusk", alignment: "Chaotic Evil" },
     ],
   },
-  { id: "keeper", name: "[Note: name needed]", faction: "Loyalist", alignment: "Lawful Good",
+  { id: "keeper", name: "Ella-Lay Ellio", title: "Goddess of Rest", faction: "Loyalist", alignment: "Lawful Good",
     text: "loyalist god who was a planar keeper for other loyalist gods, holiday home vibes" },
 ];
 
