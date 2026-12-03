@@ -139,8 +139,11 @@ const STORIES = [
 
 // Text copied exactly from the initial hit list for the Gods.
 const GODS = [
-  { id: "north", name: "[Note: name needed]",
-    text: "specific God for northern islands, maybe loyalist brought initial settlers" },
+  { id: "north", name: "Goddess of Exile",
+    text: [
+      "specific God for northern islands, maybe loyalist brought initial settlers",
+      "loyalist island founder is the Goddess of Exile, she took in the banished couple The Toreshas",
+    ] },
   { id: "south", name: "[Note: name needed]",
     text: "specific God for southern, unaligned" },
   { id: "fake", name: "[Note: name needed]",

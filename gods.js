@@ -20,7 +20,8 @@
     titles.appendChild(make("h2", null, g.name));
     head.append(make("span", "card-num", String(i + 1).padStart(2, "0")), titles);
 
-    card.append(head, make("p", "card-bio", g.text));
+    card.appendChild(head);
+    for (const para of [].concat(g.text)) card.appendChild(make("p", "card-bio", para));
     if (g.note) card.appendChild(make("p", "card-role", g.note));
     box.appendChild(card);
   });
