@@ -639,19 +639,21 @@ svg.focusing .event-label.active text { font-weight: 600; }
   border-radius: 12px;
 }
 .map-chart svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+.map-sea { fill: var(--band); }
 .map-land { cursor: pointer; text-decoration: none; }
 .map-shape {
   fill: var(--accent);
-  fill-opacity: 0.35;
   stroke: var(--accent);
-  stroke-width: 3;
-  transition: fill-opacity 0.15s ease;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: opacity 0.15s ease;
 }
-.map-land:hover .map-shape, .map-land:focus-visible .map-shape { fill-opacity: 0.65; }
+.map-land:hover .map-shape, .map-land:focus-visible .map-shape { stroke: var(--ink); stroke-width: 1.6; }
 .map-land:focus-visible { outline: none; }
-.map-land:focus-visible .map-shape { stroke: var(--ink); stroke-width: 4; }
-.map-name { fill: var(--ink); font: 700 24px Cinzel, Georgia, serif; letter-spacing: 0.02em; }
-.map-type { fill: var(--ink); opacity: 0.75; font: 600 15px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.map-name, .map-type { paint-order: stroke; stroke: var(--bg-raised); stroke-width: 4px; stroke-linejoin: round; }
+.map-name { fill: var(--ink); font: 700 16px Cinzel, Georgia, serif; letter-spacing: 0.02em; }
+.map-type { fill: var(--muted); font: 600 10px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.map-land:hover .map-name { text-decoration: underline; }
 .map-caption { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .map-shape { transition: none; } }
 

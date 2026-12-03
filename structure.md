@@ -12,6 +12,7 @@ This file describes how the pages are built and how they should look. It deliber
 ├── countries.html # Countries page
 ├── gods.html     # Gods page
 ├── styles.css    # shared styles and theme tokens for all pages
+├── map.js        # island outlines for the Countries map (MAP)
 ├── data.js       # all content (SITE, LANES, PHASES, EVENTS, FLOWS, ERAS, PEOPLE, STORIES, GODS, COUNTRIES)
 ├── app.js        # Timeline renderer
 ├── people.js     # People renderer
@@ -146,7 +147,7 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 
 ## Countries page (`countries.html`, `countries.js`)
 
-- The standard frame and masthead, then a **placeholder map**: a raised panel with an SVG of one island-shaped blob per country, in `LANES` order, three per row. Each blob is filled with the lane color, labelled with the country name and type, and links to that country's panel. It is drawn by `countries.js` and scales to the page width.
+- The standard frame and masthead, then a **map**: a raised panel with the island outlines from `MAP` in `map.js` (traced from the supplied map), one path per country, filled with the lane color and labelled with the country name and type at `label`. Each country links to its panel. It is drawn by `countries.js` and scales to the page width.
 - Below the map, one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
 - Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Cultural notes**, **Unique facts** and, last and full width, **Historical events**.
 - Notable people come from `PEOPLE` and historical events from `EVENTS` with that lane, sorted by year. People link to their card on the People page. The other parts and the description come from `COUNTRIES`.
