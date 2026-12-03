@@ -16,6 +16,9 @@
   --lane-rix: #4f6a8a;
   --lane-hedria: #74407f;
   --lane-intite: #5f8a3a;
+  --lane-pca: #a0527a;
+  --lane-pcb: #3d7fb0;
+  --lane-pcc: #8a7a2e;
   --shadow: 0 8px 24px rgba(43, 33, 24, 0.18);
   color-scheme: light;
 }
@@ -39,6 +42,9 @@
     --lane-rix: #8fb0d6;
     --lane-hedria: #b884c8;
     --lane-intite: #8cbf63;
+    --lane-pca: #d58fb2;
+    --lane-pcb: #7fb6e0;
+    --lane-pcc: #c9b860;
     --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
@@ -62,6 +68,9 @@
   --lane-rix: #8fb0d6;
   --lane-hedria: #b884c8;
   --lane-intite: #8cbf63;
+  --lane-pca: #d58fb2;
+  --lane-pcb: #7fb6e0;
+  --lane-pcc: #c9b860;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
