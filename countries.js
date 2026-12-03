@@ -52,11 +52,12 @@
 
   function drawMap() {
     const box = document.getElementById("map");
+    const [vx, vy, vw, vh] = MAP.viewBox || [0, 0, MAP.width, MAP.height];
     const svg = svgEl("svg", {
-      viewBox: `0 0 ${MAP.width} ${MAP.height}`, role: "img",
+      viewBox: `${vx} ${vy} ${vw} ${vh}`, role: "img",
       "aria-label": "Map of the islands. Select a country to jump to it.",
     }, box);
-    svgEl("rect", { x: 0, y: 0, width: MAP.width, height: MAP.height, rx: 8, class: "map-sea" }, svg);
+    svgEl("rect", { x: vx, y: vy, width: vw, height: vh, rx: 8, class: "map-sea" }, svg);
     const labels = svgEl("g", { class: "map-labels" });
     for (const r of MAP.regions) {
       const l = LANES.find(x => x.id === r.lane);
