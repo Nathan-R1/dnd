@@ -10,7 +10,7 @@ const SITE = {
   // has little in it, so it is drawn compressed.
   timeline: {
     segments: [
-      { from: 1200, to: 2000, px: 2 },
+      { from: 1100, to: 2000, px: 2 },
       { from: 2000, to: 3520, px: 0.25 },
     ],
     major: 100, minor: 25,
@@ -30,7 +30,7 @@ const LANES = [
 const PHASES = [
   { lane: "toro", name: "Toro", start: 1259, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
-  { lane: "avia", name: "Avia", start: 1210, end: 3520,
+  { lane: "avia", name: "Avia", start: 1110, end: 3520,
     note: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
   { lane: "torlius", name: "Torlius", start: 1500, approx: true, end: 3520,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
@@ -46,17 +46,17 @@ const PHASES = [
 const EVENTS = [
   { year: 1200, name: "The Colite", story: "colite", type: "political", lanes: [],
     note: "Ascension of the god of writing. [Note: description needed.]" },
-  { year: 1205, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: [],
+  { year: 1205, name: "Loyalists emerge", story: "gods-founding", type: "political", lanes: [],
     note: "all the loyalists etc appear. [Note: description needed.]" },
-  { year: 1210, name: "Twelth founds Avia", story: "twelth-founds-avia", type: "political", lanes: ["avia"],
+  { year: 1110, name: "Twelth founds Avia", story: "twelth-founds-avia", type: "political", lanes: ["avia"],
     note: "she founded Avia the first country for 50 yrs then Toro came then the war" },
-  { start: 1309, end: 1311, name: "Cobris wage war against Twelth", story: "cobris-war", type: "battle", lanes: ["toro", "avia"],
-    note: "Cobris wage war against Twelth. [Note: description needed.]" },
-  { year: 1257, name: "Toro founded", story: "cobris-found-toro", type: "political", lanes: ["toro"],
+  { start: 1309, end: 1311, name: "Religious campaign against Twelth", story: "cobris-war", type: "battle", lanes: ["toro", "avia"],
+    note: "Religious leaders of other pantheons don't like Twelth and try to squash her following. As part of this, Toro attacks Avia." },
+  { year: 1157, name: "Toro founded", story: "cobris-found-toro", type: "political", lanes: ["toro"],
     note: "they are the founders of the Toro, it didn't exist before them. It was the Grim Three of the Cobris." },
   { year: 1259, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
     note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants. the walk is where Toro came from, they walked from the plane of dusk." },
-  { year: 1315, name: "Gods step back", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
+  { year: 1210, name: "Gods step back", story: "great-event", type: "political", lanes: ["avia"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
   { year: 1312, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
     note: "then Toro and Avia fought. [Note: description needed.]" },
@@ -80,7 +80,7 @@ const FLOWS = [];
 
 // Phase years are placeholders. Present day is 3520.
 const ERAS = [
-  { name: "Phase 1 the initial Settlers",  start: 1200, end: 1554 },
+  { name: "Phase 1 the initial Settlers",  start: 1100, end: 1554 },
   { name: "Phase 2 the initial conquers",  start: 1554, end: 1800 },
   { name: "Phase three infighting",        start: 1800, end: 1900 },
   { name: "Phase 4 the second conquerors", start: 1900, end: 2000 },
@@ -108,18 +108,6 @@ const PEOPLE = [
 // (setup, turning point, payoff) and 4–7 steps. More text needed for every story.]
 const STORIES = [
   {
-    id: "colite",
-    title: "The Colite",
-    paragraphs: ["Ascension of the god of writing."],
-    note: "[Note: story text and steps needed.]",
-  },
-  {
-    id: "gods-founding",
-    title: "Gods founding the islands",
-    paragraphs: ["all the loyalists etc appear."],
-    note: "[Note: story text, steps and a date needed.]",
-  },
-  {
     id: "twelth-founds-avia",
     title: "Twelth founds Avia",
     paragraphs: ["she founded Avia the first country for 50 yrs then Toro came then the war"],
@@ -129,6 +117,26 @@ const STORIES = [
     id: "cobris-found-toro",
     title: "Toro founded",
     paragraphs: ["they are the founders of the Toro, it didn't exist before them", "It was the Grim Three of the Cobris."],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
+    id: "colite",
+    title: "The Colite",
+    paragraphs: ["Ascension of the god of writing."],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
+    id: "gods-founding",
+    title: "Loyalists emerge",
+    paragraphs: ["all the loyalists etc appear."],
+    note: "[Note: story text, steps and a date needed.]",
+  },
+  {
+    id: "great-event",
+    title: "Gods step back",
+    paragraphs: [
+      "After which gods leave the islands and go loose and not really interacting.",
+    ],
     note: "[Note: story text, steps and a date needed.]",
   },
   {
@@ -142,22 +150,14 @@ const STORIES = [
   },
   {
     id: "cobris-war",
-    title: "Cobris wage war against Twelth",
-    paragraphs: ["Cobris wage war against Twelth."],
+    title: "Religious campaign against Twelth",
+    paragraphs: ["Religious leaders of other pantheons don't like Twelth and try to squash her following. As part of this, Toro attacks Avia."],
     note: "[Note: story text, steps and a date needed.]",
   },
   {
     id: "toro-avia",
     title: "Toro and Avia fought",
     paragraphs: ["then Toro and Avia fought"],
-    note: "[Note: story text, steps and a date needed.]",
-  },
-  {
-    id: "great-event",
-    title: "Gods step back",
-    paragraphs: [
-      "After which gods leave the islands and go loose and not really interacting.",
-    ],
     note: "[Note: story text, steps and a date needed.]",
   },
   {
@@ -212,7 +212,7 @@ const STORIES = [
     title: "Merfolk arrive in the Elvish islands",
     paragraphs: ["first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave."],
     note: "[Note: story text and steps needed.]",
-  }
+  },
 ];
 
 // Text copied exactly from the initial hit list for the Gods.
