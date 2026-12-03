@@ -127,12 +127,13 @@ const EVENTS = [
 // Who holds a country's islands when it isn't ruling itself (used by the Countries map at a given year).
 // lane's islands are drawn in the colour of `by` from start to end, if `by` exists then.
 // `as` is the caption under the country's name (default: "<by> rule").
+// absorbed: true = the country doesn't exist yet; its islands are simply part of `by` (no label, no border, links to `by`).
 const CONTROL = [
   { lane: "avia", start: 1312, end: 1432, by: "toro" },     // Toro rule
   { lane: "avia", start: 1600, end: 1800, by: "torlius" },  // Torlius rule
   { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
-  { lane: "pcf", start: 900, end: 2600, by: "toro", as: "Part of Toro" },   // until the split
-  { lane: "pcg", start: 900, end: 2600, by: "toro", as: "Part of Toro" },
+  { lane: "pcf", start: 900, end: 2600, by: "toro", absorbed: true },   // just Toro until the split
+  { lane: "pcg", start: 900, end: 2600, by: "toro", absorbed: true },
 ];
 
 const FLOWS = [

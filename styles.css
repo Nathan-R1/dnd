@@ -766,3 +766,6 @@ body.map-viewer-open { overflow: hidden; }
 .map-year-now:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
 :root { --unclaimed: rgba(120, 100, 80, 0.22); }
 .map-unclaimed .map-name, .map-unclaimed .map-type { display: none; }
+/* A country that doesn't exist yet and is just part of another: no label, no border between them. */
+.map-absorbed .map-name, .map-absorbed .map-type { display: none; }
+.map-absorbed .map-shape { stroke: var(--accent); }

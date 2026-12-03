@@ -63,7 +63,7 @@
     const l = laneOf(id);
     const ctl = (typeof CONTROL !== "undefined" ? CONTROL : []).find(c => c.lane === id && c.start <= y && y < c.end);
     if (ctl && hasHistory(ctl.by) && existsAt(ctl.by, y)) {
-      return { owner: ctl.by, sub: ctl.as || `${laneOf(ctl.by).name} rule` };
+      return { owner: ctl.by, sub: ctl.as || `${laneOf(ctl.by).name} rule`, absorbed: !!ctl.absorbed };
     }
     if (!hasHistory(id)) return { owner: id, sub: l.type || "" };
     const p = phaseAt(id, y);
@@ -77,8 +77,12 @@
     const id = a.getAttribute("data-lane"), st = stateAt(id, mapYear), l = laneOf(id);
     a.style.setProperty("--accent", st.owner ? laneOf(st.owner).color : "var(--unclaimed)");
     a.classList.toggle("map-unclaimed", !st.owner);
+    a.classList.toggle("map-absorbed", !!st.absorbed);
     if (a.subText) a.subText.textContent = st.sub;
-    a.setAttribute("aria-label", st.owner ? `${l.name}${st.sub ? `, ${st.sub}` : ""}` : `${l.name}, not yet founded`);
+    // An absorbed country is just part of its owner: link and describe the owner instead.
+    const shown = st.absorbed ? laneOf(st.owner) : l;
+    a.setAttribute("href", `#c-${shown.id}`);
+    a.setAttribute("aria-label", st.owner ? (st.absorbed ? shown.name : `${l.name}${st.sub ? `, ${st.sub}` : ""}`) : `${l.name}, not yet founded`);
   }
   function setYear(y, updateUrl) {
     mapYear = Math.max(YEAR_MIN, Math.min(YEAR_MAX, Math.round(y)));
