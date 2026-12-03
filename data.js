@@ -157,7 +157,7 @@ const GODS = [
     members: [
       { name: "The Falcon", title: "god of the east trade wind" },
       { name: "The Jackal", title: "Goddess of The Fishermen, the steady mast and the ocean grave" },
-      { name: "The Stonefish", title: "[Note: title needed]" },
+      { name: "The Stonefish", title: "god of dusk" },
     ],
     note: "[Note: their planar domain needed.]" },
   { id: "keeper", name: "[Note: name needed]",
