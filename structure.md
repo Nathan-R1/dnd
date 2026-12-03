@@ -1,6 +1,6 @@
 # Structure
 
-This file describes how the pages are built and how they should look. It deliberately contains no content: every event, kingdom, era and person lives in `data.js`. To change what the site says, edit `data.js`. To change how it looks or behaves, follow this file.
+This file describes how the pages are built and how they should look. It deliberately contains no content: the site name, calendar, every event, kingdom, era and person lives in `data.js`. To change what the site says, edit `data.js`. To change how it looks or behaves, follow this file.
 
 ## Files
 
@@ -10,7 +10,7 @@ This file describes how the pages are built and how they should look. It deliber
 ├── people.html   # People page
 ├── story.html    # Story page
 ├── styles.css    # shared styles and theme tokens for all pages
-├── data.js       # all content (LANES, PHASES, EVENTS, FLOWS, ERAS, PEOPLE, STORIES)
+├── data.js       # all content (SITE, LANES, PHASES, EVENTS, FLOWS, ERAS, PEOPLE, STORIES)
 ├── app.js        # Timeline renderer
 ├── people.js     # People renderer
 └── story.js      # Story renderer
@@ -36,12 +36,12 @@ The Story page is the one exception: it replaces the masthead with a centred sto
 
 ## Visual style
 
-- **Theme**: a warm papyrus background, dark ink text, and gold and lapis accents. Dark mode uses a deep night-blue background with gold and cream.
+- **Theme**: a warm parchment background, dark ink text, and gold and lapis accents. Dark mode uses a deep night-blue background with gold and cream.
 - **Tokens**: all colors are CSS custom properties on `:root` in `styles.css`, with dark-mode overrides under `prefers-color-scheme: dark` and `[data-theme="dark"]`. Components use tokens only and never raw hex values.
 - **Lane colors**: each lane has its own token (`--lane-<id>`). Anything tied to a lane (bars, dots, card accents) uses that lane's color.
 - **Type**: a display serif (Cinzel) for headings, names and era labels, and a sans-serif (Inter) for everything else.
 - **Surfaces**: raised panels and cards use `--bg-raised`, a 1px `--rule` border and a 12px radius.
-- **Charts**: keep the data-ink high: thin grid lines every 500 years, faint alternating era bands behind the data, and bold marks for the data itself.
+- **Charts**: keep the data-ink high: thin grid lines at every major tick, faint alternating era bands behind the data, and bold marks for the data itself.
 
 ## Timeline page (`index.html`, `app.js`)
 
@@ -51,11 +51,11 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 
 | Column | Contents |
 |---|---|
-| Axis | Year ticks (major every 500 years, minor every 100) and rotated era names inside each era band |
+| Axis | Year ticks (major every `SITE.timeline.major` years, minor every `minor`) and rotated era names inside each era band |
 | Events | A marker per event, its label and its date |
 | Lanes | One vertical lane per entry in `LANES`, in the order given there |
 
-- **Scale**: piecewise linear, set by the `CFG` constants in `app.js` (`START`, `END`, `BREAK`, `PX_EARLY`, `PX_MAIN`). Draw a break mark on the axis where the scale changes, with a short label on each side.
+- **Scale**: piecewise linear, set by `SITE.timeline` in `data.js` (`start`, `end`, `break`, `pxEarly`, `pxMain`, `major`, `minor`), which `app.js` reads into `CFG`. Draw a break mark on the axis where the scale changes, with a short label on each side.
 - **Sticky bar**: stays at the top while scrolling. It holds the "Jump to" era picker and the column headings, which are aligned to the chart columns: lane names with color swatches, abbreviated to `short` when lanes are narrow.
 - **Header legend**: a toggle button per event type (each showing its marker) and keys for the bar, hatching, flow and connector styles.
 
@@ -84,7 +84,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 
 A raised panel at the top holding a horizontal chart:
 
-- The x-axis is years, from just before the earliest person up to 1 BC/AD. Ticks every 500 years, with faint era bands behind.
+- The x-axis is years, from just before the earliest person up to at least year 0. Ticks every `SITE.timeline.major` years, with faint era bands behind.
 - There is one row per person, sorted by earliest known date and numbered `01`, `02` and so on.
 - **Lifetime**: a thin line. **Reign**: a thick rounded bar on top of it. **Known only from activity**: a dot.
 - Everything uses the person's lane color.
@@ -132,17 +132,18 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 ### Writing rules for stories
 
 - Each story is **exactly three paragraphs**: setup, turning point, payoff.
-- Keep it tight and witty: short sentences, concrete detail, and at most one joke per paragraph. The wit should come from the facts, never from making things up.
+- Keep it tight and witty: short sentences, concrete detail, and at most one joke per paragraph. The wit should come from the setting lore and must never contradict it.
 - End on a line that lands: the last sentence of the last paragraph should be the one people remember.
-- Anything uncertain or traditional is flagged in the text ("later tradition says…") or in the `note`.
+- Anything uncertain, legendary or still a placeholder is flagged in the text ("legend says…") or in the `note`.
 - Steps are short labels (about 2–6 words) with a date or era. Use 4–7 of them.
 
 ## Data contract (`data.js`)
 
-Years are signed integers: negative is BC and positive is AD. There is no year 0. Set `approx: true` to add a "c." prefix.
+Years are signed integers in the setting's own calendar: negative is before year 1 and positive is after it, with suffixes from `SITE.calendar`. There is no year 0. Set `approx: true` to add a "c." prefix.
 
 | Global | Shape |
 |---|---|
+| `SITE` | `{ name, calendar: { after, before, zero }, timeline: { start, end, break, pxEarly, pxMain, major, minor } }`. `zero` labels the axis at year 0. `start` must be a multiple of `minor` |
 | `LANES` | `{ id, name, short, color }`. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, note }` |

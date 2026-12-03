@@ -5,12 +5,14 @@
   const NS = "http://www.w3.org/2000/svg";
   const laneById = Object.fromEntries(LANES.map(l => [l.id, l]));
 
-  // ---- Formatting (negative = BC, positive = AD) ------------------------
-  const fmt = yr => (yr < 0 ? `${-yr} BC` : `${yr} AD`);
+  // ---- Formatting (negative = before, positive = after) -----------------
+  const CAL = SITE.calendar;
+  const STEP = SITE.timeline.major;
+  const fmt = yr => (yr < 0 ? `${-yr} ${CAL.before}` : `${yr} ${CAL.after}`).trim();
   function fmtRange(start, end, approx) {
     const c = approx ? "c. " : "";
-    if (start < 0 && end < 0) return `${c}${-start}–${-end} BC`;
-    if (start > 0 && end > 0) return `${c}${start}–${end} AD`;
+    if (start < 0 && end < 0) return `${c}${-start}–${-end} ${CAL.before}`.trim();
+    if (start > 0 && end > 0) return `${c}${start}–${end} ${CAL.after}`.trim();
     return `${c}${fmt(start)} – ${fmt(end)}`;
   }
   function lifeText(p) {
@@ -55,7 +57,7 @@
 
   function renderChart() {
     const W = Math.max(560, chart.clientWidth);
-    const min = Math.floor((people[0].s[0] - 100) / 500) * 500;
+    const min = Math.floor((people[0].s[0] - STEP / 5) / STEP) * STEP;
     const max = Math.max(0, Math.ceil(people.reduce((m, q) => Math.max(m, q.s[1]), -Infinity) / 100) * 100);
     const PAD_L = 16, PAD_R = 16, TOP = 30, ROW = 28;
     const H = TOP + people.length * ROW + 12;
@@ -74,10 +76,10 @@
       el("rect", { x: x(a), y: TOP - 8, width: x(b) - x(a), height: H - TOP, class: i % 2 ? "band-b" : "band-a" }, svg)
         .appendChild(el("title", {})).textContent = e.name;
     });
-    for (let yr = min; yr <= max; yr += 500) {
+    for (let yr = min; yr <= max; yr += STEP) {
       el("line", { x1: x(yr), x2: x(yr), y1: TOP - 8, y2: H, class: "grid" }, svg);
       const t = el("text", { x: x(yr), y: 14, class: "tick-label", "text-anchor": yr === min ? "start" : yr === max ? "end" : "middle" }, svg);
-      t.textContent = yr === 0 ? "BC | AD" : fmt(yr);
+      t.textContent = yr === 0 ? CAL.zero : fmt(yr);
     }
 
     people.forEach(({ p, s }, i) => {

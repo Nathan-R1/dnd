@@ -1,14 +1,16 @@
-/* Ancient Egypt timeline renderer. All content comes from data.js. */
+/* Timeline renderer. All content comes from data.js. */
 (() => {
   "use strict";
 
   // ---- Tunable constants ------------------------------------------------
   const CFG = {
-    START: -5000,
-    END: 100,
-    BREAK: -3200,      // scale changes here
-    PX_EARLY: 0.4,     // px per year before BREAK
-    PX_MAIN: 2,        // px per year after BREAK
+    START: SITE.timeline.start,
+    END: SITE.timeline.end,
+    BREAK: SITE.timeline.break,       // scale changes here
+    PX_EARLY: SITE.timeline.pxEarly,  // px per year before BREAK
+    PX_MAIN: SITE.timeline.pxMain,    // px per year after BREAK
+    MAJOR: SITE.timeline.major,       // labelled tick + grid line every N years
+    MINOR: SITE.timeline.minor,       // small tick every N years
     TOP: 40,
     BOTTOM: 90,
     MIN_WIDTH: 620,    // below this the chart scrolls sideways
@@ -39,14 +41,15 @@
   }
   const HEIGHT = Y(CFG.END) + CFG.BOTTOM;
 
-  // ---- Formatting (no year 0: negative = BC, positive = AD) --------------
-  const fmt = yr => (yr < 0 ? `${-yr} BC` : `${yr} AD`);
+  // ---- Formatting (no year 0: negative = before, positive = after) -------
+  const CAL = SITE.calendar;
+  const fmt = yr => (yr < 0 ? `${-yr} ${CAL.before}` : `${yr} ${CAL.after}`).trim();
   function fmtRange(start, end, approx, continues) {
     const c = approx ? "c. " : "";
     if (end == null) return c + fmt(start);
-    if (continues) return `${c}${fmt(start)} – beyond 100 AD`;
-    if (start < 0 && end < 0) return `${c}${-start}–${-end} BC`;
-    if (start > 0 && end > 0) return `${c}${start}–${end} AD`;
+    if (continues) return `${c}${fmt(start)} – beyond ${fmt(CFG.END)}`;
+    if (start < 0 && end < 0) return `${c}${-start}–${-end} ${CAL.before}`.trim();
+    if (start > 0 && end > 0) return `${c}${start}–${end} ${CAL.after}`.trim();
     return `${c}${fmt(start)} – ${fmt(end)}`;
   }
 
@@ -151,7 +154,7 @@
     const svg = el("svg", {
       width: L.W, height: HEIGHT, viewBox: `0 0 ${L.W} ${HEIGHT}`,
       role: "img",
-      "aria-label": "Vertical timeline of ancient Egypt from 5000 BC to 100 AD, with lanes for Kush, Upper Egypt, Lower Egypt, unified Egypt, the Hittites and Rome.",
+      "aria-label": `Vertical timeline of ${SITE.name} from ${fmt(CFG.START)} to ${fmt(CFG.END)}, with lanes for ${LANES.map(l => l.name).join(", ")}.`,
     }, chart);
     svgRoot = svg;
 
@@ -214,20 +217,21 @@
     const yb = Y(CFG.BREAK);
     el("line", { x1: L.axisX, x2: L.axisX, y1: CFG.TOP, y2: Y(CFG.END), class: "axis-line" }, gAxis);
 
-    for (let yr = CFG.START; yr <= CFG.END; yr += 100) {
+    for (let yr = CFG.START; yr <= CFG.END; yr += CFG.MINOR) {
       const y = Y(yr);
-      const major = yr % 500 === 0;
+      const major = yr % CFG.MAJOR === 0;
       if (major) el("line", { x1: L.axisX, x2: L.W, y1: y, y2: y, class: "grid" }, gGrid);
       el("line", { x1: L.axisX - (major ? 10 : 5), x2: L.axisX, y1: y, y2: y, class: major ? "tick major" : "tick" }, gAxis);
       if (major || yr === CFG.END) {
         const t = el("text", {
           x: L.axisX - 14, y, class: "tick-label", "text-anchor": "end", "dominant-baseline": "middle",
         }, gAxis);
-        t.textContent = yr === 0 ? "BC | AD" : fmt(yr);
+        t.textContent = yr === 0 ? CAL.zero : fmt(yr);
       }
     }
 
-    // Scale break marker
+    // Scale break marker (only when the scale actually changes)
+    if (CFG.BREAK <= CFG.START) return;
     el("line", { x1: L.axisX, x2: L.W, y1: yb, y2: yb, class: "break-line" }, gGrid);
     el("rect", { x: L.axisX - 7, y: yb - 5, width: 14, height: 10, class: "break-cover" }, gAxis);
     el("line", { x1: L.axisX - 7, y1: yb - 1, x2: L.axisX + 7, y2: yb - 6, class: "break-mark" }, gAxis);
@@ -235,7 +239,7 @@
     const t1 = el("text", { x: L.eventsX + 8, y: yb - 8, class: "break-label" }, gAxis);
     t1.textContent = "↑ compressed scale";
     const t2 = el("text", { x: L.eventsX + 8, y: yb + 16, class: "break-label" }, gAxis);
-    t2.textContent = "↓ scale changes: 5× more detail";
+    t2.textContent = `↓ scale changes: ${Math.round(CFG.PX_MAIN / CFG.PX_EARLY)}× more detail`;
   }
 
   function drawLanes(gGuides, gPhases, L) {

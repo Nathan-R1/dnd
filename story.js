@@ -18,7 +18,7 @@
     return n;
   };
 
-  document.title = `${story.title} · Ancient Egypt`;
+  document.title = `${story.title} · ${SITE.name}`;
   $("story-kicker").textContent = story.kicker || "Story";
   $("story-title").textContent = story.title;
   $("story-dek").textContent = story.dek || "";
