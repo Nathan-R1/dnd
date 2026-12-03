@@ -28,7 +28,7 @@ const LANES = [
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
-  { lane: "toro", name: "Toro", start: 1259, end: 3520,
+  { lane: "toro", name: "Toro", start: 1157, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Avia", start: 1110, end: 3520,
     note: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
@@ -54,7 +54,7 @@ const EVENTS = [
     note: "Religious leaders of other pantheons don't like Twelth and try to squash her following. As part of this, Toro attacks Avia." },
   { year: 1157, name: "Toro founded", story: "cobris-found-toro", type: "political", lanes: ["toro"],
     note: "they are the founders of the Toro, it didn't exist before them. It was the Grim Three of the Cobris." },
-  { year: 1259, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
+  { year: 1157, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
     note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants. the walk is where Toro came from, they walked from the plane of dusk." },
   { year: 1210, name: "Gods step back", story: "great-event", type: "political", lanes: ["avia"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
