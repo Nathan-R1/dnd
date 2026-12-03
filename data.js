@@ -154,7 +154,7 @@ const GODS = [
     text: "fake God of the islands that people worship but isn't real" },
   { id: "cobris", name: "Cobris",
     text: "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
-    members: ["The Falcon", "The Jackal", "Scary sea creature [Note: name needed]"],
+    members: ["The Falcon", "The Jackal", "The Stonefish"],
     note: "[Note: their planar domain needed.]" },
   { id: "keeper", name: "[Note: name needed]",
     text: "loyalist god who was a planar keeper for other loyalist gods, holiday home vibes" },
