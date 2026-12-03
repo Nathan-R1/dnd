@@ -59,7 +59,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 | Events | A marker per event, its label and its date |
 | Lanes | One vertical lane per entry in `LANES`, in the order given there |
 
-- **Scale**: piecewise linear, set by `SITE.timeline` in `data.js` (`start`, `end`, `break`, `pxEarly`, `pxMain`, `major`, `minor`), which `app.js` reads into `CFG`. Draw a break mark on the axis where the scale changes, with a short label on each side.
+- **Scale**: piecewise linear, set by `SITE.timeline.segments` in `data.js` (a list of `{ from, to, px }` stretches, px per year), which `app.js` reads into `CFG`. Draw a break mark on the axis wherever the px per year changes, with a short label saying whether the scale below is compressed or more detailed.
 - **Sticky bar**: stays at the top while scrolling. It holds the "Jump to" era picker and the column headings, which are aligned to the chart columns: lane names with color swatches, abbreviated to `short` when lanes are narrow.
 - **Header legend**: a toggle button per event type (each showing its marker) and keys for the bar, hatching, flow and connector styles.
 
@@ -162,7 +162,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 
 | Global | Shape |
 |---|---|
-| `SITE` | `{ name, calendar: { after, before, zero }, timeline: { start, end, break, pxEarly, pxMain, major, minor } }`. `zero` labels the axis at year 0. `start` must be a multiple of `minor` |
+| `SITE` | `{ name, calendar: { after, before, zero }, timeline: { segments: [{ from, to, px }], major, minor } }`. Segments are contiguous and in order. `zero` labels the axis at year 0. The first `from` must be a multiple of `minor` |
 | `LANES` | `{ id, name, type?, short, color }`. `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, story?, note }`. `story` is an id in `STORIES`; every event should have one |

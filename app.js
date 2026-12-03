@@ -4,11 +4,9 @@
 
   // ---- Tunable constants ------------------------------------------------
   const CFG = {
-    START: SITE.timeline.start,
-    END: SITE.timeline.end,
-    BREAK: SITE.timeline.break,       // scale changes here
-    PX_EARLY: SITE.timeline.pxEarly,  // px per year before BREAK
-    PX_MAIN: SITE.timeline.pxMain,    // px per year after BREAK
+    SEGMENTS: SITE.timeline.segments, // [{ from, to, px }]: px per year in each stretch
+    START: SITE.timeline.segments[0].from,
+    END: SITE.timeline.segments[SITE.timeline.segments.length - 1].to,
     MAJOR: SITE.timeline.major,       // labelled tick + grid line every N years
     MINOR: SITE.timeline.minor,       // small tick every N years
     TOP: 40,
@@ -36,8 +34,12 @@
   // ---- Scale ------------------------------------------------------------
   function Y(yr) {
     yr = Math.max(CFG.START, Math.min(CFG.END, yr));
-    if (yr <= CFG.BREAK) return CFG.TOP + (yr - CFG.START) * CFG.PX_EARLY;
-    return CFG.TOP + (CFG.BREAK - CFG.START) * CFG.PX_EARLY + (yr - CFG.BREAK) * CFG.PX_MAIN;
+    let y = CFG.TOP;
+    for (const s of CFG.SEGMENTS) {
+      if (yr <= s.from) break;
+      y += (Math.min(yr, s.to) - s.from) * s.px;
+    }
+    return y;
   }
   const HEIGHT = Y(CFG.END) + CFG.BOTTOM;
 
@@ -237,7 +239,6 @@
   }
 
   function drawAxis(gGrid, gAxis, L) {
-    const yb = Y(CFG.BREAK);
     el("line", { x1: L.axisX, x2: L.axisX, y1: CFG.TOP, y2: Y(CFG.END), class: "axis-line" }, gAxis);
 
     for (let yr = CFG.START; yr <= CFG.END; yr += CFG.MINOR) {
@@ -253,16 +254,21 @@
       }
     }
 
-    // Scale break marker (only when the scale actually changes)
-    if (CFG.BREAK <= CFG.START) return;
-    el("line", { x1: L.axisX, x2: L.W, y1: yb, y2: yb, class: "break-line" }, gGrid);
-    el("rect", { x: L.axisX - 7, y: yb - 5, width: 14, height: 10, class: "break-cover" }, gAxis);
-    el("line", { x1: L.axisX - 7, y1: yb - 1, x2: L.axisX + 7, y2: yb - 6, class: "break-mark" }, gAxis);
-    el("line", { x1: L.axisX - 7, y1: yb + 6, x2: L.axisX + 7, y2: yb + 1, class: "break-mark" }, gAxis);
-    const t1 = el("text", { x: L.eventsX + 8, y: yb - 8, class: "break-label" }, gAxis);
-    t1.textContent = "↑ compressed scale";
-    const t2 = el("text", { x: L.eventsX + 8, y: yb + 16, class: "break-label" }, gAxis);
-    t2.textContent = `↓ scale changes: ${Math.round(CFG.PX_MAIN / CFG.PX_EARLY)}× more detail`;
+    // Scale break markers wherever the px-per-year changes between segments
+    CFG.SEGMENTS.forEach((s, i) => {
+      const prev = CFG.SEGMENTS[i - 1];
+      if (!prev || prev.px === s.px) return;
+      const yb = Y(s.from);
+      el("line", { x1: L.axisX, x2: L.W, y1: yb, y2: yb, class: "break-line" }, gGrid);
+      el("rect", { x: L.axisX - 7, y: yb - 5, width: 14, height: 10, class: "break-cover" }, gAxis);
+      el("line", { x1: L.axisX - 7, y1: yb - 1, x2: L.axisX + 7, y2: yb - 6, class: "break-mark" }, gAxis);
+      el("line", { x1: L.axisX - 7, y1: yb + 6, x2: L.axisX + 7, y2: yb + 1, class: "break-mark" }, gAxis);
+      const ratio = Math.round(Math.max(s.px, prev.px) / Math.min(s.px, prev.px));
+      const t = el("text", { x: L.eventsX + 8, y: yb + 16, class: "break-label" }, gAxis);
+      t.textContent = s.px < prev.px
+        ? `↓ compressed scale: ${ratio}× less detail`
+        : `↓ scale changes: ${ratio}× more detail`;
+    });
   }
 
   function drawLanes(gGuides, gPhases, L) {

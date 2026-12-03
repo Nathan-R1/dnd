@@ -1,13 +1,20 @@
 // All content for the site lives in this file.
 // Text is copied exactly from the setting notes. Anything in [Note: …] marks where more text is needed.
-// Years are signed integers. There is no year 0. Every year here is a placeholder.
+// Years are signed integers. There is no year 0. Present day is 3520. Most years here are placeholders.
 
 const SITE = {
   name: "Elvish colonies",
   // Suffixes for years (e.g. "AW"). Left empty until the setting has a calendar.
   calendar: { after: "", before: "", zero: "0" },
-  // Timeline scale. break = start means no scale change.
-  timeline: { start: 0, end: 1300, break: 0, pxEarly: 2, pxMain: 2, major: 100, minor: 25 },
+  // Timeline scale: px per year for each stretch. The isolated age (2000 to present day, 3520)
+  // has little in it, so it is drawn compressed.
+  timeline: {
+    segments: [
+      { from: 1200, to: 2000, px: 2 },
+      { from: 2000, to: 3520, px: 0.25 },
+    ],
+    major: 100, minor: 25,
+  },
 };
 
 const LANES = [
@@ -21,68 +28,73 @@ const LANES = [
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
-  { lane: "toro", name: "Toro", start: 50, end: 1300,
+  { lane: "toro", name: "Toro", start: 1259, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
-  { lane: "avia", name: "Avia", start: 1, end: 1300,
+  { lane: "avia", name: "Avia", start: 1210, end: 3520,
     note: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
-  { lane: "torlius", name: "Torlius", start: 105, end: 1300,
+  { lane: "torlius", name: "Torlius", start: 1314, end: 3520,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
-  { lane: "rix", name: "Rix Collective", start: 105, end: 1300,
+  { lane: "rix", name: "Rix Collective", start: 1314, end: 3520,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
-  { lane: "hedria", name: "State of Hedria", start: 105, end: 1300,
+  { lane: "hedria", name: "State of Hedria", start: 1314, end: 3520,
     note: "[Note: description and dates needed.]" },
-  { lane: "intite", name: "Intite Empire", start: 105, end: 1300,
+  { lane: "intite", name: "Intite Empire", start: 1314, end: 3520,
     note: "[Note: description and dates needed.]" },
 ];
 
 // type: construction | ruler | battle | political. All years are placeholders.
 const EVENTS = [
-  { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: [],
-    note: "[Note: description needed.]" },
-  { year: 1, name: "Twelth founds Avia", story: "twelth-founds-avia", type: "political", lanes: ["avia"],
+  { year: 1200, name: "The Colite", story: "colite", type: "political", lanes: [],
+    note: "Ascension of the god of writing. [Note: description needed.]" },
+  { year: 1205, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: [],
+    note: "all the loyalists etc appear. [Note: description needed.]" },
+  { year: 1210, name: "Twelth founds Avia", story: "twelth-founds-avia", type: "political", lanes: ["avia"],
     note: "she founded Avia the first country for 50 yrs then Toro came then the war" },
-  { year: 100, name: "Cobris wage war against Twelth", story: "cobris-war", type: "battle", lanes: ["toro", "avia"],
+  { start: 1309, end: 1311, name: "Cobris wage war against Twelth", story: "cobris-war", type: "battle", lanes: ["toro", "avia"],
     note: "Cobris wage war against Twelth. [Note: description needed.]" },
-  { year: 48, name: "Cobris found Toro", story: "cobris-found-toro", type: "political", lanes: ["toro"],
+  { year: 1257, name: "Cobris found Toro", story: "cobris-found-toro", type: "political", lanes: ["toro"],
     note: "they are the founders of the Toro, it didn't exist before them" },
-  { year: 50, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
+  { year: 1259, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
     note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants. the walk is where Toro came from, they walked from the plane of dusk." },
-  { year: 345, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
+  { year: 1554, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
-  { year: 103, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
+  { year: 1312, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
     note: "then Toro and Avia fought. [Note: description needed.]" },
-  { year: 145, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
+  { year: 1354, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
-  { year: 445, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
+  { year: 1654, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
     note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective." },
-  { year: 495, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
+  { year: 1704, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
     note: "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power." },
-  { year: 545, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["toro", "torlius"], flow: { from: "toro", to: "torlius" },
+  { year: 1754, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["toro", "torlius"], flow: { from: "toro", to: "torlius" },
     note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
+  { year: 2000, name: "Catastrophic event", story: "catastrophe", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
+    note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
 ];
 
 const FLOWS = [];
 
-// Phase years are placeholders.
+// Phase years are placeholders. Present day is 3520.
 const ERAS = [
-  { name: "Phase 1 the initial Settlers",  start: 0,   end: 345 },
-  { name: "Phase 2 the initial conquers",  start: 345, end: 645 },
-  { name: "Phase three infighting",        start: 645, end: 945 },
-  { name: "Phase 4 the second conquerors", start: 945, end: 1300 },
+  { name: "Phase 1 the initial Settlers",  start: 1200, end: 1554 },
+  { name: "Phase 2 the initial conquers",  start: 1554, end: 1800 },
+  { name: "Phase three infighting",        start: 1800, end: 1900 },
+  { name: "Phase 4 the second conquerors", start: 1900, end: 2000 },
+  { name: "The isolated age",              start: 2000, end: 3520 },
 ];
 
 // All years are placeholders. [Note: notable people needed for Toro, Avia, State of Hedria and Intite Empire.]
 const PEOPLE = [
-  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 50,
+  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 1259,
     bio: "she was just a random woman but her body was found petrified in a formerly volcanic island and those who found her named her a God and built a temple around her encased form.",
     deed: "The legends say has a human form where she comes and is the guiding light for ships and she calms storms." },
-  { id: "norhub", name: "Norhub", role: "Torlius", lane: "torlius", active: 395,
+  { id: "norhub", name: "Norhub", role: "Torlius", lane: "torlius", active: 1604,
     bio: "a famous ship captain who's writing is almost all attributed to Norhuba.",
     deed: "He was the discovered of (place) and won the battle of (battle)." },
-  { id: "toreshas", name: "The Toreshas", role: "banished couple", active: 1,
+  { id: "toreshas", name: "The Toreshas", role: "banished couple", active: 1210,
     bio: "Twelth, the Goddess of Exile, took in the banished couple The Toreshas. [Note: country and dates needed.]",
     deed: "[Note: greatest feat needed.]" },
-  { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 445,
+  { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 1654,
     bio: "Great matron who united the kingdoms.",
     deed: "She is also credited with finding the \"island of salt\"." },
 ];
@@ -92,21 +104,21 @@ const PEOPLE = [
 // (setup, turning point, payoff) and 4–7 steps. More text needed for every story.]
 const STORIES = [
   {
+    id: "colite",
+    title: "The Colite",
+    paragraphs: ["Ascension of the god of writing."],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
     id: "gods-founding",
     title: "Gods founding the islands",
-    paragraphs: ["[Note: story text needed.]"],
+    paragraphs: ["all the loyalists etc appear."],
     note: "[Note: story text, steps and a date needed.]",
   },
   {
     id: "twelth-founds-avia",
     title: "Twelth founds Avia",
     paragraphs: ["she founded Avia the first country for 50 yrs then Toro came then the war"],
-    note: "[Note: story text, steps and a date needed.]",
-  },
-  {
-    id: "cobris-war",
-    title: "Cobris wage war against Twelth",
-    paragraphs: ["Cobris wage war against Twelth."],
     note: "[Note: story text, steps and a date needed.]",
   },
   {
@@ -123,6 +135,12 @@ const STORIES = [
       "the walk is where Toro came from, they walked from the plane of dusk",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
+    id: "cobris-war",
+    title: "Cobris wage war against Twelth",
+    paragraphs: ["Cobris wage war against Twelth."],
+    note: "[Note: story text, steps and a date needed.]",
   },
   {
     id: "toro-avia",
@@ -171,6 +189,12 @@ const STORIES = [
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
+  {
+    id: "catastrophe",
+    title: "Catastrophic event",
+    paragraphs: ["a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts."],
+    note: "[Note: name, story text and steps needed.]",
+  }
 ];
 
 // Text copied exactly from the initial hit list for the Gods.
