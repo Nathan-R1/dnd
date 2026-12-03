@@ -24,7 +24,7 @@ const PHASES = [
   { lane: "toro", name: "Toro", start: 1, end: 1200,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Avia", start: 1, end: 1200,
-    note: "Perhaps the contrast to the Toro Avia Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avia have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
+    note: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
   { lane: "torlius", name: "Torlius", start: 1, end: 1200,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
   { lane: "rix", name: "Rix Collective", start: 1, end: 1200,
@@ -50,7 +50,7 @@ const EVENTS = [
   { year: 450, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
     note: "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power." },
   { year: 500, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["toro", "torlius"], flow: { from: "toro", to: "torlius" },
-    note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlius warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
+    note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
 ];
 
 const FLOWS = [];
@@ -131,7 +131,7 @@ const STORIES = [
     id: "water-benders",
     title: "The battle of water benders",
     paragraphs: [
-      "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlius warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art.",
+      "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
@@ -163,9 +163,9 @@ const COUNTRIES = [
       { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
   { lane: "avia",
-    description: "Perhaps the contrast to the Toro Avia Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
+    description: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
-      { name: "the royal curse", text: "something about the genetics or environment means 5% or Avia have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
+      { name: "the royal curse", text: "something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
       { name: "Balloons", text: "[Note: more text needed.]" },
     ],
     facts: [] },
