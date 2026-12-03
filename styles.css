@@ -202,6 +202,9 @@ h1 {
 .lanebar-top {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   padding-top: 8px;
 }
 
@@ -738,3 +741,14 @@ body.map-viewer-open { overflow: hidden; }
 .card-compact h3 { margin: 0; font: 700 18px/1.2 Cinzel, Georgia, serif; letter-spacing: 0.02em; }
 .card-compact .card-role { margin: 0; }
 .card-compact .god-alignment { align-self: flex-start; }
+
+/* Timeline: showing one country only */
+.only-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-right: auto; }
+.only-bar[hidden] { display: none; }
+.only-label strong { font-weight: 700; }
+.only-clear {
+  padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--ink); color: var(--bg); font: 600 12px/1 Inter, sans-serif; cursor: pointer;
+}
+.only-clear:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.lane-head-off { opacity: 0.3; }

@@ -11,7 +11,7 @@
     MINOR: SITE.timeline.minor,       // small tick every N years
     TOP: 40,
     BOTTOM: 90,
-    MIN_WIDTH: 620,    // below this the chart scrolls sideways
+    MIN_WIDTH: 720,    // below this the chart scrolls sideways
   };
 
   // ---- Zoom windows -----------------------------------------------------
@@ -70,6 +70,10 @@
   const laneIndex = Object.fromEntries(TL_LANES.map((l, i) => [l.id, i]));
   const laneById = Object.fromEntries(TL_LANES.map(l => [l.id, l]));
   const hiddenTypes = new Set();
+  // When set, only this country's bars, events and merges/splits are drawn.
+  let onlyLane = null;
+  const showsLane = id => !onlyLane || id === onlyLane;
+  const touchesOnly = lanes => !onlyLane || lanes.includes(onlyLane);
 
   const LABEL_FONT = "500 13px Inter, system-ui, sans-serif";
   const DATE_FONT = "400 11px Inter, system-ui, sans-serif";
@@ -127,7 +131,8 @@
     const W = Math.max(CFG.MIN_WIDTH, containerW);
     const narrow = W < 900;
     const axisW = narrow ? 86 : 120;
-    const laneW = Math.max(54, Math.min(104, (W - axisW - 300) / TL_LANES.length));
+    // Narrow country columns leave the event labels as much room as possible.
+    const laneW = Math.max(44, Math.min(72, (W - axisW - 420) / TL_LANES.length));
     const lanesW = laneW * TL_LANES.length;
     const eventsX = axisW;
     const eventsW = W - axisW - lanesW;
@@ -196,7 +201,7 @@
     svgRoot.querySelectorAll(".active").forEach(n => n.classList.remove("active"));
   }
 
-  function interactive(node, info, classes) {
+  function interactive(node, info, classes, onClick) {
     node.addEventListener("mouseenter", ev => { showTip(info, ev); focus(classes); });
     node.addEventListener("mousemove", moveTip);
     node.addEventListener("mouseleave", () => {
@@ -206,6 +211,7 @@
     });
     node.addEventListener("click", ev => {
       ev.stopPropagation();
+      if (onClick) { hideTip(); unfocus(); onClick(); return; }
       showTip(info, ev);
       focus(classes);
       if (info.href) hold();
@@ -213,6 +219,31 @@
   }
   document.addEventListener("click", () => { hideTip(); unfocus(); });
   window.addEventListener("scroll", hideTip, { passive: true });
+
+  // ---- Show one country only ----------------------------------------------
+  const onlyBar = document.getElementById("only-bar");
+  function showOnly(id) {
+    onlyLane = id;
+    onlyBar.innerHTML = "";
+    if (id) {
+      const lane = laneById[id];
+      const label = document.createElement("span");
+      label.className = "only-label";
+      label.append("Showing only ");
+      const b = document.createElement("strong");
+      b.textContent = lane.name;
+      b.style.color = lane.color;
+      label.appendChild(b);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "only-clear";
+      btn.textContent = "Show all";
+      btn.addEventListener("click", ev => { ev.stopPropagation(); showOnly(null); });
+      onlyBar.append(label, btn);
+    }
+    onlyBar.hidden = !id;
+    render();
+  }
 
   // ---- Rendering ---------------------------------------------------------
   const chart = document.getElementById("chart");
@@ -334,10 +365,12 @@
 
   function drawLanes(gGuides, gPhases, L) {
     for (const l of TL_LANES) {
+      if (!showsLane(l.id)) continue;
       const x = laneX(L, l.id);
       el("line", { x1: x, x2: x, y1: CFG.TOP, y2: Y(CFG.END), class: `guide dim lane-${l.id}` }, gGuides);
     }
     for (const p of PHASES) {
+      if (!laneById[p.lane] || !showsLane(p.lane)) continue;
       const lane = laneById[p.lane];
       const x = laneX(L, p.lane);
       const y1 = Y(p.start) + 1;
@@ -366,12 +399,13 @@
         date: fmtRange(p.start, p.end, p.approx, p.continues),
         meta: lane.name + (p.style === "hatched" ? " · under foreign rule" : ""),
         note: p.note,
-      }, [`lane-${p.lane}`, `touch-${p.lane}`]);
+      }, [`lane-${p.lane}`, `touch-${p.lane}`], () => showOnly(onlyLane === p.lane ? null : p.lane));
     }
   }
 
   function drawFlows(g, L) {
     for (const f of FLOWS) {
+      if (!touchesOnly([...f.from, ...f.to])) continue;
       const yy = Y(f.year);
       for (const a of f.from) {
         for (const b of f.to) {
@@ -411,7 +445,7 @@
   function drawEvents(gConn, gDots, gEvents, gLabels, L) {
     const items = EVENTS
       .map((e, i) => ({ e, i, yr: e.year ?? e.start }))
-      .filter(({ e }) => !hiddenTypes.has(e.type))
+      .filter(({ e }) => !hiddenTypes.has(e.type) && touchesOnly(e.lanes || []))
       .sort((a, b) => a.yr - b.yr);
 
     let lastBottom = -Infinity;
@@ -515,6 +549,7 @@
       name.textContent = L.laneW < 80 ? l.short : l.name;
       d.append(sw, name);
       d.style.width = `${L.laneW}px`;
+      if (!showsLane(l.id)) d.classList.add("lane-head-off");
       d.style.left = `${x - L.laneW / 2}px`;
       d.style.whiteSpace = "normal";
     }

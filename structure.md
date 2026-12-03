@@ -58,7 +58,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 |---|---|
 | Axis | Year ticks (major every `SITE.timeline.major` years, minor every `minor`) and rotated era names inside each era band |
 | Events | A marker per event, its label and its date |
-| Lanes | One vertical lane per entry in `LANES`, in the order given there |
+| Lanes | One vertical lane per entry in `LANES` (except `timeline: false`), in the order given there. Lanes are kept narrow (44–72px) so the event labels get the room |
 
 - **Scale**: piecewise linear, set by `SITE.timeline.segments` in `data.js` (a list of `{ from, to, px }` stretches, px per year), which `app.js` reads into `CFG`. Draw a break mark on the axis wherever the px per year changes, with a short label saying whether the scale below is compressed or more detailed.
 - **Zoom windows**: wherever two or more events fall within 10 years of each other, `app.js` magnifies that stretch (plus 5 years either side) 5×, on top of the base segments. Tune with optional `SITE.timeline.zoom: { gap, factor, pad, tick }`. Zoomed stretches get a faint gold band, break marks at both ends (no text), small labelled ticks every 5 years, and a "Zoomed in" key in the header legend.
@@ -76,6 +76,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 
 ### Interaction
 
+- **Click or tap a country's bar**: show only that country. Its bars, the events that involve it and its merges/splits stay; everything else is removed (not dimmed) and the events close up. A "Showing only … · Show all" bar appears in the sticky bar; "Show all" or clicking the same bar again brings everything back. Other column headings fade.
 - **Hover or tap any mark**: show a tooltip with the title, date, type or lane, and a note. Related marks stay at full strength and everything else dims.
   - Hovering an event highlights its lanes.
   - Hovering a phase highlights the events that touch its lane.
