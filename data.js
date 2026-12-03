@@ -20,7 +20,7 @@ const SITE = {
 const LANES = [
   { id: "toro",    name: "Toro",            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
   { id: "torlius", name: "Torlius",         type: "Democracy",         short: "Torlius", color: "var(--lane-torlius)" },
-  { id: "avia",    name: "Avia",            type: "Religious Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
+  { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
   { id: "hedria",  name: "State of Hedria", type: "Monarchy",          short: "Hedria",  color: "var(--lane-hedria)" },
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
@@ -40,8 +40,8 @@ const PHASES = [
     note: "after Osris Avia becomes religious monarchy around 1600. avia is only a religious monarchy for 200 yrs" },
   { lane: "avia", name: "Merged with Toro", start: 1800, end: 2100, approx: true, style: "hatched",
     note: "merges with Toro after being conquered by them, this lasts for 300 yrs" },
-  { lane: "avia", name: "[Note: needed]", start: 2100, end: 3520, approx: true, style: "faded",
-    note: "[Note: what happens to Avia after 300 yrs merged with Toro?]" },
+  { lane: "avia", name: "Monarchy", start: 2100, end: 3520, approx: true,
+    note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { lane: "torlius", name: "Torlius", start: 1500, approx: true, end: 3520,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
   { lane: "rix", name: "Rix Collective", start: 1654, end: 3520,
@@ -88,12 +88,15 @@ const EVENTS = [
     note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
   { year: 2000, name: "Catastrophic event", story: "catastrophe", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
+  { year: 2100, approx: true, name: "Avia returns to being a separate monarchy", story: "avia-separate", type: "ruler", lanes: ["avia", "toro"],
+    note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
 ];
 
 const FLOWS = [
   { year: 1800, from: ["avia"], to: ["toro"], label: "Avia merges with Toro after being conquered by them" },
+  { year: 2100, from: ["toro"], to: ["avia"], label: "Avia returns to being a separate monarchy" },
 ];
 
 // Phase years are placeholders. Present day is 3520.
@@ -246,6 +249,12 @@ const STORIES = [
     title: "Catastrophic event",
     paragraphs: ["a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts."],
     note: "[Note: name, story text and steps needed.]",
+  },
+  {
+    id: "avia-separate",
+    title: "Avia returns to being a separate monarchy",
+    paragraphs: ["after 2100 it returns to being a separate monarchy, normal monarchy not religious"],
+    note: "[Note: story text and steps needed.]",
   },
   {
     id: "merfolk",
