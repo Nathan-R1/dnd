@@ -674,8 +674,34 @@ svg.focusing .event-label.active text { font-weight: 600; }
   border: 1px solid var(--rule);
   border-radius: 12px;
 }
-.map-chart svg { display: block; width: 100%; height: auto; }
+.map-chart { position: relative; }
+.map-chart svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.map-zoom-btn, .map-viewer-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: 600 13px/1 Inter, sans-serif;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.map-zoom-btn { position: absolute; right: 10px; bottom: 10px; }
+.map-zoom-btn:hover, .map-viewer-btn:hover { background: var(--ink); color: var(--bg); }
+.map-zoom-btn:focus-visible, .map-viewer-btn:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+
+/* Full-screen map viewer */
+.map-viewer { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; }
+.map-viewer[hidden] { display: none; }
+.map-viewer-stage { flex: 1; min-height: 0; }
+.map-viewer-stage svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map-viewer-stage svg:active { cursor: grabbing; }
+.map-viewer-bar { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.map-viewer-btn { min-width: 40px; font-size: 15px; }
+.map-viewer-hint { position: absolute; left: 12px; bottom: 10px; right: 12px; margin: 0; color: var(--muted); font-size: 12px; pointer-events: none; }
+body.map-viewer-open { overflow: hidden; }
 .map-sea { fill: var(--band); }
+.map-viewer .map-sea { fill: var(--bg-raised); }
 .map-land { cursor: pointer; text-decoration: none; }
 .map-shape {
   fill: var(--accent);

@@ -148,6 +148,7 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 ## Countries page (`countries.html`, `countries.js`)
 
 - The standard frame and masthead, then a **map**: a raised panel with the island outlines from `MAP` in `map.js` (traced from the supplied map), one path per country, filled with the lane color and labelled with the country name and type at `label`. Each country links to its panel. It is drawn by `countries.js` and scales to the page width.
+- A **Zoom** button (bottom right of the map) opens a full-screen viewer (Fullscreen API where available): drag to move; pinch, mouse wheel, double-tap or the +/− buttons to zoom (up to 12×); Reset and Close buttons; Escape closes. Uses pointer events so touch (Android/iOS) and mouse behave the same. A tap on a country (not a drag) closes the viewer and jumps to that country.
 - Below the map, one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
 - Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Cultural notes**, **Unique facts** and, last and full width, **Historical events**.
 - Notable people come from `PEOPLE` and historical events from `EVENTS` with that lane, sorted by year. People link to their card on the People page. The other parts and the description come from `COUNTRIES`.
