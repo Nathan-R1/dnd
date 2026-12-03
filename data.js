@@ -19,8 +19,8 @@ const SITE = {
 
 const LANES = [
   { id: "toro",    name: "Toro",            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
-  { id: "torlius", name: "Torlius",         type: "Democracy",         short: "Torlius", color: "var(--lane-torlius)" },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
+  { id: "torlius", name: "Torlius",         type: "Democracy",         short: "Torlius", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
   { id: "hedria",  name: "State of Hedria", type: "Monarchy",          short: "Hedria",  color: "var(--lane-hedria)" },
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
