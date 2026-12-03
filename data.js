@@ -124,6 +124,17 @@ const EVENTS = [
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
 ];
 
+// Who holds a country's islands when it isn't ruling itself (used by the Countries map at a given year).
+// lane's islands are drawn in the colour of `by` from start to end, if `by` exists then.
+// `as` is the caption under the country's name (default: "<by> rule").
+const CONTROL = [
+  { lane: "avia", start: 1312, end: 1432, by: "toro" },     // Toro rule
+  { lane: "avia", start: 1600, end: 1800, by: "torlius" },  // Torlius rule
+  { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
+  { lane: "pcf", start: 900, end: 2600, by: "toro", as: "Part of Toro" },   // until the split
+  { lane: "pcg", start: 900, end: 2600, by: "toro", as: "Part of Toro" },
+];
+
 const FLOWS = [
   { year: 1800, from: ["avia"], to: ["toro"], label: "Avia merges with Toro after being conquered by them" },
   { year: 2100, from: ["toro"], to: ["avia"], label: "Avia returns to being a separate monarchy" },

@@ -162,7 +162,8 @@
 
   // The tip follows the pointer while hovering. Moving the pointer into it, or
   // clicking a mark, holds it in place so its Details link can be clicked.
-  const tipLink = tip.querySelector(".tip-link");
+  const tipLink = tip.querySelector(".tip-details");
+  const tipMap = tip.querySelector(".tip-map");
   let held = false, hideTimer = 0;
 
   function showTip(info, ev) {
@@ -175,6 +176,8 @@
     tip.querySelector(".tip-note").textContent = info.note || "";
     tipLink.hidden = !info.href;
     if (info.href) tipLink.href = info.href; else tipLink.removeAttribute("href");
+    tipMap.hidden = !info.mapHref;
+    if (info.mapHref) tipMap.href = info.mapHref; else tipMap.removeAttribute("href");
     tip.hidden = false;
     moveTip(ev);
   }
@@ -214,14 +217,14 @@
     node.addEventListener("mouseleave", () => {
       if (held) return;
       clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => { hideTip(); unfocus(); }, info.href ? 400 : 0);
+      hideTimer = setTimeout(() => { hideTip(); unfocus(); }, info.href || info.mapHref ? 400 : 0);
     });
     node.addEventListener("click", ev => {
       ev.stopPropagation();
       if (onClick) { hideTip(); unfocus(); onClick(); return; }
       showTip(info, ev);
       focus(classes);
-      if (info.href) hold();
+      if (info.href || info.mapHref) hold();
     });
   }
   document.addEventListener("click", () => { hideTip(); unfocus(); });
@@ -472,6 +475,7 @@
         meta: [TYPES.find(t => t.id === e.type).name, ...lanes.map(l => laneById[l].name)].join(" · "),
         note: e.note,
         href: e.story ? `story.html?story=${encodeURIComponent(e.story)}` : null,
+        mapHref: `countries.html?year=${yr}#map-section`,
       };
 
       // Connectors across to the kingdom lanes (only those with a column drawn)

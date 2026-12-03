@@ -80,6 +80,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 - **Hover or tap any mark**: show a tooltip with the title, date, type or lane, and a note. Related marks stay at full strength and everything else dims.
   - Hovering an event highlights its lanes.
   - Hovering a phase highlights the events that touch its lane.
+- **Event tooltips have a "Map →" button** that opens `countries.html?year=<event year>#map-section`, the map as it was that year.
 - **Event tooltips have a "Details →" button** when the event has a `story`; it opens `story.html?story=<id>`. To make it clickable, the tooltip stops following the pointer once the pointer moves into it, and stays open when an event is clicked or tapped. Moving out of the tooltip closes it.
 - **Clicking a kingdom name** in the sticky column headings opens its section on the Countries page (`countries.html#c-<id>`), which is outlined in the kingdom color.
 - **Clicking empty space** clears the focus.
@@ -149,6 +150,7 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 ## Countries page (`countries.html`, `countries.js`)
 
 - The standard frame and masthead, then a **map**: a raised panel with the island outlines from `MAP` in `map.js` (traced from the supplied map), one path per country, filled with the lane color and labelled with the country name and type at `label`. Each country links to its panel. It is drawn by `countries.js` and scales to the page width.
+- **Map at year**: a slider above the map (from the first timeline year to the present day) and a "Present day" button. Each island is drawn in the colour of whoever holds it that year: its own country if a `PHASES` entry covers the year (the subtitle shows that phase's name, or the type), the controlling country from `CONTROL` when another country holds it, or faded and unlabelled if no one holds it yet. Countries with no `PHASES` (minor countries) are always shown. `?year=NNNN` opens the map at that year and the slider keeps the URL in step.
 - A **Zoom** button (bottom right of the map) opens a full-screen viewer (Fullscreen API where available): drag to move; pinch, mouse wheel, double-tap or the +/− buttons to zoom (up to 12×); Reset and Close buttons; Escape closes. Uses pointer events so touch (Android/iOS) and mouse behave the same. A tap on a country (not a drag) closes the viewer and jumps to that country.
 - Below the map, one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
 - Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Cultural notes**, **Unique facts** and, last and full width, **Historical events**.
@@ -172,6 +174,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | `LANES` | `{ id, name, type?, short, color, timeline? }`. `timeline: false` keeps the country off the timeline (it still appears on the map and Countries page). `minor: true` gives it the small map label. `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, story?, note }`. `story` is an id in `STORIES`; every event should have one |
+| `CONTROL` | `{ lane, start, end, by, as? }`: from `start` to `end`, `lane`'s islands are held by `by` (drawn in its colour on the Countries map); `as` is the caption under the name (default "<by> rule") |
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |

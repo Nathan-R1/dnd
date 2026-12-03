@@ -50,6 +50,48 @@
     return n;
   };
 
+  // ---- Map at a given year ----------------------------------------------------
+  const TL = SITE.timeline.segments;
+  const YEAR_MIN = TL[0].from, YEAR_MAX = TL[TL.length - 1].to; // YEAR_MAX is the present day
+  const laneOf = id => LANES.find(l => l.id === id);
+  const phaseAt = (id, y) => PHASES.find(p => p.lane === id && p.start <= y && (y < p.end || (y === p.end && p.end === YEAR_MAX)));
+  const hasHistory = id => PHASES.some(p => p.lane === id);
+  const existsAt = (id, y) => !hasHistory(id) || !!phaseAt(id, y);
+
+  // Who holds a country's islands in year y, and what to write under its name.
+  function stateAt(id, y) {
+    const l = laneOf(id);
+    const ctl = (typeof CONTROL !== "undefined" ? CONTROL : []).find(c => c.lane === id && c.start <= y && y < c.end);
+    if (ctl && hasHistory(ctl.by) && existsAt(ctl.by, y)) {
+      return { owner: ctl.by, sub: ctl.as || `${laneOf(ctl.by).name} rule` };
+    }
+    if (!hasHistory(id)) return { owner: id, sub: l.type || "" };
+    const p = phaseAt(id, y);
+    if (!p) return { owner: null, sub: "" };
+    return { owner: id, sub: p.name !== l.name && !/^\[Note/.test(p.name) ? p.name : (l.type || "") };
+  }
+
+  let mapYear = YEAR_MAX;
+  const mapSvgs = [];
+  function paintLand(a) {
+    const id = a.getAttribute("data-lane"), st = stateAt(id, mapYear), l = laneOf(id);
+    a.style.setProperty("--accent", st.owner ? laneOf(st.owner).color : "var(--unclaimed)");
+    a.classList.toggle("map-unclaimed", !st.owner);
+    if (a.subText) a.subText.textContent = st.sub;
+    a.setAttribute("aria-label", st.owner ? `${l.name}${st.sub ? `, ${st.sub}` : ""}` : `${l.name}, not yet founded`);
+  }
+  function setYear(y, updateUrl) {
+    mapYear = Math.max(YEAR_MIN, Math.min(YEAR_MAX, Math.round(y)));
+    const range = document.getElementById("map-year-range"), out = document.getElementById("map-year-out");
+    if (range) range.value = mapYear;
+    if (out) out.textContent = mapYear === YEAR_MAX ? `${mapYear} (present day)` : String(mapYear);
+    for (const s of mapSvgs) for (const a of s.lands) paintLand(a);
+    if (updateUrl && history.replaceState) {
+      const url = mapYear === YEAR_MAX ? location.pathname : `${location.pathname}?year=${mapYear}`;
+      history.replaceState(null, "", url + location.hash);
+    }
+  }
+
   // Build one map SVG (used both in the page and in the full-screen viewer).
   function buildMapSvg(parent) {
     const [vx, vy, vw, vh] = MAP.viewBox || [0, 0, MAP.width, MAP.height];
@@ -58,20 +100,24 @@
       "aria-label": "Map of the islands. Select a country to jump to it.",
     }, parent);
     svgEl("rect", { x: vx - 2000, y: vy - 2000, width: vw + 4000, height: vh + 4000, class: "map-sea" }, svg);
+    const lands = [];
     for (const r of MAP.regions) {
       const l = LANES.find(x => x.id === r.lane);
       if (!l) continue;
-      const a = svgEl("a", { href: `#c-${l.id}`, class: r.small ? "map-land map-small" : "map-land", "aria-label": `${l.name}${l.type ? `, ${l.type}` : ""}` }, svg);
+      const a = svgEl("a", { href: `#c-${l.id}`, class: r.small ? "map-land map-small" : "map-land", "data-lane": l.id, "aria-label": `${l.name}${l.type ? `, ${l.type}` : ""}` }, svg);
+      lands.push(a);
       a.style.setProperty("--accent", l.color);
       svgEl("path", { d: r.d, class: "map-shape", "fill-rule": "evenodd" }, a);
       const [x, y] = r.label;
       const t = svgEl("text", { x, y, class: "map-name", "text-anchor": "middle" }, a);
       t.textContent = l.name;
-      if (l.type) {
-        const tt = svgEl("text", { x, y: y + (r.small ? 16 : 22), class: "map-type", "text-anchor": "middle" }, a);
-        tt.textContent = l.type;
-      }
+      const tt = svgEl("text", { x, y: y + (r.small ? 16 : 22), class: "map-type", "text-anchor": "middle" }, a);
+      tt.textContent = l.type || "";
+      a.subText = tt;
     }
+    svg.lands = lands;
+    mapSvgs.push(svg);
+    for (const land of lands) paintLand(land);
     return svg;
   }
 
@@ -227,6 +273,19 @@
   }
 
   drawMap();
+
+  // Year control: slider + "Present day"; ?year=NNNN in the URL opens the map at that year.
+  (function initYear() {
+    const range = document.getElementById("map-year-range");
+    if (range) {
+      range.min = YEAR_MIN; range.max = YEAR_MAX;
+      range.addEventListener("input", () => setYear(+range.value, true));
+    }
+    const now = document.getElementById("map-year-now");
+    if (now) now.addEventListener("click", () => setYear(YEAR_MAX, true));
+    const q = new URLSearchParams(location.search).get("year");
+    setYear(q && !isNaN(+q) ? +q : YEAR_MAX, false);
+  })();
 
   // ---- Country panels ----------------------------------------------------
   const root = document.getElementById("countries");

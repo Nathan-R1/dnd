@@ -361,6 +361,7 @@ svg.focusing .event-label.active text { font-weight: 600; }
   text-decoration: none;
 }
 .tip-link[hidden] { display: none; }
+.tip-links { display: flex; gap: 6px; flex-wrap: wrap; }
 .tip-link:hover { background: var(--lapis); }
 .tip-link:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
 
@@ -751,3 +752,17 @@ body.map-viewer-open { overflow: hidden; }
   background: var(--ink); color: var(--bg); font: 600 12px/1 Inter, sans-serif; cursor: pointer;
 }
 .only-clear:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+
+/* Countries map: year control and unclaimed islands */
+.map-year { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 6px 10px; font-size: 13px; }
+.map-year label { font-weight: 600; }
+.map-year input[type="range"] { flex: 1 1 200px; min-width: 140px; accent-color: var(--gold); }
+.map-year output { min-width: 9ch; font: 700 15px/1 Cinzel, Georgia, serif; }
+.map-year-now {
+  padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--bg-raised); color: var(--ink); font: 600 12px/1 Inter, sans-serif; cursor: pointer;
+}
+.map-year-now:hover { background: var(--ink); color: var(--bg); }
+.map-year-now:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+:root { --unclaimed: rgba(120, 100, 80, 0.22); }
+.map-unclaimed .map-name, .map-unclaimed .map-type { display: none; }
