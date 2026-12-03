@@ -78,6 +78,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
   - Hovering an event highlights its lanes.
   - Hovering a phase highlights the events that touch its lane.
 - **Event tooltips have a "Details →" button** when the event has a `story`; it opens `story.html?story=<id>`. To make it clickable, the tooltip stops following the pointer once the pointer moves into it, and stays open when an event is clicked or tapped. Moving out of the tooltip closes it.
+- **Clicking a kingdom name** in the sticky column headings opens its section on the Countries page (`countries.html#c-<id>`), which is outlined in the kingdom color.
 - **Clicking empty space** clears the focus.
 - **Type toggles** re-render the chart without that type.
 - **"Jump to"** smooth-scrolls to an era's start, allowing for the height of the sticky bar.

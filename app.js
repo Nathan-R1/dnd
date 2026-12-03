@@ -426,8 +426,8 @@
   function drawColumnHeads(L) {
     cols.innerHTML = "";
     cols.style.width = `${L.W}px`;
-    const head = (text, left, extra) => {
-      const d = document.createElement("div");
+    const head = (text, left, extra, tag = "div") => {
+      const d = document.createElement(tag);
       d.className = `col-head ${extra || ""}`;
       d.style.left = `${left}px`;
       d.textContent = text;
@@ -438,7 +438,9 @@
     head("Events", L.markX - 12);
     for (const l of LANES) {
       const x = laneX(L, l.id);
-      const d = head("", 0, "lane-head");
+      const d = head("", 0, "lane-head", "a");
+      d.href = `countries.html#c-${l.id}`;
+      d.title = `${l.name}: see it on the Countries page`;
       const sw = document.createElement("span");
       sw.className = "swatch";
       sw.style.background = l.color;
@@ -450,6 +452,9 @@
       d.style.whiteSpace = "normal";
     }
   }
+
+  // Keep the column headings lined up when the chart scrolls sideways on narrow screens.
+  chart.addEventListener("scroll", () => { cols.style.transform = `translateX(${-chart.scrollLeft}px)`; }, { passive: true });
 
   // ---- Controls ----------------------------------------------------------
   function buildLegend() {

@@ -208,7 +208,12 @@ h1 {
   letter-spacing: 0.02em;
   text-transform: none;
   font-size: 12px;
+  text-decoration: none;
+  border-radius: 6px;
 }
+a.lane-head:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+a.lane-head:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.lanebar .wrap { overflow: hidden; }
 
 .lane-head .swatch {
   width: 12px;
@@ -592,6 +597,7 @@ svg.focusing .event-label.active text { font-weight: 600; }
   border-radius: 12px;
   scroll-margin: 24px;
 }
+.country:target { box-shadow: 0 0 0 2px var(--accent); }
 .country h2 { margin: 0 0 8px; font: 700 24px/1.15 Cinzel, Georgia, serif; letter-spacing: 0.02em; }
 .country-desc { margin: 0 0 16px; max-width: 80ch; font-size: 15px; line-height: 1.6; }
 .country-grid {
