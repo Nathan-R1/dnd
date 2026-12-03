@@ -22,13 +22,13 @@ const LANES = [
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
   { lane: "toro", name: "Toro", start: 1, end: 1200,
-    note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Zulu did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Zulu occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Zulu consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
+    note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Avia", start: 1, end: 1200,
-    note: "Perhaps the contrast to the zoo Egyptians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Egyptians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
+    note: "Perhaps the contrast to the Toro Avia Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avia have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
   { lane: "torlius", name: "Torlius", start: 1, end: 1200,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
   { lane: "rix", name: "Rix Collective", start: 1, end: 1200,
-    note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Egyptian kingdom began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
+    note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
   { lane: "hedria", name: "State of Hedria", start: 1, end: 1200,
     note: "[Note: description and dates needed.]" },
   { lane: "intite", name: "Intite Empire", start: 1, end: 1200,
@@ -40,17 +40,17 @@ const EVENTS = [
   { year: 1, name: "Gods founding the islands", story: "gods-founding", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "[Note: description needed.]" },
   { year: 20, name: "The walk", story: "the-walk", type: "political", lanes: ["toro"],
-    note: "The Zulu claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants." },
+    note: "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants." },
   { year: 300, name: "The great event", story: "great-event", type: "political", lanes: ["toro", "avia", "torlius", "rix", "hedria", "intite"],
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
   { year: 100, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
-    note: "In insert date the first island was completed by the Egyptian Kingdom this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
+    note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
   { year: 400, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
-    note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the collective." },
+    note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective." },
   { year: 450, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
     note: "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power." },
   { year: 500, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["toro", "torlius"], flow: { from: "toro", to: "torlius" },
-    note: "The Zulu kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Nubian falls. More than 100000 Nubian warriors and 500 ships are sunk by under 1000 Zulu strike craft. After this, no one fights the Zulu for 100 yrs. Magic of the water becomes a secret dark art." },
+    note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlius warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
 ];
 
 const FLOWS = [];
@@ -90,7 +90,7 @@ const STORIES = [
     id: "the-walk",
     title: "The walk",
     paragraphs: [
-      "The Zulu claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
+      "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
@@ -98,7 +98,7 @@ const STORIES = [
     id: "first-island",
     title: "The first island is built",
     paragraphs: [
-      "In insert date the first island was completed by the Egyptian Kingdom this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea.",
+      "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
@@ -115,7 +115,7 @@ const STORIES = [
     person: "bashteth",
     title: "The great union",
     paragraphs: [
-      "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the collective.",
+      "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
@@ -131,7 +131,7 @@ const STORIES = [
     id: "water-benders",
     title: "The battle of water benders",
     paragraphs: [
-      "The Zulu kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Nubian falls. More than 100000 Nubian warriors and 500 ships are sunk by under 1000 Zulu strike craft. After this, no one fights the Zulu for 100 yrs. Magic of the water becomes a secret dark art.",
+      "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlius warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
   },
@@ -157,15 +157,15 @@ const GODS = [
 // pulls them from PEOPLE and EVENTS by lane.
 const COUNTRIES = [
   { lane: "toro",
-    description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Zulu did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
+    description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
     cultural: [],
     facts: [
-      { name: "Planar Portals", text: "the Zulu occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Zulu consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
+      { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
   { lane: "avia",
-    description: "Perhaps the contrast to the zoo Egyptians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
+    description: "Perhaps the contrast to the Toro Avia Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
-      { name: "the royal curse", text: "something about the genetics or environment means 5% or Egyptians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
+      { name: "the royal curse", text: "something about the genetics or environment means 5% or Avia have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
       { name: "Balloons", text: "[Note: more text needed.]" },
     ],
     facts: [] },
@@ -174,7 +174,7 @@ const COUNTRIES = [
     cultural: [],
     facts: [] },
   { lane: "rix",
-    description: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Egyptian kingdom began to encroach the great union brought the 6 largest states together under one leader.",
+    description: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader.",
     cultural: [
       { name: "Matriarchal", text: "" },
     ],
