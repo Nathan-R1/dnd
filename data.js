@@ -58,7 +58,7 @@ const PHASES = [
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { lane: "torlius", name: "Torlius", start: 1500, approx: true, end: 3520,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
-  { lane: "rix", name: "City states", start: 1409, end: 1609, style: "faded",
+  { lane: "rix", name: "Rix city states", start: 1409, end: 1609, style: "faded",
     note: "prior to the great union we have 200 years of the Rix as a dozen small city states" },
   { lane: "rix", name: "Rix Collective", start: 1609, end: 3520,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
