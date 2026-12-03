@@ -50,8 +50,10 @@ const PHASES = [
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
   { lane: "hedria", name: "State of Hedria", start: 1314, end: 3520,
     note: "[Note: description and dates needed.]" },
-  { lane: "intite", name: "Intite Empire", start: 1314, end: 3520,
-    note: "[Note: description and dates needed.]" },
+  { lane: "intite", name: "Intite kingdom", start: 1350, end: 1540,
+    note: "isolationist kingdom in southern west islands, migrated from west in 1350 and runs their kingdom there for 200 years" },
+  { lane: "intite", name: "Intite Empire", start: 2150, end: 3520,
+    note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the continent uniting the factions" },
 ];
 
 // type: construction | ruler | battle | political. All years are placeholders.
@@ -80,6 +82,10 @@ const EVENTS = [
     note: "after Toro and Avia fought Toro rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
   { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
     note: "avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs" },
+  { year: 1350, name: "Intite migrate from the west", story: "intite-migration", type: "political", lanes: ["intite"],
+    note: "migrated from west in 1350 and runs their kingdom there for 200 years" },
+  { year: 1540, name: "Great plague", story: "great-plague", type: "political", lanes: ["intite"],
+    note: "kingdom falls in 1540, great plague" },
   { year: 1600, approx: true, name: "Torlius conquers Avia", story: "torlius-conquers-avia", type: "battle", lanes: ["torlius", "avia"], flow: { from: "torlius", to: "avia" },
     note: "1600 Torlius conquers Avia. [Note: description needed.]" },
   { year: 1600, approx: true, name: "Avia becomes a religious monarchy", story: "avia-religious", type: "ruler", lanes: ["avia", "torlius"],
@@ -96,6 +102,8 @@ const EVENTS = [
     note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
   { year: 2100, approx: true, name: "Avia returns to being a separate monarchy", story: "avia-separate", type: "ruler", lanes: ["avia", "toro"],
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
+  { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the continent", story: "kiaratarius", type: "ruler", lanes: ["intite"],
+    note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the continent uniting the factions" },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
 ];
@@ -128,6 +136,9 @@ const PEOPLE = [
   { id: "osris", name: "Osris the Terrible", role: "Avian Warlord", lane: "avia", reign: [1432, 1600], approx: true,
     bio: "an Avian Warlord and Cursed guy",
     deed: "Avia is back on its own under Osris the Terrible, after Toro rules Avia for 120 yrs." },
+  { id: "kiaratarius", name: "Kiaratarius", role: "Intite Empire", lane: "intite", active: 2150,
+    bio: "Kiaratarius and the Pactkeepers reshape the continent uniting the factions",
+    deed: "[Note: greatest feat needed.]" },
   { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 1609,
     bio: "Great matron who united the kingdoms.",
     deed: "She is also credited with finding the \"island of salt\"." },
@@ -197,6 +208,12 @@ const STORIES = [
     note: "[Note: story text, steps and a date needed.]",
   },
   {
+    id: "intite-migration",
+    title: "Intite migrate from the west",
+    paragraphs: ["migrated from west in 1350 and runs their kingdom there for 200 years"],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
     id: "osris",
     person: "osris",
     title: "Avia back on its own under Osris the Terrible",
@@ -208,6 +225,12 @@ const STORIES = [
     person: "norhuba",
     title: "Norhuba's tomb is found",
     paragraphs: ["Norhuba's tomb is found by pioneers and this is the start of the country of Torlius"],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
+    id: "great-plague",
+    title: "Great plague",
+    paragraphs: ["kingdom falls in 1540, great plague"],
     note: "[Note: story text and steps needed.]",
   },
   {
@@ -272,6 +295,13 @@ const STORIES = [
     id: "avia-separate",
     title: "Avia returns to being a separate monarchy",
     paragraphs: ["after 2100 it returns to being a separate monarchy, normal monarchy not religious"],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
+    id: "kiaratarius",
+    person: "kiaratarius",
+    title: "Kiaratarius and the Pactkeepers reshape the continent",
+    paragraphs: ["nothing til 2150 when Kiaratarius and the Pactkeepers reshape the continent uniting the factions"],
     note: "[Note: story text and steps needed.]",
   },
   {
@@ -348,7 +378,7 @@ const COUNTRIES = [
     cultural: [],
     facts: [] },
   { lane: "intite",
-    description: "[Note: description needed.]",
+    description: "isolationist kingdom in southern west islands",
     cultural: [],
     facts: [] },
 ];
