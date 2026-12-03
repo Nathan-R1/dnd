@@ -6,12 +6,10 @@ const SITE = {
   name: "Elvish colonies",
   // Suffixes for years (e.g. "AW"). Left empty until the setting has a calendar.
   calendar: { after: "", before: "", zero: "0" },
-  // Timeline scale: px per year for each stretch. The isolated age (2000 to present day, 3520)
-  // has little in it, so it is drawn compressed.
+  // Timeline scale: px per year for each stretch (add segments with a different px to compress a stretch).
   timeline: {
     segments: [
-      { from: 900, to: 2000, px: 2 },
-      { from: 2000, to: 3520, px: 0.25 },
+      { from: 900, to: 3520, px: 2 },
     ],
     major: 100, minor: 25,
   },
@@ -19,27 +17,31 @@ const SITE = {
 
 const LANES = [
   { id: "toro",    name: "Toro",            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
+  { id: "pcf",     name: "Placeholder F",   short: "F",       color: "var(--lane-pcf)", minor: true },
+  { id: "pcg",     name: "Placeholder G",   short: "G",       color: "var(--lane-pcg)", minor: true },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
   { id: "torlius", name: "Torlius",         type: "Democracy",         short: "Torlius", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
   { id: "hedria",  name: "State of Hedria", type: "Monarchy",          short: "Hedria",  color: "var(--lane-hedria)" },
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
-  { id: "wechlekik", name: "Wechlekik",     type: "Communist", short: "Wechlekik", color: "var(--lane-wechlekik)", timeline: false },
-  { id: "ion",       name: "Ion Annex",     type: "Condominium", short: "Ion", color: "var(--lane-ion)", timeline: false },
-  { id: "pca",     name: "Placeholder A",   short: "A",       color: "var(--lane-pca)", timeline: false },
-  { id: "pcb",     name: "Placeholder B",   short: "B",       color: "var(--lane-pcb)", timeline: false },
-  { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false },
-  { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false },
-  { id: "pcf",     name: "Placeholder F",   short: "F",       color: "var(--lane-pcf)", timeline: false },
-  { id: "pcg",     name: "Placeholder G",   short: "G",       color: "var(--lane-pcg)", timeline: false },
-  { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false },
-  { id: "pci",     name: "Placeholder I",   short: "I",       color: "var(--lane-pci)", timeline: false },
-  { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false },
-  { id: "pck",     name: "Placeholder K",   short: "K",       color: "var(--lane-pck)", timeline: false },
+  { id: "wechlekik", name: "Wechlekik",     type: "Communist", short: "Wechlekik", color: "var(--lane-wechlekik)", timeline: false, minor: true },
+  { id: "ion",       name: "Ion Annex",     type: "Condominium", short: "Ion", color: "var(--lane-ion)", timeline: false, minor: true },
+  { id: "pca",     name: "Placeholder A",   short: "A",       color: "var(--lane-pca)", timeline: false, minor: true },
+  { id: "pcb",     name: "Placeholder B",   short: "B",       color: "var(--lane-pcb)", timeline: false, minor: true },
+  { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
+  { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
+  { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false, minor: true },
+  { id: "pci",     name: "Placeholder I",   short: "I",       color: "var(--lane-pci)", timeline: false, minor: true },
+  { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
+  { id: "pck",     name: "Placeholder K",   short: "K",       color: "var(--lane-pck)", timeline: false, minor: true },
 ];
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
+  { lane: "pcf", name: "Placeholder F", start: 2600, end: 3520, approx: true,
+    note: "Splits from Toro around 2600. [Note: description needed.]" },
+  { lane: "pcg", name: "Placeholder G", start: 2600, end: 3520, approx: true,
+    note: "Splits from Toro around 2600. [Note: description needed.]" },
   { lane: "toro", name: "Toro", start: 1157, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
@@ -116,6 +118,8 @@ const EVENTS = [
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the country", story: "kiaratarius", type: "ruler", lanes: ["intite"],
     note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
+  { year: 2600, approx: true, name: "Toro splits", story: "toro-splits", type: "political", lanes: ["toro", "pcf", "pcg"],
+    note: "Toro splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: description needed.]" },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
 ];
@@ -123,6 +127,7 @@ const EVENTS = [
 const FLOWS = [
   { year: 1800, from: ["avia"], to: ["toro"], label: "Avia merges with Toro after being conquered by them" },
   { year: 2100, from: ["toro"], to: ["avia"], label: "Avia returns to being a separate monarchy" },
+  { year: 2600, from: ["toro"], to: ["pcf", "pcg"], label: "Placeholder F and G split from Toro" },
 ];
 
 // Phase years are placeholders. Present day is 3520.
@@ -317,6 +322,12 @@ const STORIES = [
     note: "[Note: story text and steps needed.]",
   },
   {
+    id: "toro-splits",
+    title: "Toro splits",
+    paragraphs: ["Toro splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: story text needed.]"],
+    note: "[Note: story text and steps needed.]",
+  },
+  {
     id: "merfolk",
     title: "Merfolk arrive in the Elvish islands",
     paragraphs: ["first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave."],
@@ -367,6 +378,8 @@ const COUNTRIES = [
     facts: [
       { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
+  { lane: "pcf", description: "[Note: name, type and description needed.] Splits from Toro around 2600.", cultural: [], facts: [] },
+  { lane: "pcg", description: "[Note: name, type and description needed.] Splits from Toro around 2600.", cultural: [], facts: [] },
   { lane: "avia",
     description: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
@@ -400,8 +413,6 @@ const COUNTRIES = [
   { lane: "pcb", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcc", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcd", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "pcf", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "pcg", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pch", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pci", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcj", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },

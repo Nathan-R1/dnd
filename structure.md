@@ -168,7 +168,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | Global | Shape |
 |---|---|
 | `SITE` | `{ name, calendar: { after, before, zero }, timeline: { segments: [{ from, to, px }], major, minor } }`. Segments are contiguous and in order. `zero` labels the axis at year 0. The first `from` must be a multiple of `minor` |
-| `LANES` | `{ id, name, type?, short, color, timeline? }`. `timeline: false` keeps the country off the timeline (it still appears on the map and Countries page). `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
+| `LANES` | `{ id, name, type?, short, color, timeline? }`. `timeline: false` keeps the country off the timeline (it still appears on the map and Countries page). `minor: true` gives it the small map label. `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, story?, note }`. `story` is an id in `STORIES`; every event should have one |
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
