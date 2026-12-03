@@ -61,14 +61,14 @@
     for (const r of MAP.regions) {
       const l = LANES.find(x => x.id === r.lane);
       if (!l) continue;
-      const a = svgEl("a", { href: `#c-${l.id}`, class: "map-land", "aria-label": `${l.name}${l.type ? `, ${l.type}` : ""}` }, svg);
+      const a = svgEl("a", { href: `#c-${l.id}`, class: r.small ? "map-land map-small" : "map-land", "aria-label": `${l.name}${l.type ? `, ${l.type}` : ""}` }, svg);
       a.style.setProperty("--accent", l.color);
       svgEl("path", { d: r.d, class: "map-shape", "fill-rule": "evenodd" }, a);
       const [x, y] = r.label;
       const t = svgEl("text", { x, y, class: "map-name", "text-anchor": "middle" }, a);
       t.textContent = l.name;
       if (l.type) {
-        const tt = svgEl("text", { x, y: y + 16, class: "map-type", "text-anchor": "middle" }, a);
+        const tt = svgEl("text", { x, y: y + (r.small ? 16 : 22), class: "map-type", "text-anchor": "middle" }, a);
         tt.textContent = l.type;
       }
     }

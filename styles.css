@@ -659,10 +659,12 @@ svg.focusing .event-label.active text { font-weight: 600; }
 }
 .map-land:hover .map-shape, .map-land:focus-visible .map-shape { stroke: var(--ink); stroke-width: 1.6; }
 .map-land:focus-visible { outline: none; }
-.map-name, .map-type { paint-order: stroke; stroke: var(--bg-raised); stroke-width: 4px; stroke-linejoin: round; }
-.map-name { fill: var(--ink); font: 700 16px Cinzel, Georgia, serif; letter-spacing: 0.02em; }
-.map-type { fill: var(--muted); font: 600 10px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.map-name, .map-type { paint-order: stroke; stroke: var(--bg-raised); stroke-width: 5px; stroke-linejoin: round; }
+.map-name { fill: var(--ink); font: 700 24px Cinzel, Georgia, serif; letter-spacing: 0.02em; }
+.map-type { fill: var(--muted); font: 600 15px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .map-land:hover .map-name { text-decoration: underline; }
+.map-small .map-name { font-size: 16px; }
+.map-small .map-type { font-size: 10px; }
 .map-caption { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .map-shape { transition: none; } }
 
