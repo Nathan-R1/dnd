@@ -60,6 +60,8 @@ const EVENTS = [
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
   { year: 1312, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
     note: "then Toro and Avia fought. [Note: description needed.]" },
+  { year: 1314, name: "Norhuba's tomb is found", story: "norhuba-tomb", type: "political", lanes: ["torlius"],
+    note: "Norhuba's tomb is found by pioneers and this is the start of the country of Torlius" },
   { year: 1354, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
   { year: 1654, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
@@ -87,7 +89,7 @@ const ERAS = [
 
 // All years are placeholders. [Note: notable people needed for Toro, Avia, State of Hedria and Intite Empire.]
 const PEOPLE = [
-  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 1259,
+  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 1314,
     bio: "she was just a random woman but her body was found petrified in a formerly volcanic island and those who found her named her a God and built a temple around her encased form.",
     deed: "The legends say has a human form where she comes and is the guiding light for ships and she calms storms." },
   { id: "norhub", name: "Norhub", role: "Torlius", lane: "torlius", active: 1604,
@@ -149,6 +151,13 @@ const STORIES = [
     title: "Toro and Avia fought",
     paragraphs: ["then Toro and Avia fought"],
     note: "[Note: story text, steps and a date needed.]",
+  },
+  {
+    id: "norhuba-tomb",
+    person: "norhuba",
+    title: "Norhuba's tomb is found",
+    paragraphs: ["Norhuba's tomb is found by pioneers and this is the start of the country of Torlius"],
+    note: "[Note: story text and steps needed.]",
   },
   {
     id: "first-island",
