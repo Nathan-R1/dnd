@@ -143,6 +143,7 @@ const GODS = [
     text: [
       "specific God for northern islands, maybe loyalist brought initial settlers",
       "loyalist island founder is the Goddess of Exile, she took in the banished couple The Toreshas",
+      "her name is twelth because she is the twelth child of (placeholder) and she was exiled because he wanted a boy for his twelth so she has a heart for exiled.",
     ] },
   { id: "south", name: "[Note: name needed]",
     text: "specific God for southern, unaligned" },
