@@ -174,7 +174,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | `LANES` | `{ id, name, type?, short, color, timeline? }`. `timeline: false` keeps the country off the timeline (it still appears on the map and Countries page). `minor: true` gives it the small map label. `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, story?, note }`. `story` is an id in `STORIES`; every event should have one |
-| `CONTROL` | `{ lane, start, end, by, as? }`: from `start` to `end`, `lane`'s islands are held by `by` (drawn in its colour on the Countries map); `as` is the caption under the name (default "<by> rule"); `absorbed: true` means the country doesn't exist yet, so its islands are drawn as plain `by` land (no label, no border, links to `by`) |
+| `CONTROL` | `{ lane, start, end, by, as? }`: from `start` to `end`, `lane`'s islands are held by `by` (drawn in its colour on the Countries map); `as` is the caption under the name (default "<by> rule"); `absorbed: true` means the country doesn't exist yet, so its islands are drawn as plain land of whoever holds `by` that year (follows chains; no label, no border, links to the holder) |
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |

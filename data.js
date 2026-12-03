@@ -86,6 +86,8 @@ const PHASES = [
     note: "Appears 1750." },
   { lane: "pck", name: "Placeholder K", start: 1775, end: 3520,
     note: "Appears 1775." },
+  { lane: "wechlekik", name: "Wechlekik", start: 3100, end: 3520,
+    note: "Communist country, only around since 3100. Before that its island was part of Avia." },
   { lane: "ion", name: "Ion Annex", start: 3000, end: 3520,
     note: "Ruled by Torlius until 2000, then a break until the annex in 3000." },
 ];
@@ -168,7 +170,8 @@ const CONTROL = [
   { lane: "pcd", start: 1725, end: 1775, by: "hedria", as: "Hedria rule" },
   { lane: "pcj", start: 900, end: 1750, by: "toro", absorbed: true },   // J: part of Toro until it appears
   { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
-  { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
+  { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
+  { lane: "wechlekik", start: 900, end: 3100, by: "avia", absorbed: true },   // part of Avia until 3100   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
 ];
 
 const FLOWS = [

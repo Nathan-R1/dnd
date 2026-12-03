@@ -62,7 +62,12 @@
   function stateAt(id, y) {
     const l = laneOf(id);
     const ctl = (typeof CONTROL !== "undefined" ? CONTROL : []).find(c => c.lane === id && c.start <= y && y < c.end);
-    if (ctl && hasHistory(ctl.by) && existsAt(ctl.by, y)) {
+    // Absorbed: the land simply belongs to whoever holds `by` that year (follows chains, e.g. part of Avia while Avia is under Toro).
+    if (ctl && ctl.absorbed) {
+      const host = stateAt(ctl.by, y);
+      if (host.owner) return { owner: host.owner, sub: "", absorbed: true };
+    }
+    if (ctl && !ctl.absorbed && hasHistory(ctl.by) && existsAt(ctl.by, y)) {
       return { owner: ctl.by, sub: ctl.as || `${laneOf(ctl.by).name} rule`, absorbed: !!ctl.absorbed };
     }
     if (!hasHistory(id)) return { owner: id, sub: l.type || "" };
