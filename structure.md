@@ -60,6 +60,7 @@ A vertical timeline: time runs from top to bottom and the page scrolls verticall
 | Lanes | One vertical lane per entry in `LANES`, in the order given there |
 
 - **Scale**: piecewise linear, set by `SITE.timeline.segments` in `data.js` (a list of `{ from, to, px }` stretches, px per year), which `app.js` reads into `CFG`. Draw a break mark on the axis wherever the px per year changes, with a short label saying whether the scale below is compressed or more detailed.
+- **Zoom windows**: wherever two or more events fall within 10 years of each other, `app.js` magnifies that stretch (plus 5 years either side) 5×, on top of the base segments. Tune with optional `SITE.timeline.zoom: { gap, factor, pad, tick }`. Zoomed stretches get a faint gold band, break marks at both ends (no text), small labelled ticks every 5 years, and a "Zoomed in" key in the header legend.
 - **Sticky bar**: stays at the top while scrolling. It holds the "Jump to" era picker and the column headings, which are aligned to the chart columns: lane names with color swatches, abbreviated to `short` when lanes are narrow.
 - **Header legend**: a toggle button per event type (each showing its marker) and keys for the bar, hatching, flow and connector styles.
 

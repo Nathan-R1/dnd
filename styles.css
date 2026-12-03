@@ -248,6 +248,9 @@ a.lane-head:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px
 .break-cover { fill: var(--bg); }
 .break-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
 .break-label { font: italic 400 11px Inter, sans-serif; fill: var(--muted); }
+.zoom-band { fill: var(--gold); fill-opacity: 0.09; }
+.zoom-tick { font-size: 10px; fill: var(--muted); }
+.key-zoom { fill: var(--gold); fill-opacity: 0.18; stroke: var(--gold); stroke-opacity: 0.5; }
 
 .guide { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 1 5; }
 

@@ -14,6 +14,49 @@
     MIN_WIDTH: 620,    // below this the chart scrolls sideways
   };
 
+  // ---- Zoom windows -----------------------------------------------------
+  // Where two or more events fall within ZOOM.gap years of each other, that
+  // stretch (plus ZOOM.pad years either side) is drawn ZOOM.factor times larger.
+  const ZOOM = Object.assign({ gap: 10, factor: 5, pad: 5, tick: 5 }, SITE.timeline.zoom);
+
+  function zoomWindows() {
+    const spans = EVENTS
+      .map(e => (e.year != null ? [e.year, e.year] : [e.start, e.end]))
+      .sort((a, b) => a[0] - b[0]);
+    const clusters = [];
+    for (const sp of spans) {
+      const c = clusters[clusters.length - 1];
+      if (c && sp[0] - c.to <= ZOOM.gap) { c.to = Math.max(c.to, sp[1]); c.n++; }
+      else clusters.push({ from: sp[0], to: sp[1], n: 1 });
+    }
+    const wins = [];
+    for (const c of clusters) {
+      if (c.n < 2) continue;
+      const w = { from: Math.max(CFG.START, c.from - ZOOM.pad), to: Math.min(CFG.END, c.to + ZOOM.pad) };
+      const last = wins[wins.length - 1];
+      if (last && w.from <= last.to) last.to = Math.max(last.to, w.to); else wins.push(w);
+    }
+    return wins;
+  }
+
+  // Split the base segments at the zoom window edges and magnify the pieces inside.
+  function withZoom(base, wins) {
+    const out = [];
+    for (const s of base) {
+      const cuts = [s.from, s.to];
+      for (const w of wins) for (const v of [w.from, w.to]) if (v > s.from && v < s.to) cuts.push(v);
+      cuts.sort((a, b) => a - b);
+      for (let i = 0; i < cuts.length - 1; i++) {
+        const a = cuts[i], b = cuts[i + 1];
+        if (b <= a) continue;
+        const zoom = wins.some(w => a >= w.from && b <= w.to);
+        out.push({ from: a, to: b, px: zoom ? s.px * ZOOM.factor : s.px, zoom });
+      }
+    }
+    return out;
+  }
+  CFG.SEGMENTS = withZoom(CFG.SEGMENTS, zoomWindows());
+
   const NS = "http://www.w3.org/2000/svg";
   const TYPES = [
     { id: "construction", name: "Construction", color: "var(--gold)" },
@@ -254,15 +297,31 @@
       }
     }
 
-    // Scale break markers wherever the px-per-year changes between segments
+    // Zoom windows: a faint band, plus a labelled tick every ZOOM.tick years
+    for (const s of CFG.SEGMENTS) {
+      if (!s.zoom) continue;
+      el("rect", { x: L.axisX, y: Y(s.from), width: L.W - L.axisX, height: Y(s.to) - Y(s.from), class: "zoom-band" }, gGrid);
+      for (let yr = Math.ceil(s.from / ZOOM.tick) * ZOOM.tick; yr <= s.to; yr += ZOOM.tick) {
+        if (yr % CFG.MAJOR === 0) continue; // already labelled
+        const y = Y(yr);
+        if (yr % CFG.MINOR !== 0) el("line", { x1: L.axisX - 5, x2: L.axisX, y1: y, y2: y, class: "tick" }, gAxis);
+        const t = el("text", { x: L.axisX - 14, y, class: "tick-label zoom-tick", "text-anchor": "end", "dominant-baseline": "middle" }, gAxis);
+        t.textContent = fmt(yr);
+      }
+    }
+
+    // Scale break markers wherever the px-per-year changes between segments.
+    // Zoom edges get the mark only; the band and the legend explain them.
     CFG.SEGMENTS.forEach((s, i) => {
       const prev = CFG.SEGMENTS[i - 1];
       if (!prev || prev.px === s.px) return;
       const yb = Y(s.from);
+      const zoomEdge = s.zoom || prev.zoom;
       el("line", { x1: L.axisX, x2: L.W, y1: yb, y2: yb, class: "break-line" }, gGrid);
       el("rect", { x: L.axisX - 7, y: yb - 5, width: 14, height: 10, class: "break-cover" }, gAxis);
       el("line", { x1: L.axisX - 7, y1: yb - 1, x2: L.axisX + 7, y2: yb - 6, class: "break-mark" }, gAxis);
       el("line", { x1: L.axisX - 7, y1: yb + 6, x2: L.axisX + 7, y2: yb + 1, class: "break-mark" }, gAxis);
+      if (zoomEdge) return;
       const ratio = Math.round(Math.max(s.px, prev.px) / Math.min(s.px, prev.px));
       const t = el("text", { x: L.eventsX + 8, y: yb + 16, class: "break-label" }, gAxis);
       t.textContent = s.px < prev.px
