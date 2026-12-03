@@ -32,7 +32,7 @@ const PHASES = [
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Avia", start: 1210, end: 3520,
     note: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
-  { lane: "torlius", name: "Torlius", start: 1314, end: 3520,
+  { lane: "torlius", name: "Torlius", start: 1500, approx: true, end: 3520,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
   { lane: "rix", name: "Rix Collective", start: 1654, end: 3520,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
@@ -60,7 +60,7 @@ const EVENTS = [
     note: "After which gods leave the islands and go loose and not really interacting. [Note: description needed.]" },
   { year: 1312, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
     note: "then Toro and Avia fought. [Note: description needed.]" },
-  { year: 1314, name: "Norhuba's tomb is found", story: "norhuba-tomb", type: "political", lanes: ["torlius"],
+  { year: 1500, approx: true, name: "Norhuba's tomb is found", story: "norhuba-tomb", type: "political", lanes: ["torlius"],
     note: "Norhuba's tomb is found by pioneers and this is the start of the country of Torlius" },
   { year: 1354, name: "The first island is built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
@@ -89,7 +89,7 @@ const ERAS = [
 
 // All years are placeholders. [Note: notable people needed for Toro, Avia, State of Hedria and Intite Empire.]
 const PEOPLE = [
-  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 1314,
+  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 1500, approx: true,
     bio: "she was just a random woman but her body was found petrified in a formerly volcanic island and those who found her named her a God and built a temple around her encased form.",
     deed: "The legends say has a human form where she comes and is the guiding light for ships and she calms storms." },
   { id: "norhub", name: "Norhub", role: "Torlius", lane: "torlius", active: 1604,
@@ -153,13 +153,6 @@ const STORIES = [
     note: "[Note: story text, steps and a date needed.]",
   },
   {
-    id: "norhuba-tomb",
-    person: "norhuba",
-    title: "Norhuba's tomb is found",
-    paragraphs: ["Norhuba's tomb is found by pioneers and this is the start of the country of Torlius"],
-    note: "[Note: story text and steps needed.]",
-  },
-  {
     id: "great-event",
     title: "Gods step back",
     paragraphs: [
@@ -174,6 +167,13 @@ const STORIES = [
       "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea.",
     ],
     note: "[Note: two more paragraphs, steps and a date needed.]",
+  },
+  {
+    id: "norhuba-tomb",
+    person: "norhuba",
+    title: "Norhuba's tomb is found",
+    paragraphs: ["Norhuba's tomb is found by pioneers and this is the start of the country of Torlius"],
+    note: "[Note: story text and steps needed.]",
   },
   {
     id: "great-union",
