@@ -446,8 +446,9 @@ const GODS = [
 ];
 
 // Country info, copied exactly from the setting notes. `lane` is an id in LANES.
-// Notable people and historical events are not listed here: the Countries page
-// pulls them from PEOPLE and EVENTS by lane.
+// Notable people and historical events are mostly pulled from PEOPLE and EVENTS by lane.
+// `history: [{ name, when, text? }]` adds historical events that aren't on the timeline
+// (for minor countries); they are listed after the timeline events.
 const COUNTRIES = [
   { lane: "toro",
     description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
@@ -492,7 +493,13 @@ const COUNTRIES = [
   { lane: "pcd", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pch", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pci", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "misora", description: "The Merchant Syndicate runs the chain of islands. Part of Hedria, then taken by Torlius from 1605; no one owns it from around 2000; its own place again from around 3050.", cultural: [], facts: [] },
+  { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: [], facts: [],
+    history: [
+      { name: "Part of Hedria", when: "until 1605" },
+      { name: "then taken by Torlius from 1605", when: "1605" },
+      { name: "no one owns it from around 2000", when: "c. 2000" },
+      { name: "its own place again from around 3050", when: "c. 3050" },
+    ] },
   { lane: "pcj", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pck", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
 ];

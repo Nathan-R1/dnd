@@ -178,7 +178,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
-| `COUNTRIES` | `{ lane, description, cultural: [{ name, text }], facts: [{ name, text }] }`. `lane` is an id in `LANES` |
+| `COUNTRIES` | `{ lane, description, cultural: [{ name, text }], facts: [{ name, text }], history?: [{ name, when, text? }] }`. `lane` is an id in `LANES`. `history` adds historical events that aren't on the timeline |
 | `GODS` | `{ id, name, faction?, title?, alignment?, members?: [{ name, title?, alignment? }], text: string \| [string], note? }`. Each string in `text` is a paragraph |
 | `PANTHEONS` | `{ id, name, description?, gods: [{ name, title?, alignment? }] }`. `name` is the faction |
 | `STORIES` | `{ id, person?, kicker?, title, dek?, caption?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |

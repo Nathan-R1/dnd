@@ -312,7 +312,8 @@
       .map(p => ({ name: p.name, text: p.bio, href: `people.html#p-${p.id}` }));
     const events = EVENTS.filter(e => e.lanes.includes(lane.id))
       .sort((a, b) => (a.year ?? a.start) - (b.year ?? b.start))
-      .map(e => ({ name: e.name, text: e.note, meta: when(e) }));
+      .map(e => ({ name: e.name, text: e.note, meta: when(e) }))
+      .concat((c.history || []).map(h => ({ name: h.name, text: h.text || "", meta: h.when || "" })));
 
     const grid = make("div", "country-grid");
     const history = section("Historical events", events);
