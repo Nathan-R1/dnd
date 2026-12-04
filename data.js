@@ -213,7 +213,7 @@ const EVENTS = [
 const CONTROL = [
   // Colonisation, 2470: each coloniser takes the closest one or two places.
   { lane: "pcm", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },
-  { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", absorbed: true },   // not founded yet: just Torlius land
+  { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },   // shown by name while a colony
   { lane: "pcl", start: 2470, end: 2800, by: "toro", as: "Toro colony" },
   { lane: "pcf", start: 2470, end: 2600, by: "avia", absorbed: true },           // F and G don't exist until 2600
   { lane: "pcg", start: 2470, end: 2600, by: "avia", absorbed: true },
