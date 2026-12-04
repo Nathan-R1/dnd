@@ -618,7 +618,10 @@ const COUNTRIES = [
       { name: "Disappears at the great event", when: "2000" },
       { name: "Comes back after 120 years, until the present", when: "2120" },
     ] },
-  { lane: "pcb", description: TBD, cultural: [{ name: "Strongly atheistic", text: "They are a strongly atheistic country." }], cities: TBD, facts: TBD,
+  { lane: "pcb", description: TBD, cultural: [
+      { name: "Strongly atheistic", text: "They are a strongly atheistic country." },
+      { name: "The Oath", text: "All Hedrians are raised in the 9 oaths, which is considered their law and justice system. They are cruel and heavy handed but extremely lawful. Their military is all paladins who wield 9 bladed swords to represent the oaths." },
+    ], cities: TBD, facts: TBD,
     history: [
       { name: "Takes Toro's and Avia's colonies (L, F and M)", when: "2800" },
       { name: "The colonies return to their original", when: "2880" },
