@@ -32,6 +32,8 @@ const LANES = [
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
   { id: "wechlekik", name: "Wechlekik",     type: "Communist", short: "Wechlekik", color: "var(--lane-wechlekik)", timeline: false, minor: true },
   { id: "ion",       name: "Ion Annex",     type: "Condominium", short: "Ion", color: "var(--lane-ion)", timeline: false, minor: true },
+  { id: "noone",   name: "Unowned islands", short: "", color: "var(--unclaimed)", timeline: false, hidden: true },   // never anyone's
+  { id: "fspeck",  name: "Placeholder F (top speck)", short: "", color: "var(--lane-pcf)", timeline: false, hidden: true },
   { id: "toro2",   name: "Toro (outer islands)", short: "",   color: "var(--lane-toro)", timeline: false, hidden: true },
   { id: "avia2",   name: "Avia (second island)", short: "",   color: "var(--lane-avia)", timeline: false, hidden: true },
   { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", timeline: false, minor: true },
@@ -247,8 +249,8 @@ const CONTROL = [
   { lane: "misora", start: 1750, end: 1794, by: "toro", absorbed: true },     //    Toro takes it back when it comes back in 1750
   { lane: "misora", start: 1794, end: 2000, by: "pcd", absorbed: true },      //    Placeholder D gets it when D breaks free; no one owns it 2000-3050
   { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   // Avia's second island: unclaimed until 1200, then part of Avia (follows it through every stage)
+  { lane: "fspeck", start: 2470, end: 3520, by: "pcf", absorbed: true },   // F's top speck: unowned until F exists, then follows F
   { lane: "toro2", start: 1312, end: 3520, by: "toro", absorbed: true },   // Toro's outer islands: Toro starts with only its central island and adds these in 1312
-  { lane: "pcj", start: 900, end: 1750, by: "hedria", absorbed: true },   // J: part of Hedria until it appears
   { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
   { lane: "wechlekik", start: 900, end: 3100, by: "pcm", absorbed: true },   // part of Placeholder M (old Avia land) until 3100   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
