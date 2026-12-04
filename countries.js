@@ -52,7 +52,9 @@
   const YEAR_MIN = TL[0].from, YEAR_MAX = TL[TL.length - 1].to; // YEAR_MAX is the present day
   const laneOf = id => LANES.find(l => l.id === id);
   // A country's name in year y (e.g. Toro was called Toroh before 1750).
-  const nameAt = (id, y) => { const l = laneOf(id); const f = (l.formerly || []).find(f => y < f.until); return f ? f.name : l.name; };
+  const formerAt = (id, y) => (laneOf(id).formerly || []).find(f => y < f.until);
+  const nameAt = (id, y) => { const f = formerAt(id, y); return f ? f.name : laneOf(id).name; };
+  const typeAt = (id, y) => { const f = formerAt(id, y); return f && f.type ? f.type : (laneOf(id).type || ""); };
   const phaseAt = (id, y) => PHASES.find(p => p.lane === id && p.start <= y && (y < p.end || (y === p.end && p.end === YEAR_MAX)));
   const hasHistory = id => PHASES.some(p => p.lane === id);
   const existsAt = (id, y) => !hasHistory(id) || !!phaseAt(id, y);
@@ -72,10 +74,12 @@
       return { owner: ctl.by, sub: ctl.as || `${nameAt(ctl.by, y)} rule`, absorbed: !!ctl.absorbed };
     }
     if (l.hidden) return { owner: null, sub: "" }; // a piece of another country's land: unclaimed when no one holds it
-    if (!hasHistory(id)) return { owner: id, sub: l.type || "" };
+    if (!hasHistory(id)) return { owner: id, sub: typeAt(id, y) };
     const p = phaseAt(id, y);
     if (!p) return { owner: null, sub: "" };
-    return { owner: id, sub: p.name !== l.name && !/^\[Note/.test(p.name) ? p.name : (l.type || "") };
+    // Bars named after the country itself (e.g. "Toroh", "Toro") show the government type instead.
+    const own = p.name === l.name || p.name === nameAt(id, y);
+    return { owner: id, sub: !own && !/^\[Note/.test(p.name) ? p.name : typeAt(id, y) };
   }
 
   let mapYear = YEAR_MAX;

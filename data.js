@@ -22,7 +22,7 @@ const SITE = {
 };
 
 const LANES = [
-  { id: "toro",    name: "Toro",    formerly: [{ name: "Toroh", until: 1750 }],            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
+  { id: "toro",    name: "Toro",    formerly: [{ name: "Toroh", until: 1750, type: "Republic" }],            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
   { id: "torlius", name: "Tezhous",         type: "Democracy",         short: "Tezhous", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
@@ -59,7 +59,7 @@ const PHASES = [
   { lane: "pcg", name: "Placeholder G", start: 2600, end: 3520,
     note: "A Tezhous colony from 2470; freed in 2600 when Tezhous loses its colonies, splitting from Sahadon." },
   { lane: "toro", name: "Toroh", start: 1157, end: 1750,
-    note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toroh did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toroh occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toroh consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
+    note: "The same country, called Toroh before 1750, with government Republic. Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toroh did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toroh occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toroh consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "toro", name: "Toro", start: 1750, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
