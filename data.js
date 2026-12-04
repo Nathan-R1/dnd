@@ -54,12 +54,8 @@ const PHASES = [
     note: "Placeholder B takes Avia's colonies in 2800 and has them for 80 yrs." },
   { lane: "pcf", name: "Placeholder F", start: 2880, end: 3520,
     note: "Returns to its original in 2880." },
-  { lane: "pcg", name: "Avia colony", start: 2600, end: 2800, approx: true, style: "hatched",
-    note: "Colonised by Avia from 2470; splits from Hedria around 2600 as an Avia colony." },
-  { lane: "pcg", name: "Placeholder B colony", start: 2800, end: 2880, style: "hatched",
-    note: "Placeholder B takes Avia's colonies in 2800 and has them for 80 yrs." },
-  { lane: "pcg", name: "Placeholder G", start: 2880, end: 3520,
-    note: "Returns to its original in 2880." },
+  { lane: "pcg", name: "Placeholder G", start: 2600, end: 3520,
+    note: "A Torlius colony from 2470; freed in 2600 when Torlius loses its colonies, splitting from Hedria." },
   { lane: "toro", name: "Toro", start: 1157, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
@@ -193,14 +189,14 @@ const EVENTS = [
   { year: 2950, name: "Torlius is a democracy again", story: "torlius-democracy-again", type: "ruler", lanes: ["torlius"],
     note: "Back to democracy again in 2950. [Note: description needed.]" },
   { year: 2470, name: "Toro, Torlius and Avia start colonising", story: "colonising", type: "political", lanes: ["toro", "torlius", "avia"],
-    note: "Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes M and Wechlekik, Toro takes L, Avia takes F and G." },
+    note: "Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L, Avia takes F and M." },
   { year: 2550, name: "Torlius takes Hedria", story: "torlius-takes-hedria", type: "battle", lanes: ["torlius", "hedria"], flow: { from: "torlius", to: "hedria" },
     note: "Hedria is taken by Torlius but only for 50 yrs." },
   { year: 2600, name: "Torlius loses its colonies", story: "torlius-loses-colonies", type: "political", lanes: ["torlius", "hedria"],
     note: "Torlius loses their other 2 colonies too, back to normal." },
-  { year: 2800, name: "Placeholder B takes Toro's and Avia's colonies", story: "b-takes-colonies", type: "battle", lanes: ["toro", "avia", "pcf", "pcg"],
+  { year: 2800, name: "Placeholder B takes Toro's and Avia's colonies", story: "b-takes-colonies", type: "battle", lanes: ["toro", "avia", "pcf"],
     note: "Avia and Toro lose their colonies in 2800. Placeholder B takes them in 2800 and has them for 80 yrs before they return to their original." },
-  { year: 2880, name: "The colonies return to their original", story: "colonies-return", type: "political", lanes: ["pcf", "pcg"],
+  { year: 2880, name: "The colonies return to their original", story: "colonies-return", type: "political", lanes: ["pcf"],
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
@@ -212,19 +208,18 @@ const EVENTS = [
 // absorbed: true = the country doesn't exist yet; its islands are simply part of `by` (no label, no border, links to `by`).
 const CONTROL = [
   // Colonisation, 2470: each coloniser takes the closest one or two places.
-  { lane: "pcm", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },
+  { lane: "pcm", start: 2470, end: 2800, by: "avia", as: "Avia colony" },
   { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },   // shown by name while a colony
   { lane: "pcl", start: 2470, end: 2800, by: "toro", as: "Toro colony" },
   { lane: "pcf", start: 2470, end: 2600, by: "avia", as: "Avia colony" },      // F and G shown by name from the start of the colony
-  { lane: "pcg", start: 2470, end: 2600, by: "avia", as: "Avia colony" },
+  { lane: "pcg", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },
   { lane: "pcf", start: 2600, end: 2800, by: "avia", as: "Avia colony" },
-  { lane: "pcg", start: 2600, end: 2800, by: "avia", as: "Avia colony" },
   // 2550-2600: Torlius holds Hedria itself; in 2600 it loses all its colonies.
   { lane: "hedria", start: 2550, end: 2600, by: "torlius" },
   // 2800-2880: Placeholder B takes Toro's and Avia's colonies, then they return to their original.
   { lane: "pcl", start: 2800, end: 2880, by: "pcb", as: "Placeholder B colony" },
   { lane: "pcf", start: 2800, end: 2880, by: "pcb", as: "Placeholder B colony" },
-  { lane: "pcg", start: 2800, end: 2880, by: "pcb", as: "Placeholder B colony" },
+  { lane: "pcm", start: 2800, end: 2880, by: "pcb", as: "Placeholder B colony" },
 
   { lane: "avia", start: 1312, end: 1432, by: "toro" },     // Toro rule
   { lane: "avia", start: 1600, end: 1800, by: "torlius" },  // Torlius rule
@@ -476,7 +471,7 @@ const STORIES = [
   {
     id: "colonising",
     title: "Toro, Torlius and Avia start colonising",
-    paragraphs: ["Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes M and Wechlekik, Toro takes L, Avia takes F and G."],
+    paragraphs: ["Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L, Avia takes F and M."],
     note: TBD,
   },
   {
@@ -607,8 +602,9 @@ const COUNTRIES = [
       { name: "Colonised by Toro", when: "2470" },
       { name: "Taken by Placeholder B", when: "2800" },
       { name: "Back to its original", when: "2880" },
-      { name: "Colonised by Torlius", when: "2470" },
-      { name: "Back to normal when Torlius loses its colonies", when: "2600" },
+      { name: "Colonised by Avia", when: "2470" },
+      { name: "Taken by Placeholder B", when: "2800" },
+      { name: "Back to its original", when: "2880" },
     ] },
   { lane: "pcm", description: "[Note: name, type and description needed.] Holds the right half of the old Avia lands.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
@@ -618,7 +614,7 @@ const COUNTRIES = [
     ] },
   { lane: "pcb", description: TBD, cultural: TBD, cities: TBD, facts: TBD,
     history: [
-      { name: "Takes Toro's and Avia's colonies (L, F and G)", when: "2800" },
+      { name: "Takes Toro's and Avia's colonies (L, F and M)", when: "2800" },
       { name: "The colonies return to their original", when: "2880" },
     ] },
   { lane: "pcc", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
