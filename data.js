@@ -32,6 +32,7 @@ const LANES = [
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
   { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false, minor: true },
   { id: "pci",     name: "Placeholder I",   short: "I",       color: "var(--lane-pci)", timeline: false, minor: true },
+  { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
   { id: "pck",     name: "Placeholder K",   short: "K",       color: "var(--lane-pck)", timeline: false, minor: true },
 ];
@@ -88,6 +89,8 @@ const PHASES = [
     note: "Appears 1775." },
   { lane: "wechlekik", name: "Wechlekik", start: 3100, end: 3520,
     note: "Communist country, only around since 3100. Before that its island was part of Avia." },
+  { lane: "pcl", name: "Placeholder L", start: 3050, end: 3520, approx: true,
+    note: "Hedrian, then taken by Torlius as it spreads (1605); no one owns it from around 2000; its own place again from around 3050." },
   { lane: "ion", name: "Ion Annex", start: 3000, end: 3520,
     note: "Ruled by Torlius until 2000, then a break until the annex in 3000." },
 ];
@@ -178,6 +181,8 @@ const CONTROL = [
   { lane: "pcd", start: 900, end: 1605, by: "hedria", absorbed: true },    // D: part of Hedria
   { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pcd", start: 1750, end: 1794, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1794
+  { lane: "pcl", start: 900, end: 1605, by: "hedria", absorbed: true },    // L: Hedrian from the time of Hedria
+  { lane: "pcl", start: 1605, end: 2000, by: "torlius", absorbed: true },  //    taken by Torlius as it spreads; no one owns it 2000-3050
   { lane: "pcj", start: 900, end: 1750, by: "toro", absorbed: true },   // J: part of Toro until it appears
   { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
@@ -487,6 +492,7 @@ const COUNTRIES = [
   { lane: "pcd", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pch", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pci", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pcl", description: "[Note: name, type and description needed.] Small island below Placeholder D. Part of Hedria, taken by Torlius from 1605, no one's from 2000, its own place again from about 3050.", cultural: [], facts: [] },
   { lane: "pcj", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pck", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
 ];
