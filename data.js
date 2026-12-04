@@ -546,6 +546,7 @@ const GODS = [
       "Cobris offshoot sub faction of three militant God's who spanned the whole globe and had some side agenda. And their planar domain",
       "they reside in the plane of dusk",
       "they are the founders of the Toroh, it didn't exist before them",
+      "When they lost to the loyalists in 1311, they left a lot of portals between their plane and Toroh. These dangerous half open portals host strange dangers, wonders and more; such is the origin of the Mafuzhek (Djinn).",
     ],
     members: [
       { name: "The Falcon", title: "god of the east trade wind", alignment: "Neutral Evil" },
@@ -565,7 +566,9 @@ const GODS = [
 const COUNTRIES = [
   { lane: "toro",
     description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
-    cultural: TBD,
+    cultural: [
+      { name: "Water bending", text: "Wizards bending water drive the small water craft of the Toro. Magic of the water becomes a secret dark art." },
+    ],
     cities: TBD, facts: [
       { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
@@ -576,6 +579,7 @@ const COUNTRIES = [
     cultural: [
       { name: "the royal curse", text: "something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
       { name: "Balloons", text: TBD },
+      { name: "Flying carpets", text: TBD },
     ],
     cities: TBD, facts: TBD },
   { lane: "torlius",
