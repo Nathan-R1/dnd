@@ -781,7 +781,9 @@ body.map-viewer-open { overflow: hidden; }
 }
 .map-year-now:hover { background: var(--ink); color: var(--bg); }
 .map-year-now:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
-:root { --unclaimed: rgba(120, 100, 80, 0.22); }
+:root { --unclaimed: #dcdcdc; }  /* islands no one owns in the chosen year: light grey */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --unclaimed: #c9ccd1; } }
+[data-theme="dark"] { --unclaimed: #c9ccd1; }
 .map-unclaimed .map-name, .map-unclaimed .map-type { display: none; }
 /* A country that doesn't exist yet and is just part of another: no label, no border between them. */
 .map-absorbed .map-name, .map-absorbed .map-type { display: none; }
