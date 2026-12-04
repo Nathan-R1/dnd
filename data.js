@@ -191,7 +191,7 @@ const EVENTS = [
   { year: 2950, name: "Torlius is a democracy again", story: "torlius-democracy-again", type: "ruler", lanes: ["torlius"],
     note: "Back to democracy again in 2950. [Note: description needed.]" },
   { year: 2470, name: "Toro, Torlius and Avia start colonising", story: "colonising", type: "political", lanes: ["toro", "torlius", "avia"],
-    note: "Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L, Avia takes F and M." },
+    note: "Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L and J, Avia takes F and M." },
   { year: 2550, name: "Torlius takes Hedria", story: "torlius-takes-hedria", type: "battle", lanes: ["torlius", "hedria"], flow: { from: "torlius", to: "hedria" },
     note: "Hedria is taken by Torlius but only for 50 yrs." },
   { year: 2600, name: "Torlius loses its colonies", story: "torlius-loses-colonies", type: "political", lanes: ["torlius", "hedria"],
@@ -214,6 +214,7 @@ const CONTROL = [
   { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },   // shown by name while a colony
   { lane: "wechlekik", start: 2600, end: 2880, by: null },   // freed by Torlius in 2600: no one owns it until M is itself again
   { lane: "pcl", start: 2470, end: 2800, by: "toro", as: "Toro colony" },
+  { lane: "pcj", start: 2470, end: 2800, by: "toro", as: "Toro colony" },   // J: colonised with L; J again once Toro leaves (2800)
   { lane: "pcf", start: 2470, end: 2600, by: "avia", as: "Avia colony" },      // F and G shown by name from the start of the colony
   { lane: "pcg", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },
   { lane: "pcf", start: 2600, end: 2800, by: "avia", as: "Avia colony" },
@@ -474,7 +475,7 @@ const STORIES = [
   {
     id: "colonising",
     title: "Toro, Torlius and Avia start colonising",
-    paragraphs: ["Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L, Avia takes F and M."],
+    paragraphs: ["Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L and J, Avia takes F and M."],
     note: TBD,
   },
   {
@@ -633,7 +634,12 @@ const COUNTRIES = [
       { name: "no one owns it from around 2000", when: "c. 2000" },
       { name: "its own place again from around 3050", when: "c. 3050" },
     ] },
-  { lane: "pcj", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcj", description: TBD, cultural: TBD, cities: TBD, facts: TBD,
+    history: [
+      { name: "Appears", when: "1750" },
+      { name: "Colonised by Toro, at the same time as L", when: "2470" },
+      { name: "J again once Toro leaves", when: "2800" },
+    ] },
   { lane: "pck", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
 ];
 
