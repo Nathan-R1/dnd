@@ -68,7 +68,8 @@
     // Absorbed: the land simply belongs to whoever holds `by` that year (follows chains, e.g. part of Avia while Avia is under Toro).
     if (ctl && ctl.absorbed) {
       const host = stateAt(ctl.by, y);
-      if (host.owner) return { owner: host.owner, sub: "", absorbed: true };
+      // `as` on an absorbed period shows just a caption (e.g. "Tezhous rule") with no country name.
+      if (host.owner) return { owner: host.owner, sub: ctl.as || "", absorbed: true };
     }
     if (ctl && !ctl.absorbed && hasHistory(ctl.by) && existsAt(ctl.by, y)) {
       return { owner: ctl.by, sub: ctl.as || `${nameAt(ctl.by, y)} rule`, absorbed: !!ctl.absorbed };
@@ -90,6 +91,7 @@
     a.style.setProperty("--accent", st.owner ? laneOf(st.owner).color : "var(--unclaimed)");
     a.classList.toggle("map-unclaimed", !st.owner);
     a.classList.toggle("map-absorbed", !!st.absorbed);
+    a.classList.toggle("map-caption-only", !!st.absorbed && !!st.sub);
     if (a.subText) a.subText.textContent = st.sub;
     if (a.nameText) a.nameText.textContent = nameAt(id, mapYear);
     // An absorbed country is just part of its owner: link and describe the owner instead.

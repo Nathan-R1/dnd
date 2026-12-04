@@ -788,3 +788,5 @@ body.map-viewer-open { overflow: hidden; }
 /* A country that doesn't exist yet and is just part of another: no label, no border between them. */
 .map-absorbed .map-name, .map-absorbed .map-type { display: none; }
 .map-absorbed .map-shape { stroke: var(--accent); }
+/* Absorbed land with a caption (e.g. "Tezhous rule"): show the caption only, no name. */
+.map-absorbed.map-caption-only .map-type { display: inline; }

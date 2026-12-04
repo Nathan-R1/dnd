@@ -233,22 +233,22 @@ const CONTROL = [
   { lane: "pcf", start: 900, end: 2600, by: "hedria", absorbed: true },   // just Sahadon until the split
   { lane: "pcg", start: 900, end: 2600, by: "hedria", absorbed: true },
   { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // H: part of Toro
-  { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
+  { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pch", start: 1750, end: 1755, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1755
   { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // I: part of Toro
-  { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
+  { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pci", start: 1750, end: 1762, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1762
   { lane: "pcb", start: 1312, end: 1605, by: "toro", absorbed: true },   // B: part of Toro from 1312 (unclaimed before)
-  { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
+  { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pcb", start: 1750, end: 1778, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1778
   { lane: "pcc", start: 1312, end: 1605, by: "toro", absorbed: true },   // C: part of Toro from 1312 (unclaimed before)
-  { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
+  { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pcc", start: 1750, end: 1786, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1786
   { lane: "pcd", start: 1312, end: 1605, by: "toro", absorbed: true },   // D: part of Toro from 1312 (unclaimed before)
-  { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
+  { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pcd", start: 1750, end: 1794, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1794
   { lane: "misora", start: 1312, end: 1605, by: "toro", absorbed: true },   // Misora Chain: part of Toro from 1312 (unclaimed before)
-  { lane: "misora", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous as it spreads
+  { lane: "misora", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous as it spreads
   { lane: "misora", start: 1750, end: 1794, by: "toro", absorbed: true },     //    Toro takes it back when it comes back in 1750
   { lane: "misora", start: 1794, end: 2000, by: "pcd", absorbed: true },      //    Placeholder D gets it when D breaks free; no one owns it 2000-3050
   { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   // Avia's second island: unclaimed until 1200, then part of Avia (follows it through every stage)
