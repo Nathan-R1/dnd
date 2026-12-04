@@ -568,6 +568,7 @@ const COUNTRIES = [
     description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
     cultural: [
       { name: "Water bending", text: "Wizards bending water drive the small water craft of the Toro. Magic of the water becomes a secret dark art." },
+      { name: "Mafuzhek", text: "Extra planar Djinn like creatures that originate from underwater planar portals and like to meddle in mortal affairs." },
     ],
     cities: TBD, facts: [
       { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
