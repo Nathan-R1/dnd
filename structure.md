@@ -171,7 +171,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | Global | Shape |
 |---|---|
 | `SITE` | `{ name, calendar: { after, before, zero }, timeline: { segments: [{ from, to, px }], major, minor } }`. Segments are contiguous and in order. `zero` labels the axis at year 0. The first `from` must be a multiple of `minor` |
-| `LANES` | `{ id, name, type?, short, color, timeline? }`. `timeline: false` keeps the country off the timeline (it still appears on the map and Countries page). `minor: true` gives it the small map label. `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
+| `LANES` | `{ id, name, type?, short, color, timeline? }`. `timeline: false` keeps the country off the timeline (it still appears on the map and Countries page). `minor: true` gives it the small map label. `hidden: true` is for a piece of another country's land with its own dates (no label, no Countries section). `type` is the form of government, shown on the Countries page. `color` is a `var(--lane-…)` token |
 | `PHASES` | `{ lane, name, start, end, approx?, style?: "hatched" \| "faded", continues?, note }` |
 | `EVENTS` | `{ year \| start+end, name, type, approx?, lanes: [laneId], flow?: { from, to, both? }, story?, note }`. `story` is an id in `STORIES`; every event should have one |
 | `CONTROL` | `{ lane, start, end, by, as? }`: from `start` to `end`, `lane`'s islands are held by `by` (drawn in its colour on the Countries map); `as` is the caption under the name (default "<by> rule"); `absorbed: true` means the country doesn't exist yet, so its islands are drawn as plain land of whoever holds `by` that year (follows chains; no label, no border, links to the holder) |

@@ -28,6 +28,8 @@
   --lane-pci: #8c8c8c;
   --lane-misora: #8c8c8c;
   --lane-pcj: #8c8c8c;
+  --lane-pcl: #8c8c8c;
+  --lane-pcm: #8c8c8c;
   --lane-pck: #8c8c8c;
   --shadow: 0 8px 24px rgba(43, 33, 24, 0.18);
   color-scheme: light;
@@ -64,6 +66,8 @@
     --lane-pci: #a3a3a3;
     --lane-misora: #a3a3a3;
     --lane-pcj: #a3a3a3;
+    --lane-pcl: #a3a3a3;
+    --lane-pcm: #a3a3a3;
     --lane-pck: #a3a3a3;
     --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
@@ -100,6 +104,8 @@
   --lane-pci: #a3a3a3;
   --lane-misora: #a3a3a3;
   --lane-pcj: #a3a3a3;
+  --lane-pcl: #a3a3a3;
+  --lane-pcm: #a3a3a3;
   --lane-pck: #a3a3a3;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   color-scheme: dark;

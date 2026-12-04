@@ -70,6 +70,7 @@
     if (ctl && !ctl.absorbed && hasHistory(ctl.by) && existsAt(ctl.by, y)) {
       return { owner: ctl.by, sub: ctl.as || `${laneOf(ctl.by).name} rule`, absorbed: !!ctl.absorbed };
     }
+    if (l.hidden) return { owner: null, sub: "" }; // a piece of another country's land: unclaimed when no one holds it
     if (!hasHistory(id)) return { owner: id, sub: l.type || "" };
     const p = phaseAt(id, y);
     if (!p) return { owner: null, sub: "" };
@@ -117,6 +118,7 @@
       lands.push(a);
       a.style.setProperty("--accent", l.color);
       svgEl("path", { d: r.d, class: "map-shape", "fill-rule": "evenodd" }, a);
+      if (!r.label) continue; // hidden part of another country: no label
       const [x, y] = r.label;
       const t = svgEl("text", { x, y, class: "map-name", "text-anchor": "middle" }, a);
       t.textContent = l.name;
@@ -298,7 +300,7 @@
 
   // ---- Country panels ----------------------------------------------------
   const root = document.getElementById("countries");
-  for (const lane of LANES) {
+  for (const lane of LANES.filter(l => !l.hidden)) {
     const c = COUNTRIES.find(x => x.lane === lane.id) || { cultural: [], facts: [] };
     const card = make("article", "country");
     card.id = `c-${lane.id}`;

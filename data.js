@@ -26,7 +26,9 @@ const LANES = [
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
   { id: "wechlekik", name: "Wechlekik",     type: "Communist", short: "Wechlekik", color: "var(--lane-wechlekik)", timeline: false, minor: true },
   { id: "ion",       name: "Ion Annex",     type: "Condominium", short: "Ion", color: "var(--lane-ion)", timeline: false, minor: true },
-  { id: "pca",     name: "Placeholder A",   short: "A",       color: "var(--lane-pca)", timeline: false, minor: true },
+  { id: "avia2",   name: "Avia (second island)", short: "",   color: "var(--lane-avia)", timeline: false, hidden: true },
+  { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", timeline: false, minor: true },
+  { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", timeline: false, minor: true },
   { id: "pcb",     name: "Placeholder B",   short: "B",       color: "var(--lane-pcb)", timeline: false, minor: true },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
@@ -75,8 +77,6 @@ const PHASES = [
     note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1755." },
   { lane: "pci", name: "Placeholder I", start: 1762, end: 3520,
     note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1762." },
-  { lane: "pca", name: "Placeholder A", start: 1770, end: 3520,
-    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1770." },
   { lane: "pcb", name: "Placeholder B", start: 1778, end: 3520,
     note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1778." },
   { lane: "pcc", name: "Placeholder C", start: 1786, end: 3520,
@@ -87,6 +87,14 @@ const PHASES = [
     note: "Appears 1750." },
   { lane: "pck", name: "Placeholder K", start: 1775, end: 3520,
     note: "Appears 1775." },
+  { lane: "pcm", name: "Placeholder M", start: 1675, end: 2000,
+    note: "Right half of the old Avia lands. Appears 1675; disappears at the catastrophe in 2000." },
+  { lane: "pcm", name: "Placeholder M", start: 2120, end: 3520,
+    note: "Comes back in 2120 after 120 years and lasts to the present." },
+  { lane: "pcl", name: "Placeholder L", start: 1690, end: 2000,
+    note: "Left half of the old Avia lands. Appears shortly after M, in 1690; disappears at the catastrophe in 2000." },
+  { lane: "pcl", name: "Placeholder L", start: 2120, end: 3520,
+    note: "Comes back in 2120 after 120 years and lasts to the present." },
   { lane: "wechlekik", name: "Wechlekik", start: 3100, end: 3520,
     note: "Communist country, only around since 3100. Before that its island was part of Avia." },
   { lane: "misora", name: "Misora Chain", start: 3050, end: 3520, approx: true,
@@ -169,9 +177,6 @@ const CONTROL = [
   { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // I: part of Toro
   { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pci", start: 1750, end: 1762, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1762
-  { lane: "pca", start: 900, end: 1605, by: "toro", absorbed: true },    // A: part of Toro
-  { lane: "pca", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
-  { lane: "pca", start: 1750, end: 1770, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1770
   { lane: "pcb", start: 900, end: 1605, by: "toro", absorbed: true },    // B: part of Toro
   { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pcb", start: 1750, end: 1778, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1778
@@ -183,10 +188,12 @@ const CONTROL = [
   { lane: "pcd", start: 1750, end: 1794, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1794
   { lane: "misora", start: 900, end: 1605, by: "toro", absorbed: true },    // Misora Chain: part of Toro
   { lane: "misora", start: 1605, end: 2000, by: "torlius", absorbed: true },  //    taken by Torlius as it spreads; no one owns it 2000-3050
+  { lane: "avia2", start: 900, end: 1200, by: "toro", absorbed: true },    // Avia's second island: Toro's until 1200
+  { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   //   then part of Avia (follows Avia through every stage)
   { lane: "pcj", start: 900, end: 1750, by: "hedria", absorbed: true },   // J: part of Hedria until it appears
   { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
-  { lane: "wechlekik", start: 900, end: 3100, by: "avia", absorbed: true },   // part of Avia until 3100   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
+  { lane: "wechlekik", start: 900, end: 3100, by: "pcm", absorbed: true },   // part of Placeholder M (old Avia land) until 3100   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
 ];
 
 const FLOWS = [
@@ -487,7 +494,18 @@ const COUNTRIES = [
     facts: [] },
   { lane: "wechlekik", description: "[Note: description needed.]", cultural: [], facts: [] },
   { lane: "ion", description: "[Note: description needed.]", cultural: [], facts: [] },
-  { lane: "pca", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pcl", description: "[Note: name, type and description needed.] Holds the left half of the old Avia lands.", cultural: [], facts: [],
+    history: [
+      { name: "Appears, shortly after Placeholder M", when: "1690" },
+      { name: "Disappears at the great event", when: "2000" },
+      { name: "Comes back after 120 years, until the present", when: "2120" },
+    ] },
+  { lane: "pcm", description: "[Note: name, type and description needed.] Holds the right half of the old Avia lands.", cultural: [], facts: [],
+    history: [
+      { name: "Appears", when: "1675" },
+      { name: "Disappears at the great event", when: "2000" },
+      { name: "Comes back after 120 years, until the present", when: "2120" },
+    ] },
   { lane: "pcb", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcc", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "pcd", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
