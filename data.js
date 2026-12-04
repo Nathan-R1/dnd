@@ -26,6 +26,7 @@ const LANES = [
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
   { id: "wechlekik", name: "Wechlekik",     type: "Communist", short: "Wechlekik", color: "var(--lane-wechlekik)", timeline: false, minor: true },
   { id: "ion",       name: "Ion Annex",     type: "Condominium", short: "Ion", color: "var(--lane-ion)", timeline: false, minor: true },
+  { id: "toro2",   name: "Toro (outer islands)", short: "",   color: "var(--lane-toro)", timeline: false, hidden: true },
   { id: "avia2",   name: "Avia (second island)", short: "",   color: "var(--lane-avia)", timeline: false, hidden: true },
   { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", timeline: false, minor: true },
   { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", timeline: false, minor: true },
@@ -177,19 +178,19 @@ const CONTROL = [
   { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // I: part of Toro
   { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pci", start: 1750, end: 1762, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1762
-  { lane: "pcb", start: 900, end: 1605, by: "toro", absorbed: true },    // B: part of Toro
+  { lane: "pcb", start: 1312, end: 1605, by: "toro", absorbed: true },   // B: part of Toro from 1312 (unclaimed before)
   { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pcb", start: 1750, end: 1778, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1778
-  { lane: "pcc", start: 900, end: 1605, by: "toro", absorbed: true },    // C: part of Toro
+  { lane: "pcc", start: 1312, end: 1605, by: "toro", absorbed: true },   // C: part of Toro from 1312 (unclaimed before)
   { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pcc", start: 1750, end: 1786, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1786
-  { lane: "pcd", start: 900, end: 1605, by: "toro", absorbed: true },    // D: part of Toro
+  { lane: "pcd", start: 1312, end: 1605, by: "toro", absorbed: true },   // D: part of Toro from 1312 (unclaimed before)
   { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pcd", start: 1750, end: 1794, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1794
-  { lane: "misora", start: 900, end: 1605, by: "toro", absorbed: true },    // Misora Chain: part of Toro
+  { lane: "misora", start: 1312, end: 1605, by: "toro", absorbed: true },   // Misora Chain: part of Toro from 1312 (unclaimed before)
   { lane: "misora", start: 1605, end: 2000, by: "torlius", absorbed: true },  //    taken by Torlius as it spreads; no one owns it 2000-3050
-  { lane: "avia2", start: 900, end: 1200, by: "toro", absorbed: true },    // Avia's second island: Toro's until 1200
-  { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   //   then part of Avia (follows Avia through every stage)
+  { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   // Avia's second island: unclaimed until 1200, then part of Avia (follows it through every stage)
+  { lane: "toro2", start: 1312, end: 3520, by: "toro", absorbed: true },   // Toro's outer islands: Toro starts with only its central island and adds these in 1312
   { lane: "pcj", start: 900, end: 1750, by: "hedria", absorbed: true },   // J: part of Hedria until it appears
   { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
@@ -513,7 +514,7 @@ const COUNTRIES = [
   { lane: "pci", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: [], facts: [],
     history: [
-      { name: "Part of Toro", when: "until 1605" },
+      { name: "Part of Toro", when: "1312–1605" },
       { name: "then taken by Torlius from 1605", when: "1605" },
       { name: "no one owns it from around 2000", when: "c. 2000" },
       { name: "its own place again from around 3050", when: "c. 3050" },
