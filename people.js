@@ -164,7 +164,9 @@
       dt.textContent = p.deed;
       deed.append(dl, dt);
 
-      card.append(head, dates, bio, deed);
+      card.append(head, dates);
+      if (!isTBD(p.bio)) card.appendChild(bio);
+      if (!isTBD(p.deed)) card.appendChild(deed);
       const story = (typeof STORIES !== "undefined" ? STORIES : []).find(st => st.person === p.id);
       if (story) {
         const link = document.createElement("a");

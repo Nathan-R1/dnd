@@ -173,7 +173,7 @@
     tip.querySelector(".tip-title").textContent = info.title;
     tip.querySelector(".tip-date").textContent = info.date || "";
     tip.querySelector(".tip-meta").textContent = info.meta || "";
-    tip.querySelector(".tip-note").textContent = info.note || "";
+    tip.querySelector(".tip-note").textContent = isTBD(info.note) ? "" : info.note;
     tipLink.hidden = !info.href;
     if (info.href) tipLink.href = info.href; else tipLink.removeAttribute("href");
     tipMap.hidden = !info.mapHref;

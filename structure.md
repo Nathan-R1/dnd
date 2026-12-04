@@ -153,9 +153,8 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 - **Map at year**: a slider above the map (from the first timeline year to the present day) and a "Present day" button. Each island is drawn in the colour of whoever holds it that year: its own country if a `PHASES` entry covers the year (the subtitle shows that phase's name, or the type), the controlling country from `CONTROL` when another country holds it, or faded and unlabelled if no one holds it yet. Countries with no `PHASES` (minor countries) are always shown. `?year=NNNN` opens the map at that year and the slider keeps the URL in step.
 - A **Zoom** button (bottom right of the map) opens a full-screen viewer (Fullscreen API where available): drag to move; pinch, mouse wheel, double-tap or the +/− buttons to zoom (up to 12×); Reset and Close buttons; Escape closes. Uses pointer events so touch (Android/iOS) and mouse behave the same. A tap on a country (not a drag) closes the viewer and jumps to that country.
 - Below the map, one full-width raised panel per entry in `LANES`, in that order, with a top border in the lane color.
-- Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of four parts: **Notable people**, **Cultural notes**, **Unique facts** and, last and full width, **Historical events**.
+- Each panel has the government `type` (small uppercase, in the lane color), the country name (display serif), its description, and a responsive grid of parts: **Notable people**, **Cities**, **Cultural notes**, **Unique facts** and, last and full width, **Historical events**. A part with nothing written (TBD or empty) is hidden.
 - Notable people come from `PEOPLE` and historical events from `EVENTS` with that lane, sorted by year. People link to their card on the People page. The other parts and the description come from `COUNTRIES`.
-- An empty part shows a muted `[Note: … needed.]`.
 
 ## Gods page (`gods.html`, `gods.js`)
 
@@ -163,6 +162,12 @@ Stories link both ways: a People card whose person has a story ends with a "Read
 - Each card has a number, the god's `faction` (Loyalist, Cobris or Unaligned; small uppercase gold), the god's name (display serif) with their `title` underneath (muted), their D&D `alignment` as a small pill, a bulleted list of `members` for a group of gods, the god's description, and an optional muted note.
 
 - Below the cards, one section per entry in `PANTHEONS`, titled with the pantheon (faction) name in the display serif, then its optional description, then a grid of compact cards (name, title, optional alignment).
+
+## Unwritten content (TBD)
+
+- `TBD` (defined at the top of `data.js`) marks anything not written yet. `isTBD(v)` is true for `TBD`, empty strings and arrays that are empty or only TBD.
+- Pages **hide** anything that is TBD instead of showing a placeholder: country descriptions and sections, people's bios and greatest feats, event and phase notes in tooltips, story paragraphs and notes, god text and notes.
+- A note mixed with real text (e.g. `"Holds the left half … [Note: …]"`) is shown as written.
 
 ## Data contract (`data.js`)
 
@@ -178,7 +183,7 @@ Years are signed integers in the setting's own calendar: negative is before year
 | `FLOWS` | `{ year, from: [laneId], to: [laneId], label }` |
 | `ERAS` | `{ name, start, end }`, contiguous and in order |
 | `PEOPLE` | `{ id, name, role, lane?, born?, died?, reign?: [start, end], active?, approx?, bio, deed }`. Needs at least one of `born`/`died`, `reign` or `active`. Without a `lane`, the person is drawn in lapis |
-| `COUNTRIES` | `{ lane, description, cultural: [{ name, text }], facts: [{ name, text }], history?: [{ name, when, text? }] }`. `lane` is an id in `LANES`. `history` adds historical events that aren't on the timeline |
+| `COUNTRIES` | `{ lane, description, cities: [{ name, text }] | TBD, cultural: [{ name, text }] | TBD, facts: [{ name, text }] | TBD, history?: [{ name, when, text? }] }`. `lane` is an id in `LANES`. `history` adds historical events that aren't on the timeline |
 | `GODS` | `{ id, name, faction?, title?, alignment?, members?: [{ name, title?, alignment? }], text: string \| [string], note? }`. Each string in `text` is a paragraph |
 | `PANTHEONS` | `{ id, name, description?, gods: [{ name, title?, alignment? }] }`. `name` is the faction |
 | `STORIES` | `{ id, person?, kicker?, title, dek?, caption?, steps?: [{ label, when }], paragraphs: [string × 3], note? }`. `person` is an id in `PEOPLE` |

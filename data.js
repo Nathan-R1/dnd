@@ -2,6 +2,12 @@
 // Text is copied exactly from the setting notes. Anything in [Note: …] marks where more text is needed.
 // Years are signed integers. There is no year 0. Present day is 3520. Most years here are placeholders.
 
+// TBD marks something not written yet. Pages hide any section, field or callout that is TBD
+// (or empty), instead of showing it. Fill it in and it appears.
+const TBD = "TBD";
+const isTBD = v => v == null || v === TBD || (typeof v === "string" && !v.trim()) ||
+  (Array.isArray(v) && v.every(isTBD));
+
 const SITE = {
   name: "Elvish colonies",
   // Suffixes for years (e.g. "AW"). Left empty until the setting has a calendar.
@@ -71,7 +77,7 @@ const PHASES = [
   { lane: "rix", name: "Rix Collective", start: 1609, end: 3520,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
   { lane: "hedria", name: "State of Hedria", start: 1314, end: 3520,
-    note: "[Note: description and dates needed.]" },
+    note: TBD },
   { lane: "intite", name: "Intite kingdom", start: 1350, end: 1540,
     note: "isolationist kingdom in southern west islands, migrated from west in 1350 and runs their kingdom there for 200 years" },
   { lane: "intite", name: "Intite Empire", start: 2150, end: 3520,
@@ -240,13 +246,13 @@ const PEOPLE = [
     deed: "He was the discovered of (place) and won the battle of (battle)." },
   { id: "toreshas", name: "The Toreshas", role: "banished couple", active: 1210,
     bio: "Twelth, the Goddess of Exile, took in the banished couple The Toreshas. [Note: country and dates needed.]",
-    deed: "[Note: greatest feat needed.]" },
+    deed: TBD },
   { id: "osris", name: "Osris the Terrible", role: "Avian Warlord", lane: "avia", reign: [1432, 1600], approx: true,
     bio: "an Avian Warlord and Cursed guy",
     deed: "Avia is back on its own under Osris the Terrible, after Toro rules Avia for 120 yrs." },
   { id: "kiaratarius", name: "Kiaratarius", role: "Intite Empire", lane: "intite", active: 2150,
     bio: "Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre",
-    deed: "[Note: greatest feat needed.]" },
+    deed: TBD },
   { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 1609,
     bio: "Great matron who united the kingdoms.",
     deed: "She is also credited with finding the \"island of salt\"." },
@@ -260,19 +266,19 @@ const STORIES = [
     id: "tribal-migration",
     title: "Initial tribal migration",
     paragraphs: ["the start of Alpha. [Note: story text needed.]"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "twelth-founds-avia",
     title: "Twelth founds Avia",
     paragraphs: ["she founded Avia the first country for 50 yrs then Toro came then the war"],
-    note: "[Note: story text, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "cobris-found-toro",
     title: "Toro founded",
     paragraphs: ["they are the founders of the Toro, it didn't exist before them", "It was the Grim Three of the Cobris."],
-    note: "[Note: story text, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "the-walk",
@@ -281,19 +287,19 @@ const STORIES = [
       "The Toro claim to have walked through a planar portal to the islands. By this they lay ancestral claim as the original descendants.",
       "the walk is where Toro came from, they walked from the plane of dusk",
     ],
-    note: "[Note: two more paragraphs, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "colite",
     title: "The Colite",
     paragraphs: ["Ascension of the god of writing."],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "gods-founding",
     title: "Loyalists emerge",
     paragraphs: ["all the loyalists etc appear."],
-    note: "[Note: story text, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "great-event",
@@ -301,45 +307,45 @@ const STORIES = [
     paragraphs: [
       "After which gods leave the islands and go loose and not really interacting.",
     ],
-    note: "[Note: story text, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "cobris-war",
     title: "Religious campaign against Twelth",
     paragraphs: ["Religious leaders of other pantheons don't like Twelth and try to squash her following. As part of this, Toro attacks Avia."],
-    note: "[Note: story text, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "toro-avia",
     title: "Toro and Avia fought",
     paragraphs: ["then Toro and Avia fought"],
-    note: "[Note: story text, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "intite-migration",
     title: "Intite migrate from the west",
     paragraphs: ["migrated from west in 1350 and runs their kingdom there for 200 years"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "osris",
     person: "osris",
     title: "Avia back on its own under Osris the Terrible",
     paragraphs: ["after Toro and Avia fought Toro rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible."],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "norhuba-tomb",
     person: "norhuba",
     title: "Norhuba's tomb is found",
     paragraphs: ["Norhuba's tomb is found by pioneers and this is the start of the country of Torlius"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "great-plague",
     title: "Great plague",
     paragraphs: ["kingdom falls in 1540, great plague"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "first-island",
@@ -347,25 +353,25 @@ const STORIES = [
     paragraphs: [
       "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea.",
     ],
-    note: "[Note: two more paragraphs, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "avia-religious",
     title: "Avia becomes a religious monarchy",
     paragraphs: ["after Osris Avia becomes religious monarchy around 1600", "religious is Torlius's doing"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "torlius-conquers-avia",
     title: "Torlius conquers Avia",
     paragraphs: ["1600 Torlius conquers Avia. [Note: story text needed.]"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "torlius-takes-placeholders",
     title: "Torlius takes the placeholders from Toro",
     paragraphs: ["Torlius takes from Toro all the placeholders right before the collective forms"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "great-union",
@@ -375,7 +381,7 @@ const STORIES = [
       "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective.",
       "the great union is the start of Rix Collective",
     ],
-    note: "[Note: two more paragraphs, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "island-of-salt",
@@ -383,13 +389,13 @@ const STORIES = [
     paragraphs: [
       "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power.",
     ],
-    note: "[Note: two more paragraphs, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "hedria-takes-back",
     title: "Toro takes the placeholders back",
     paragraphs: ["Toro owns them again by 1750 and then the break offs begin up until 1800"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "water-benders",
@@ -397,56 +403,56 @@ const STORIES = [
     paragraphs: [
       "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art.",
     ],
-    note: "[Note: two more paragraphs, steps and a date needed.]",
+    note: TBD,
   },
   {
     id: "toro-conquers-avia",
     title: "Toro conquers Avia",
     paragraphs: ["avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "catastrophe",
     title: "Catastrophic event",
     paragraphs: ["a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts."],
-    note: "[Note: name, story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "torlius-dictatorship",
     title: "Torlius becomes a dictatorship",
     paragraphs: ["Torlius goes from democracy to dictatorship in 2000. [Note: story text needed.]"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "avia-separate",
     title: "Avia returns to being a separate monarchy",
     paragraphs: ["after 2100 it returns to being a separate monarchy, normal monarchy not religious"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "kiaratarius",
     person: "kiaratarius",
     title: "Kiaratarius and the Pactkeepers reshape the country",
     paragraphs: ["nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "toro-splits",
     title: "Hedria splits",
     paragraphs: ["Hedria splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: story text needed.]"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "merfolk",
     title: "Merfolk arrive in the Elvish islands",
     paragraphs: ["first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave."],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
   {
     id: "torlius-democracy-again",
     title: "Torlius is a democracy again",
     paragraphs: ["Back to democracy again in 2950. [Note: story text needed.]"],
-    note: "[Note: story text and steps needed.]",
+    note: TBD,
   },
 ];
 
@@ -484,65 +490,66 @@ const GODS = [
 ];
 
 // Country info, copied exactly from the setting notes. `lane` is an id in LANES.
+// cities: [{ name, text }] - the country's cities (TBD until written).
 // Notable people and historical events are mostly pulled from PEOPLE and EVENTS by lane.
 // `history: [{ name, when, text? }]` adds historical events that aren't on the timeline
 // (for minor countries); they are listed after the timeline events.
 const COUNTRIES = [
   { lane: "toro",
     description: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for",
-    cultural: [],
-    facts: [
+    cultural: TBD,
+    cities: TBD, facts: [
       { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
-  { lane: "pcf", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: [], facts: [] },
-  { lane: "pcg", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: [], facts: [] },
+  { lane: "pcf", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcg", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: TBD, cities: TBD, facts: TBD },
   { lane: "avia",
     description: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
       { name: "the royal curse", text: "something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
-      { name: "Balloons", text: "[Note: more text needed.]" },
+      { name: "Balloons", text: TBD },
     ],
-    facts: [] },
+    cities: TBD, facts: TBD },
   { lane: "torlius",
     description: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba.",
     cultural: [
       { name: "Tortle folk", text: "Tortle folk are high population" },
     ],
-    facts: [] },
+    cities: TBD, facts: TBD },
   { lane: "rix",
     description: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader.",
     cultural: [
       { name: "Matriarchal", text: "" },
     ],
-    facts: [] },
+    cities: TBD, facts: TBD },
   { lane: "hedria",
-    description: "[Note: description needed.]",
-    cultural: [],
-    facts: [] },
+    description: TBD,
+    cultural: TBD,
+    cities: TBD, facts: TBD },
   { lane: "intite",
     description: "isolationist kingdom in southern west islands",
-    cultural: [],
-    facts: [] },
-  { lane: "wechlekik", description: "[Note: description needed.]", cultural: [], facts: [] },
-  { lane: "ion", description: "[Note: description needed.]", cultural: [], facts: [] },
-  { lane: "pcl", description: "[Note: name, type and description needed.] Holds the left half of the old Avia lands.", cultural: [], facts: [],
+    cultural: TBD,
+    cities: TBD, facts: TBD },
+  { lane: "wechlekik", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "ion", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcl", description: "[Note: name, type and description needed.] Holds the left half of the old Avia lands.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
       { name: "Appears, shortly after Placeholder M", when: "1690" },
       { name: "Disappears at the great event", when: "2000" },
       { name: "Comes back after 120 years, until the present", when: "2120" },
     ] },
-  { lane: "pcm", description: "[Note: name, type and description needed.] Holds the right half of the old Avia lands.", cultural: [], facts: [],
+  { lane: "pcm", description: "[Note: name, type and description needed.] Holds the right half of the old Avia lands.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
       { name: "Appears", when: "1675" },
       { name: "Disappears at the great event", when: "2000" },
       { name: "Comes back after 120 years, until the present", when: "2120" },
     ] },
-  { lane: "pcb", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "pcc", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "pcd", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "pch", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "pci", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: [], facts: [],
+  { lane: "pcb", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcc", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcd", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pch", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pci", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
       { name: "Part of Toro", when: "1312–1605" },
       { name: "then taken by Torlius from 1605", when: "1605" },
@@ -551,8 +558,8 @@ const COUNTRIES = [
       { name: "no one owns it from around 2000", when: "c. 2000" },
       { name: "its own place again from around 3050", when: "c. 3050" },
     ] },
-  { lane: "pcj", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
-  { lane: "pck", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
+  { lane: "pcj", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pck", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
 ];
 
 // Pantheons listed at the bottom of the Gods page. Each pantheon's name is its faction.

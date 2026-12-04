@@ -40,7 +40,8 @@
   }
 
   const body = $("story-body");
-  for (const para of story.paragraphs) body.appendChild(make("p", null, para));
+  for (const para of story.paragraphs.filter(x => !isTBD(x))) body.appendChild(make("p", null, para));
+  if (!body.children.length) body.remove();
 
   if (person) {
     const a = make("a", null, `Meet ${person.name} on the People page →`);
@@ -50,7 +51,7 @@
     $("story-more").remove();
   }
 
-  if (story.note) $("story-note").textContent = story.note; else $("story-note").remove();
+  if (!isTBD(story.note)) $("story-note").textContent = story.note; else $("story-note").remove();
 
   // Story picker: one link per story, the current one marked.
   const picker = $("story-picker");

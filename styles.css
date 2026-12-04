@@ -359,6 +359,7 @@ svg.focusing .event-label.active text { font-weight: 600; }
 .tip-meta { color: var(--muted); font-size: 12px; }
 .tip-meta:empty { display: none; }
 .tip-note { margin-top: 6px; }
+.tip-note:empty { display: none; }
 .tip-link {
   display: inline-block;
   margin-top: 8px;

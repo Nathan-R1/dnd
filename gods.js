@@ -24,7 +24,7 @@
     head.append(make("span", "card-num", String(i + 1).padStart(2, "0")), titles);
 
     card.appendChild(head);
-    for (const para of [].concat(g.text)) card.appendChild(make("p", "card-bio", para));
+    for (const para of [].concat(g.text).filter(x => !isTBD(x))) card.appendChild(make("p", "card-bio", para));
     if (g.members && g.members.length) {
       const list = make("ul", "god-members");
       for (const m of g.members) {
@@ -36,7 +36,7 @@
       }
       card.appendChild(list);
     }
-    if (g.note) card.appendChild(make("p", "card-role", g.note));
+    if (!isTBD(g.note)) card.appendChild(make("p", "card-role", g.note));
     box.appendChild(card);
   });
   // Pantheons: one section per faction, titled with the faction name.

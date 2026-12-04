@@ -15,12 +15,9 @@
 
   // One block of named entries. `items` are { name, text, href?, meta? }.
   function section(title, items) {
+    if (isTBD(items)) return null; // nothing written yet: hide the section
     const box = make("section", "country-part");
     box.appendChild(make("h3", null, title));
-    if (!items.length) {
-      box.appendChild(make("p", "country-empty", `[Note: ${title.toLowerCase()} needed.]`));
-      return box;
-    }
     const list = make("dl");
     for (const it of items) {
       const dt = make("dt");
@@ -33,7 +30,7 @@
       }
       if (it.meta) dt.appendChild(make("span", "country-meta", it.meta));
       list.appendChild(dt);
-      if (it.text) list.appendChild(make("dd", null, it.text));
+      if (!isTBD(it.text)) list.appendChild(make("dd", null, it.text));
     }
     box.appendChild(list);
     return box;
@@ -61,7 +58,8 @@
   // Who holds a country's islands in year y, and what to write under its name.
   function stateAt(id, y) {
     const l = laneOf(id);
-    const ctl = (typeof CONTROL !== "undefined" ? CONTROL : []).find(c => c.lane === id && c.start <= y && y < c.end);
+    // A period that runs to the present day includes the present day itself.
+    const ctl = (typeof CONTROL !== "undefined" ? CONTROL : []).find(c => c.lane === id && c.start <= y && (y < c.end || (y === c.end && c.end === YEAR_MAX)));
     // Absorbed: the land simply belongs to whoever holds `by` that year (follows chains, e.g. part of Avia while Avia is under Toro).
     if (ctl && ctl.absorbed) {
       const host = stateAt(ctl.by, y);
@@ -308,7 +306,7 @@
 
     if (lane.type) card.appendChild(make("p", "country-type", lane.type));
     card.appendChild(make("h2", null, lane.name));
-    card.appendChild(make("p", "country-desc", c.description || "[Note: description needed.]"));
+    if (!isTBD(c.description)) card.appendChild(make("p", "country-desc", c.description));
 
     const people = PEOPLE.filter(p => p.lane === lane.id)
       .map(p => ({ name: p.name, text: p.bio, href: `people.html#p-${p.id}` }));
@@ -319,13 +317,15 @@
 
     const grid = make("div", "country-grid");
     const history = section("Historical events", events);
-    history.classList.add("country-part-wide");
-    grid.append(
+    if (history) history.classList.add("country-part-wide");
+    const parts = [
       section("Notable people", people),
+      section("Cities", c.cities),
       section("Cultural notes", c.cultural),
       section("Unique facts", c.facts),
       history,
-    );
+    ].filter(Boolean);
+    grid.append(...parts);
     card.appendChild(grid);
     root.appendChild(card);
   }
