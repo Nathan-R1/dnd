@@ -17,12 +17,12 @@ const SITE = {
 
 const LANES = [
   { id: "toro",    name: "Toro",            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
-  { id: "pcf",     name: "Placeholder F",   short: "F",       color: "var(--lane-pcf)", minor: true },
-  { id: "pcg",     name: "Placeholder G",   short: "G",       color: "var(--lane-pcg)", minor: true },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
   { id: "torlius", name: "Torlius",         type: "Democracy",         short: "Torlius", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
   { id: "hedria",  name: "State of Hedria", type: "Monarchy",          short: "Hedria",  color: "var(--lane-hedria)" },
+  { id: "pcf",     name: "Placeholder F",   short: "F",       color: "var(--lane-pcf)", minor: true },
+  { id: "pcg",     name: "Placeholder G",   short: "G",       color: "var(--lane-pcg)", minor: true },
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
   { id: "wechlekik", name: "Wechlekik",     type: "Communist", short: "Wechlekik", color: "var(--lane-wechlekik)", timeline: false, minor: true },
   { id: "ion",       name: "Ion Annex",     type: "Condominium", short: "Ion", color: "var(--lane-ion)", timeline: false, minor: true },
@@ -40,9 +40,9 @@ const LANES = [
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
   { lane: "pcf", name: "Placeholder F", start: 2600, end: 3520, approx: true,
-    note: "Splits from Toro around 2600. [Note: description needed.]" },
+    note: "Splits from Hedria around 2600. [Note: description needed.]" },
   { lane: "pcg", name: "Placeholder G", start: 2600, end: 3520, approx: true,
-    note: "Splits from Toro around 2600. [Note: description needed.]" },
+    note: "Splits from Hedria around 2600. [Note: description needed.]" },
   { lane: "toro", name: "Toro", start: 1157, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
@@ -72,17 +72,17 @@ const PHASES = [
 
   // Minor countries (not drawn on the timeline; used by the Countries map at a given year)
   { lane: "pch", name: "Placeholder H", start: 1755, end: 3520,
-    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1755." },
+    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1755." },
   { lane: "pci", name: "Placeholder I", start: 1762, end: 3520,
-    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1762." },
+    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1762." },
   { lane: "pca", name: "Placeholder A", start: 1770, end: 3520,
-    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1770." },
+    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1770." },
   { lane: "pcb", name: "Placeholder B", start: 1778, end: 3520,
-    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1778." },
+    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1778." },
   { lane: "pcc", name: "Placeholder C", start: 1786, end: 3520,
-    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1786." },
+    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1786." },
   { lane: "pcd", name: "Placeholder D", start: 1794, end: 3520,
-    note: "Part of Hedria; taken by Torlius 1605-1750; Hedria holds it again from 1750; breaks off 1794." },
+    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1794." },
   { lane: "pcj", name: "Placeholder J", start: 1750, end: 3520,
     note: "Appears 1750." },
   { lane: "pck", name: "Placeholder K", start: 1775, end: 3520,
@@ -90,7 +90,7 @@ const PHASES = [
   { lane: "wechlekik", name: "Wechlekik", start: 3100, end: 3520,
     note: "Communist country, only around since 3100. Before that its island was part of Avia." },
   { lane: "misora", name: "Misora Chain", start: 3050, end: 3520, approx: true,
-    note: "Hedrian, then taken by Torlius as it spreads (1605); no one owns it from around 2000; its own place again from around 3050." },
+    note: "Part of Toro, then taken by Torlius as it spreads (1605); no one owns it from around 2000; its own place again from around 3050." },
   { lane: "ion", name: "Ion Annex", start: 3000, end: 3520,
     note: "Ruled by Torlius until 2000, then a break until the annex in 3000." },
 ];
@@ -119,8 +119,8 @@ const EVENTS = [
     note: "Norhuba's tomb is found by pioneers and this is the start of the country of Torlius" },
   { year: 1432, name: "Avia back on its own under Osris the Terrible", story: "osris", type: "ruler", lanes: ["avia"],
     note: "after Toro and Avia fought Toro rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
-  { year: 1750, name: "Hedria takes the placeholders back", story: "hedria-takes-back", type: "political", lanes: ["hedria", "torlius"],
-    note: "Hedria owns them again by 1750 and then the break offs begin up until 1800" },
+  { year: 1750, name: "Toro takes the placeholders back", story: "hedria-takes-back", type: "political", lanes: ["toro", "torlius"],
+    note: "Toro owns them again by 1750 and then the break offs begin up until 1800" },
   { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
     note: "avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs" },
   { year: 1350, name: "Intite migrate from the west", story: "intite-migration", type: "political", lanes: ["intite"],
@@ -133,8 +133,8 @@ const EVENTS = [
     note: "after Osris Avia becomes religious monarchy around 1600. religious is Torlius's doing" },
   { year: 1550, approx: true, name: "First monument island built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
-  { year: 1605, name: "Torlius takes the placeholders from Hedria", story: "torlius-takes-placeholders", type: "battle", lanes: ["torlius", "hedria"], flow: { from: "torlius", to: "hedria" },
-    note: "Torlius takes from Hedria all the placeholders right before the collective forms" },
+  { year: 1605, name: "Torlius takes the placeholders from Toro", story: "torlius-takes-placeholders", type: "battle", lanes: ["torlius", "toro"], flow: { from: "torlius", to: "toro" },
+    note: "Torlius takes from Toro all the placeholders right before the collective forms" },
   { year: 1609, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
     note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective. the great union is the start of Rix Collective" },
   { year: 1704, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
@@ -147,8 +147,8 @@ const EVENTS = [
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the country", story: "kiaratarius", type: "ruler", lanes: ["intite"],
     note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
-  { year: 2600, approx: true, name: "Toro splits", story: "toro-splits", type: "political", lanes: ["toro", "pcf", "pcg"],
-    note: "Toro splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: description needed.]" },
+  { year: 2600, approx: true, name: "Hedria splits", story: "toro-splits", type: "political", lanes: ["hedria", "pcf", "pcg"],
+    note: "Hedria splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: description needed.]" },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
 ];
@@ -161,29 +161,29 @@ const CONTROL = [
   { lane: "avia", start: 1312, end: 1432, by: "toro" },     // Toro rule
   { lane: "avia", start: 1600, end: 1800, by: "torlius" },  // Torlius rule
   { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
-  { lane: "pcf", start: 900, end: 2600, by: "toro", absorbed: true },   // just Toro until the split
-  { lane: "pcg", start: 900, end: 2600, by: "toro", absorbed: true },
-  { lane: "pch", start: 900, end: 1605, by: "hedria", absorbed: true },    // H: part of Hedria
+  { lane: "pcf", start: 900, end: 2600, by: "hedria", absorbed: true },   // just Hedria until the split
+  { lane: "pcg", start: 900, end: 2600, by: "hedria", absorbed: true },
+  { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // H: part of Toro
   { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
-  { lane: "pch", start: 1750, end: 1755, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1755
-  { lane: "pci", start: 900, end: 1605, by: "hedria", absorbed: true },    // I: part of Hedria
+  { lane: "pch", start: 1750, end: 1755, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1755
+  { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // I: part of Toro
   { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
-  { lane: "pci", start: 1750, end: 1762, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1762
-  { lane: "pca", start: 900, end: 1605, by: "hedria", absorbed: true },    // A: part of Hedria
+  { lane: "pci", start: 1750, end: 1762, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1762
+  { lane: "pca", start: 900, end: 1605, by: "toro", absorbed: true },    // A: part of Toro
   { lane: "pca", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
-  { lane: "pca", start: 1750, end: 1770, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1770
-  { lane: "pcb", start: 900, end: 1605, by: "hedria", absorbed: true },    // B: part of Hedria
+  { lane: "pca", start: 1750, end: 1770, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1770
+  { lane: "pcb", start: 900, end: 1605, by: "toro", absorbed: true },    // B: part of Toro
   { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
-  { lane: "pcb", start: 1750, end: 1778, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1778
-  { lane: "pcc", start: 900, end: 1605, by: "hedria", absorbed: true },    // C: part of Hedria
+  { lane: "pcb", start: 1750, end: 1778, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1778
+  { lane: "pcc", start: 900, end: 1605, by: "toro", absorbed: true },    // C: part of Toro
   { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
-  { lane: "pcc", start: 1750, end: 1786, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1786
-  { lane: "pcd", start: 900, end: 1605, by: "hedria", absorbed: true },    // D: part of Hedria
+  { lane: "pcc", start: 1750, end: 1786, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1786
+  { lane: "pcd", start: 900, end: 1605, by: "toro", absorbed: true },    // D: part of Toro
   { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
-  { lane: "pcd", start: 1750, end: 1794, by: "hedria", absorbed: true },   //    Hedria holds it again until it breaks off in 1794
-  { lane: "misora", start: 900, end: 1605, by: "hedria", absorbed: true },    // Misora Chain: Hedrian from the time of Hedria
+  { lane: "pcd", start: 1750, end: 1794, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1794
+  { lane: "misora", start: 900, end: 1605, by: "toro", absorbed: true },    // Misora Chain: part of Toro
   { lane: "misora", start: 1605, end: 2000, by: "torlius", absorbed: true },  //    taken by Torlius as it spreads; no one owns it 2000-3050
-  { lane: "pcj", start: 900, end: 1750, by: "toro", absorbed: true },   // J: part of Toro until it appears
+  { lane: "pcj", start: 900, end: 1750, by: "hedria", absorbed: true },   // J: part of Hedria until it appears
   { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
   { lane: "wechlekik", start: 900, end: 3100, by: "avia", absorbed: true },   // part of Avia until 3100   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
@@ -192,7 +192,7 @@ const CONTROL = [
 const FLOWS = [
   { year: 1800, from: ["avia"], to: ["toro"], label: "Avia merges with Toro after being conquered by them" },
   { year: 2100, from: ["toro"], to: ["avia"], label: "Avia returns to being a separate monarchy" },
-  { year: 2600, from: ["toro"], to: ["pcf", "pcg"], label: "Placeholder F and G split from Toro" },
+  { year: 2600, from: ["hedria"], to: ["pcf", "pcg"], label: "Placeholder F and G split from Hedria" },
 ];
 
 // Phase years are placeholders. Present day is 3520.
@@ -337,8 +337,8 @@ const STORIES = [
   },
   {
     id: "torlius-takes-placeholders",
-    title: "Torlius takes the placeholders from Hedria",
-    paragraphs: ["Torlius takes from Hedria all the placeholders right before the collective forms"],
+    title: "Torlius takes the placeholders from Toro",
+    paragraphs: ["Torlius takes from Toro all the placeholders right before the collective forms"],
     note: "[Note: story text and steps needed.]",
   },
   {
@@ -361,8 +361,8 @@ const STORIES = [
   },
   {
     id: "hedria-takes-back",
-    title: "Hedria takes the placeholders back",
-    paragraphs: ["Hedria owns them again by 1750 and then the break offs begin up until 1800"],
+    title: "Toro takes the placeholders back",
+    paragraphs: ["Toro owns them again by 1750 and then the break offs begin up until 1800"],
     note: "[Note: story text and steps needed.]",
   },
   {
@@ -400,8 +400,8 @@ const STORIES = [
   },
   {
     id: "toro-splits",
-    title: "Toro splits",
-    paragraphs: ["Toro splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: story text needed.]"],
+    title: "Hedria splits",
+    paragraphs: ["Hedria splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: story text needed.]"],
     note: "[Note: story text and steps needed.]",
   },
   {
@@ -456,8 +456,8 @@ const COUNTRIES = [
     facts: [
       { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
-  { lane: "pcf", description: "[Note: name, type and description needed.] Splits from Toro around 2600.", cultural: [], facts: [] },
-  { lane: "pcg", description: "[Note: name, type and description needed.] Splits from Toro around 2600.", cultural: [], facts: [] },
+  { lane: "pcf", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: [], facts: [] },
+  { lane: "pcg", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: [], facts: [] },
   { lane: "avia",
     description: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
@@ -495,7 +495,7 @@ const COUNTRIES = [
   { lane: "pci", description: "[Note: name, type and description needed.]", cultural: [], facts: [] },
   { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: [], facts: [],
     history: [
-      { name: "Part of Hedria", when: "until 1605" },
+      { name: "Part of Toro", when: "until 1605" },
       { name: "then taken by Torlius from 1605", when: "1605" },
       { name: "no one owns it from around 2000", when: "c. 2000" },
       { name: "its own place again from around 3050", when: "c. 3050" },
