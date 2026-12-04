@@ -93,7 +93,7 @@
   function setYear(y, updateUrl) {
     mapYear = Math.max(YEAR_MIN, Math.min(YEAR_MAX, Math.round(y)));
     // Keep every year control in step (the page one and the full-screen one).
-    const label = mapYear === YEAR_MAX ? `${mapYear} (present day)` : String(mapYear);
+    const label = String(mapYear);
     for (const r of yearRanges) r.value = mapYear;
     for (const o of yearOutputs) o.textContent = label;
     for (const s of mapSvgs) for (const a of s.lands) paintLand(a);
@@ -216,7 +216,7 @@
     now.addEventListener("click", ev => { ev.stopPropagation(); setYear(YEAR_MAX, true); });
     yearBar.append(yl, yr, yo, now);
     yearRanges.push(yr); yearOutputs.push(yo);
-    yo.textContent = mapYear === YEAR_MAX ? `${mapYear} (present day)` : String(mapYear);
+    yo.textContent = String(mapYear);
     const hint = make("p", "map-viewer-hint", "Drag to move · pinch, scroll or double-tap to zoom · slide the year · tap a country to read about it");
     viewer.append(stage, bar, yearBar, hint);
     document.body.appendChild(viewer);
