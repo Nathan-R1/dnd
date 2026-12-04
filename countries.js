@@ -60,6 +60,7 @@
     const l = laneOf(id);
     // A period that runs to the present day includes the present day itself.
     const ctl = (typeof CONTROL !== "undefined" ? CONTROL : []).find(c => c.lane === id && c.start <= y && (y < c.end || (y === c.end && c.end === YEAR_MAX)));
+    if (ctl && ctl.by === null) return { owner: null, sub: "" }; // no one owns it in this period
     // Absorbed: the land simply belongs to whoever holds `by` that year (follows chains, e.g. part of Avia while Avia is under Toro).
     if (ctl && ctl.absorbed) {
       const host = stateAt(ctl.by, y);

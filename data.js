@@ -204,12 +204,13 @@ const EVENTS = [
 
 // Who holds a country's islands when it isn't ruling itself (used by the Countries map at a given year).
 // lane's islands are drawn in the colour of `by` from start to end, if `by` exists then.
-// `as` is the caption under the country's name (default: "<by> rule").
+// `as` is the caption under the country's name (default: "<by> rule"). by: null = no one owns it in that period.
 // absorbed: true = the country doesn't exist yet; its islands are simply part of `by` (no label, no border, links to `by`).
 const CONTROL = [
   // Colonisation, 2470: each coloniser takes the closest one or two places.
   { lane: "pcm", start: 2470, end: 2800, by: "avia", as: "Avia colony" },
   { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },   // shown by name while a colony
+  { lane: "wechlekik", start: 2600, end: 2880, by: null },   // freed by Torlius in 2600: no one owns it until M is itself again
   { lane: "pcl", start: 2470, end: 2800, by: "toro", as: "Toro colony" },
   { lane: "pcf", start: 2470, end: 2600, by: "avia", as: "Avia colony" },      // F and G shown by name from the start of the colony
   { lane: "pcg", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },
