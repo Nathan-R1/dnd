@@ -51,6 +51,8 @@
   const TL = SITE.timeline.segments;
   const YEAR_MIN = TL[0].from, YEAR_MAX = TL[TL.length - 1].to; // YEAR_MAX is the present day
   const laneOf = id => LANES.find(l => l.id === id);
+  // A country's name in year y (e.g. Toro was called Toroh before 1750).
+  const nameAt = (id, y) => { const l = laneOf(id); const f = (l.formerly || []).find(f => y < f.until); return f ? f.name : l.name; };
   const phaseAt = (id, y) => PHASES.find(p => p.lane === id && p.start <= y && (y < p.end || (y === p.end && p.end === YEAR_MAX)));
   const hasHistory = id => PHASES.some(p => p.lane === id);
   const existsAt = (id, y) => !hasHistory(id) || !!phaseAt(id, y);
@@ -67,7 +69,7 @@
       if (host.owner) return { owner: host.owner, sub: "", absorbed: true };
     }
     if (ctl && !ctl.absorbed && hasHistory(ctl.by) && existsAt(ctl.by, y)) {
-      return { owner: ctl.by, sub: ctl.as || `${laneOf(ctl.by).name} rule`, absorbed: !!ctl.absorbed };
+      return { owner: ctl.by, sub: ctl.as || `${nameAt(ctl.by, y)} rule`, absorbed: !!ctl.absorbed };
     }
     if (l.hidden) return { owner: null, sub: "" }; // a piece of another country's land: unclaimed when no one holds it
     if (!hasHistory(id)) return { owner: id, sub: l.type || "" };
@@ -85,10 +87,12 @@
     a.classList.toggle("map-unclaimed", !st.owner);
     a.classList.toggle("map-absorbed", !!st.absorbed);
     if (a.subText) a.subText.textContent = st.sub;
+    if (a.nameText) a.nameText.textContent = nameAt(id, mapYear);
     // An absorbed country is just part of its owner: link and describe the owner instead.
     const shown = st.absorbed ? laneOf(st.owner) : l;
     a.setAttribute("href", `#c-${shown.id}`);
-    a.setAttribute("aria-label", st.owner ? (st.absorbed ? shown.name : `${l.name}${st.sub ? `, ${st.sub}` : ""}`) : `${l.name}, not yet founded`);
+    const nm = nameAt(id, mapYear);
+    a.setAttribute("aria-label", st.owner ? (st.absorbed ? nameAt(shown.id, mapYear) : `${nm}${st.sub ? `, ${st.sub}` : ""}`) : `${nm}, not yet founded`);
   }
   function setYear(y, updateUrl) {
     mapYear = Math.max(YEAR_MIN, Math.min(YEAR_MAX, Math.round(y)));
@@ -123,6 +127,7 @@
       const [x, y] = r.label;
       const t = svgEl("text", { x, y, class: "map-name", "text-anchor": "middle" }, a);
       t.textContent = l.name;
+      a.nameText = t;
       const tt = svgEl("text", { x, y: y + (r.small ? 16 : 22), class: "map-type", "text-anchor": "middle" }, a);
       tt.textContent = l.type || "";
       a.subText = tt;
