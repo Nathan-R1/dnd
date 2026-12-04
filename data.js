@@ -38,7 +38,7 @@ const LANES = [
   { id: "avia2",   name: "Avia (second island)", short: "",   color: "var(--lane-avia)", timeline: false, hidden: true },
   { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", timeline: false, minor: true },
   { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", timeline: false, minor: true },
-  { id: "pcb",     name: "New Hedria",   short: "New Hedria",       color: "var(--lane-pcb)", timeline: false, minor: true },
+  { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "New Hedria",       color: "var(--lane-pcb)", timeline: false, minor: true },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
   { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false, minor: true },
@@ -618,7 +618,7 @@ const COUNTRIES = [
       { name: "Disappears at the great event", when: "2000" },
       { name: "Comes back after 120 years, until the present", when: "2120" },
     ] },
-  { lane: "pcb", description: TBD, cultural: TBD, cities: TBD, facts: TBD,
+  { lane: "pcb", description: TBD, cultural: [{ name: "Strongly atheistic", text: "They are a strongly atheistic country." }], cities: TBD, facts: TBD,
     history: [
       { name: "Takes Toro's and Avia's colonies (L, F and M)", when: "2800" },
       { name: "The colonies return to their original", when: "2880" },
