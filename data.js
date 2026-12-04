@@ -24,9 +24,9 @@ const SITE = {
 const LANES = [
   { id: "toro",    name: "Toro",            type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
-  { id: "torlius", name: "Torlius",         type: "Democracy",         short: "Torlius", color: "var(--lane-torlius)" },
+  { id: "torlius", name: "Tezhous",         type: "Democracy",         short: "Tezhous", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
-  { id: "hedria",  name: "State of Hedria", type: "Monarchy",          short: "Hedria",  color: "var(--lane-hedria)" },
+  { id: "hedria",  name: "Sahadon", type: "Monarchy",          short: "Sahadon",  color: "var(--lane-hedria)" },
   { id: "pcf",     name: "Placeholder F",   short: "F",       color: "var(--lane-pcf)", minor: true },
   { id: "pcg",     name: "Placeholder G",   short: "G",       color: "var(--lane-pcg)", minor: true },
   { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
@@ -38,7 +38,7 @@ const LANES = [
   { id: "avia2",   name: "Avia (second island)", short: "",   color: "var(--lane-avia)", timeline: false, hidden: true },
   { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", timeline: false, minor: true },
   { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", timeline: false, minor: true },
-  { id: "pcb",     name: "Placeholder B",   short: "B",       color: "var(--lane-pcb)", timeline: false, minor: true },
+  { id: "pcb",     name: "New Hedria",   short: "New Hedria",       color: "var(--lane-pcb)", timeline: false, minor: true },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
   { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false, minor: true },
@@ -51,13 +51,13 @@ const LANES = [
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
   { lane: "pcf", name: "Avia colony", start: 2600, end: 2800, approx: true, style: "hatched",
-    note: "Colonised by Avia from 2470; splits from Hedria around 2600 as an Avia colony." },
-  { lane: "pcf", name: "Placeholder B colony", start: 2800, end: 2880, style: "hatched",
-    note: "Placeholder B takes Avia's colonies in 2800 and has them for 80 yrs." },
+    note: "Colonised by Avia from 2470; splits from Sahadon around 2600 as an Avia colony." },
+  { lane: "pcf", name: "New Hedria colony", start: 2800, end: 2880, style: "hatched",
+    note: "New Hedria takes Avia's colonies in 2800 and has them for 80 yrs." },
   { lane: "pcf", name: "Placeholder F", start: 2880, end: 3520,
     note: "Returns to its original in 2880." },
   { lane: "pcg", name: "Placeholder G", start: 2600, end: 3520,
-    note: "A Torlius colony from 2470; freed in 2600 when Torlius loses its colonies, splitting from Hedria." },
+    note: "A Tezhous colony from 2470; freed in 2600 when Tezhous loses its colonies, splitting from Sahadon." },
   { lane: "toro", name: "Toro", start: 1157, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
@@ -68,25 +68,25 @@ const PHASES = [
     note: "Toro rules Avia for 120 yrs." },
   { lane: "avia", name: "Osris the Terrible", start: 1432, end: 1600, approx: true,
     note: "Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
-  { lane: "avia", name: "Torlius rule", start: 1600, end: 1800, approx: true, style: "hatched",
-    note: "after Osris Avia becomes religious monarchy around 1600. avia is only a religious monarchy for 200 yrs. religious is Torlius's doing" },
+  { lane: "avia", name: "Tezhous rule", start: 1600, end: 1800, approx: true, style: "hatched",
+    note: "after Osris Avia becomes religious monarchy around 1600. avia is only a religious monarchy for 200 yrs. religious is Tezhous's doing" },
   { lane: "avia", name: "Monarchy", start: 2100, end: 3520, approx: true,
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { lane: "torlius", name: "Democracy", start: 1500, approx: true, end: 2000,
     note: "A female dominated kingdom focused on religion. The kingdom is built on the worship of Norhuba." },
   { lane: "torlius", name: "Dictatorship", start: 2000, end: 2950,
-    note: "Torlius goes from democracy to dictatorship in 2000." },
+    note: "Tezhous goes from democracy to dictatorship in 2000." },
   { lane: "torlius", name: "Democracy", start: 2950, end: 3520,
     note: "Back to democracy again in 2950." },
   { lane: "rix", name: "Rix city states", start: 1409, end: 1609, style: "faded",
     note: "prior to the great union we have 200 years of the Rix as a dozen small city states" },
   { lane: "rix", name: "Rix Collective", start: 1609, end: 3520,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
-  { lane: "hedria", name: "State of Hedria", start: 1314, end: 2550,
+  { lane: "hedria", name: "Sahadon", start: 1314, end: 2550,
     note: TBD },
-  { lane: "hedria", name: "Torlius rule", start: 2550, end: 2600, style: "hatched",
-    note: "Hedria is taken by Torlius but only for 50 yrs." },
-  { lane: "hedria", name: "State of Hedria", start: 2600, end: 3520,
+  { lane: "hedria", name: "Tezhous rule", start: 2550, end: 2600, style: "hatched",
+    note: "Sahadon is taken by Tezhous but only for 50 yrs." },
+  { lane: "hedria", name: "Sahadon", start: 2600, end: 3520,
     note: TBD },
   { lane: "intite", name: "Intite kingdom", start: 1350, end: 1540,
     note: "isolationist kingdom in southern west islands, migrated from west in 1350 and runs their kingdom there for 200 years" },
@@ -95,21 +95,21 @@ const PHASES = [
 
   // Minor countries (not drawn on the timeline; used by the Countries map at a given year)
   { lane: "pch", name: "Placeholder H", start: 1755, end: 3520,
-    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1755." },
+    note: "Part of Toro; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1755." },
   { lane: "pci", name: "Placeholder I", start: 1762, end: 2060,
-    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1762." },
+    note: "Part of Toro; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1762." },
   { lane: "pci", name: "Placeholder I", start: 2310, end: 3520,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
-  { lane: "pcb", name: "Placeholder B", start: 1778, end: 2060,
-    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1778." },
-  { lane: "pcb", name: "Placeholder B", start: 2310, end: 3520,
+  { lane: "pcb", name: "New Hedria", start: 1778, end: 2060,
+    note: "Part of Toro; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1778." },
+  { lane: "pcb", name: "New Hedria", start: 2310, end: 3520,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
   { lane: "pcc", name: "Placeholder C", start: 1786, end: 2060,
-    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1786." },
+    note: "Part of Toro; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1786." },
   { lane: "pcc", name: "Placeholder C", start: 2310, end: 3520,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
   { lane: "pcd", name: "Placeholder D", start: 1794, end: 2060,
-    note: "Part of Toro; taken by Torlius 1605-1750; Toro holds it again from 1750; breaks off 1794." },
+    note: "Part of Toro; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1794." },
   { lane: "pcd", name: "Placeholder D", start: 2310, end: 3520,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
   { lane: "pcj", name: "Placeholder J", start: 1750, end: 3520,
@@ -127,9 +127,9 @@ const PHASES = [
   { lane: "wechlekik", name: "Wechlekik", start: 3100, end: 3520,
     note: "Communist country, only around since 3100. Before that its island was part of Avia." },
   { lane: "misora", name: "Misora Chain", start: 3050, end: 3520, approx: true,
-    note: "Part of Toro, then taken by Torlius as it spreads (1605); no one owns it from around 2000; its own place again from around 3050." },
+    note: "Part of Toro, then taken by Tezhous as it spreads (1605); no one owns it from around 2000; its own place again from around 3050." },
   { lane: "ion", name: "Ion Annex", start: 3000, end: 3520,
-    note: "Ruled by Torlius until 2000, then a break until the annex in 3000." },
+    note: "Ruled by Tezhous until 2000, then a break until the annex in 3000." },
 ];
 
 // type: construction | ruler | battle | political. All years are placeholders.
@@ -153,7 +153,7 @@ const EVENTS = [
   { year: 1312, name: "Toro and Avia fought", story: "toro-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia", both: true },
     note: "then Toro and Avia fought. [Note: description needed.]" },
   { year: 1500, approx: true, name: "Norhuba's tomb is found", story: "norhuba-tomb", type: "political", lanes: ["torlius"],
-    note: "Norhuba's tomb is found by pioneers and this is the start of the country of Torlius" },
+    note: "Norhuba's tomb is found by pioneers and this is the start of the country of Tezhous" },
   { year: 1432, name: "Avia back on its own under Osris the Terrible", story: "osris", type: "ruler", lanes: ["avia"],
     note: "after Toro and Avia fought Toro rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
   { year: 1750, name: "Toro takes the placeholders back", story: "hedria-takes-back", type: "political", lanes: ["toro", "torlius"],
@@ -164,40 +164,40 @@ const EVENTS = [
     note: "migrated from west in 1350 and runs their kingdom there for 200 years" },
   { year: 1540, name: "Great plague", story: "great-plague", type: "political", lanes: ["intite"],
     note: "kingdom falls in 1540, great plague" },
-  { year: 1600, approx: true, name: "Torlius conquers Avia", story: "torlius-conquers-avia", type: "battle", lanes: ["torlius", "avia"], flow: { from: "torlius", to: "avia" },
-    note: "1600 Torlius conquers Avia. [Note: description needed.]" },
+  { year: 1600, approx: true, name: "Tezhous conquers Avia", story: "torlius-conquers-avia", type: "battle", lanes: ["torlius", "avia"], flow: { from: "torlius", to: "avia" },
+    note: "1600 Tezhous conquers Avia. [Note: description needed.]" },
   { year: 1600, approx: true, name: "Avia becomes a religious monarchy", story: "avia-religious", type: "ruler", lanes: ["avia", "torlius"],
-    note: "after Osris Avia becomes religious monarchy around 1600. religious is Torlius's doing" },
+    note: "after Osris Avia becomes religious monarchy around 1600. religious is Tezhous's doing" },
   { year: 1550, approx: true, name: "First monument island built", story: "first-island", type: "construction", lanes: ["avia"],
     note: "In insert date the first island was completed by the Avia this was a fully man made a structure built the coral reefs that is 1, 000  feet below sea." },
-  { year: 1605, name: "Torlius takes the placeholders from Toro", story: "torlius-takes-placeholders", type: "battle", lanes: ["torlius", "toro"], flow: { from: "torlius", to: "toro" },
-    note: "Torlius takes from Toro all the placeholders right before the collective forms" },
+  { year: 1605, name: "Tezhous takes the placeholders from Toro", story: "torlius-takes-placeholders", type: "battle", lanes: ["torlius", "toro"], flow: { from: "torlius", to: "toro" },
+    note: "Tezhous takes from Toro all the placeholders right before the collective forms" },
   { year: 1609, name: "The great union", story: "great-union", type: "political", lanes: ["rix"],
     note: "6 sets of rules all came together to have children to \"fix\" the problem of heirs. The two kids they had became a ruling couple who led the Rix Collective. the great union is the start of Rix Collective" },
   { year: 1704, name: "Island of salt", story: "island-of-salt", type: "political", lanes: ["rix"],
     note: "discovery of a lake of salt in an island, this natural resueivior goes down infinitely and has turned the states into a affluent and self sustaining power." },
   { year: 1754, name: "The battle of water benders", story: "water-benders", type: "battle", lanes: ["toro", "torlius"], flow: { from: "toro", to: "torlius" },
-    note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
+    note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Tezhous falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
   { year: 2000, name: "Catastrophic event", story: "catastrophe", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
   { year: 2100, approx: true, name: "Avia returns to being a separate monarchy", story: "avia-separate", type: "ruler", lanes: ["avia", "toro"],
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the country", story: "kiaratarius", type: "ruler", lanes: ["intite"],
     note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
-  { year: 2600, approx: true, name: "Hedria splits", story: "toro-splits", type: "political", lanes: ["hedria", "pcf", "pcg"],
-    note: "Hedria splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: description needed.]" },
-  { year: 2000, name: "Torlius becomes a dictatorship", story: "torlius-dictatorship", type: "ruler", lanes: ["torlius"],
-    note: "Torlius goes from democracy to dictatorship in 2000. [Note: description needed.]" },
-  { year: 2950, name: "Torlius is a democracy again", story: "torlius-democracy-again", type: "ruler", lanes: ["torlius"],
+  { year: 2600, approx: true, name: "Sahadon splits", story: "toro-splits", type: "political", lanes: ["hedria", "pcf", "pcg"],
+    note: "Sahadon splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: description needed.]" },
+  { year: 2000, name: "Tezhous becomes a dictatorship", story: "torlius-dictatorship", type: "ruler", lanes: ["torlius"],
+    note: "Tezhous goes from democracy to dictatorship in 2000. [Note: description needed.]" },
+  { year: 2950, name: "Tezhous is a democracy again", story: "torlius-democracy-again", type: "ruler", lanes: ["torlius"],
     note: "Back to democracy again in 2950. [Note: description needed.]" },
-  { year: 2470, name: "Toro, Torlius and Avia start colonising", story: "colonising", type: "political", lanes: ["toro", "torlius", "avia"],
-    note: "Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L and J, Avia takes F and M." },
-  { year: 2550, name: "Torlius takes Hedria", story: "torlius-takes-hedria", type: "battle", lanes: ["torlius", "hedria"], flow: { from: "torlius", to: "hedria" },
-    note: "Hedria is taken by Torlius but only for 50 yrs." },
-  { year: 2600, name: "Torlius loses its colonies", story: "torlius-loses-colonies", type: "political", lanes: ["torlius", "hedria"],
-    note: "Torlius loses their other 2 colonies too, back to normal." },
-  { year: 2800, name: "Placeholder B takes Toro's and Avia's colonies", story: "b-takes-colonies", type: "battle", lanes: ["toro", "avia", "pcf"],
-    note: "Avia and Toro lose their colonies in 2800. Placeholder B takes them in 2800 and has them for 80 yrs before they return to their original." },
+  { year: 2470, name: "Toro, Tezhous and Avia start colonising", story: "colonising", type: "political", lanes: ["toro", "torlius", "avia"],
+    note: "Toro, Tezhous and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Tezhous takes G and Wechlekik, Toro takes L and J, Avia takes F and M." },
+  { year: 2550, name: "Tezhous takes Sahadon", story: "torlius-takes-hedria", type: "battle", lanes: ["torlius", "hedria"], flow: { from: "torlius", to: "hedria" },
+    note: "Sahadon is taken by Tezhous but only for 50 yrs." },
+  { year: 2600, name: "Tezhous loses its colonies", story: "torlius-loses-colonies", type: "political", lanes: ["torlius", "hedria"],
+    note: "Tezhous loses their other 2 colonies too, back to normal." },
+  { year: 2800, name: "New Hedria takes Toro's and Avia's colonies", story: "b-takes-colonies", type: "battle", lanes: ["toro", "avia", "pcf"],
+    note: "Avia and Toro lose their colonies in 2800. New Hedria takes them in 2800 and has them for 80 yrs before they return to their original." },
   { year: 2880, name: "The colonies return to their original", story: "colonies-return", type: "political", lanes: ["pcf"],
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
@@ -211,56 +211,56 @@ const EVENTS = [
 const CONTROL = [
   // Colonisation, 2470: each coloniser takes the closest one or two places.
   { lane: "pcm", start: 2470, end: 2800, by: "avia", as: "Avia colony" },
-  { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },   // shown by name while a colony
-  { lane: "wechlekik", start: 2600, end: 2880, by: null },   // freed by Torlius in 2600: no one owns it until M is itself again
+  { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Tezhous colony" },   // shown by name while a colony
+  { lane: "wechlekik", start: 2600, end: 2880, by: null },   // freed by Tezhous in 2600: no one owns it until M is itself again
   { lane: "pcl", start: 2470, end: 2800, by: "toro", as: "Toro colony" },
   { lane: "pcj", start: 2470, end: 2800, by: "toro", as: "Toro colony" },   // J: colonised with L; J again once Toro leaves (2800)
   { lane: "pcf", start: 2470, end: 2600, by: "avia", as: "Avia colony" },      // F and G shown by name from the start of the colony
-  { lane: "pcg", start: 2470, end: 2600, by: "torlius", as: "Torlius colony" },
+  { lane: "pcg", start: 2470, end: 2600, by: "torlius", as: "Tezhous colony" },
   { lane: "pcf", start: 2600, end: 2800, by: "avia", as: "Avia colony" },
-  // 2550-2600: Torlius holds Hedria itself; in 2600 it loses all its colonies.
+  // 2550-2600: Tezhous holds Sahadon itself; in 2600 it loses all its colonies.
   { lane: "hedria", start: 2550, end: 2600, by: "torlius" },
-  // 2800-2880: Placeholder B takes Toro's and Avia's colonies, then they return to their original.
-  { lane: "pcl", start: 2800, end: 2880, by: "pcb", as: "Placeholder B colony" },
-  { lane: "pcf", start: 2800, end: 2880, by: "pcb", as: "Placeholder B colony" },
-  { lane: "pcm", start: 2800, end: 2880, by: "pcb", as: "Placeholder B colony" },
+  // 2800-2880: New Hedria takes Toro's and Avia's colonies, then they return to their original.
+  { lane: "pcl", start: 2800, end: 2880, by: "pcb", as: "New Hedria colony" },
+  { lane: "pcf", start: 2800, end: 2880, by: "pcb", as: "New Hedria colony" },
+  { lane: "pcm", start: 2800, end: 2880, by: "pcb", as: "New Hedria colony" },
 
   { lane: "avia", start: 1312, end: 1432, by: "toro" },     // Toro rule
-  { lane: "avia", start: 1600, end: 1800, by: "torlius" },  // Torlius rule
+  { lane: "avia", start: 1600, end: 1800, by: "torlius" },  // Tezhous rule
   { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
-  { lane: "pcf", start: 900, end: 2600, by: "hedria", absorbed: true },   // just Hedria until the split
+  { lane: "pcf", start: 900, end: 2600, by: "hedria", absorbed: true },   // just Sahadon until the split
   { lane: "pcg", start: 900, end: 2600, by: "hedria", absorbed: true },
   { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // H: part of Toro
-  { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
   { lane: "pch", start: 1750, end: 1755, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1755
   { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // I: part of Toro
-  { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
   { lane: "pci", start: 1750, end: 1762, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1762
   { lane: "pcb", start: 1312, end: 1605, by: "toro", absorbed: true },   // B: part of Toro from 1312 (unclaimed before)
-  { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
   { lane: "pcb", start: 1750, end: 1778, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1778
   { lane: "pcc", start: 1312, end: 1605, by: "toro", absorbed: true },   // C: part of Toro from 1312 (unclaimed before)
-  { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
   { lane: "pcc", start: 1750, end: 1786, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1786
   { lane: "pcd", start: 1312, end: 1605, by: "toro", absorbed: true },   // D: part of Toro from 1312 (unclaimed before)
-  { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
+  { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous just before the Collective forms
   { lane: "pcd", start: 1750, end: 1794, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1794
   { lane: "misora", start: 1312, end: 1605, by: "toro", absorbed: true },   // Misora Chain: part of Toro from 1312 (unclaimed before)
-  { lane: "misora", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius as it spreads
+  { lane: "misora", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Tezhous as it spreads
   { lane: "misora", start: 1750, end: 1794, by: "toro", absorbed: true },     //    Toro takes it back when it comes back in 1750
   { lane: "misora", start: 1794, end: 2000, by: "pcd", absorbed: true },      //    Placeholder D gets it when D breaks free; no one owns it 2000-3050
   { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   // Avia's second island: unclaimed until 1200, then part of Avia (follows it through every stage)
   { lane: "fspeck", start: 2470, end: 3520, by: "pcf", absorbed: true },   // F's top speck: unowned until F exists, then follows F
   { lane: "toro2", start: 1312, end: 3520, by: "toro", absorbed: true },   // Toro's outer islands: Toro starts with only its central island and adds these in 1312
-  { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Torlius until it appears
+  { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Tezhous until it appears
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
-  { lane: "wechlekik", start: 900, end: 3100, by: "pcm", absorbed: true },   // part of Placeholder M (old Avia land) until 3100   // Ion: part of Torlius until 2000, then unclaimed until the annex (3000)
+  { lane: "wechlekik", start: 900, end: 3100, by: "pcm", absorbed: true },   // part of Placeholder M (old Avia land) until 3100   // Ion: part of Tezhous until 2000, then unclaimed until the annex (3000)
 ];
 
 const FLOWS = [
   { year: 1800, from: ["avia"], to: ["toro"], label: "Avia merges with Toro after being conquered by them" },
   { year: 2100, from: ["toro"], to: ["avia"], label: "Avia returns to being a separate monarchy" },
-  { year: 2600, from: ["hedria"], to: ["pcf", "pcg"], label: "Placeholder F and G split from Hedria" },
+  { year: 2600, from: ["hedria"], to: ["pcf", "pcg"], label: "Placeholder F and G split from Sahadon" },
 ];
 
 // Phase years are placeholders. Present day is 3520.
@@ -272,12 +272,12 @@ const ERAS = [
   { name: "The isolated age",              start: 2000, end: 3520 },
 ];
 
-// All years are placeholders. [Note: notable people needed for Toro, Avia, State of Hedria and Intite Empire.]
+// All years are placeholders. [Note: notable people needed for Toro, Avia, Sahadon and Intite Empire.]
 const PEOPLE = [
-  { id: "norhuba", name: "Norhuba", role: "Torlius", lane: "torlius", active: 1500, approx: true,
+  { id: "norhuba", name: "Norhuba", role: "Tezhous", lane: "torlius", active: 1500, approx: true,
     bio: "she was just a random woman but her body was found petrified in a formerly volcanic island and those who found her named her a God and built a temple around her encased form.",
     deed: "The legends say has a human form where she comes and is the guiding light for ships and she calms storms." },
-  { id: "norhub", name: "Norhub", role: "Torlius", lane: "torlius", active: 1604,
+  { id: "norhub", name: "Norhub", role: "Tezhous", lane: "torlius", active: 1604,
     bio: "a famous ship captain who's writing is almost all attributed to Norhuba.",
     deed: "He was the discovered of (place) and won the battle of (battle)." },
   { id: "toreshas", name: "The Toreshas", role: "banished couple", active: 1210,
@@ -374,7 +374,7 @@ const STORIES = [
     id: "norhuba-tomb",
     person: "norhuba",
     title: "Norhuba's tomb is found",
-    paragraphs: ["Norhuba's tomb is found by pioneers and this is the start of the country of Torlius"],
+    paragraphs: ["Norhuba's tomb is found by pioneers and this is the start of the country of Tezhous"],
     note: TBD,
   },
   {
@@ -394,19 +394,19 @@ const STORIES = [
   {
     id: "avia-religious",
     title: "Avia becomes a religious monarchy",
-    paragraphs: ["after Osris Avia becomes religious monarchy around 1600", "religious is Torlius's doing"],
+    paragraphs: ["after Osris Avia becomes religious monarchy around 1600", "religious is Tezhous's doing"],
     note: TBD,
   },
   {
     id: "torlius-conquers-avia",
-    title: "Torlius conquers Avia",
-    paragraphs: ["1600 Torlius conquers Avia. [Note: story text needed.]"],
+    title: "Tezhous conquers Avia",
+    paragraphs: ["1600 Tezhous conquers Avia. [Note: story text needed.]"],
     note: TBD,
   },
   {
     id: "torlius-takes-placeholders",
-    title: "Torlius takes the placeholders from Toro",
-    paragraphs: ["Torlius takes from Toro all the placeholders right before the collective forms"],
+    title: "Tezhous takes the placeholders from Toro",
+    paragraphs: ["Tezhous takes from Toro all the placeholders right before the collective forms"],
     note: TBD,
   },
   {
@@ -437,7 +437,7 @@ const STORIES = [
     id: "water-benders",
     title: "The battle of water benders",
     paragraphs: [
-      "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Torlius falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art.",
+      "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Tezhous falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art.",
     ],
     note: TBD,
   },
@@ -455,8 +455,8 @@ const STORIES = [
   },
   {
     id: "torlius-dictatorship",
-    title: "Torlius becomes a dictatorship",
-    paragraphs: ["Torlius goes from democracy to dictatorship in 2000. [Note: story text needed.]"],
+    title: "Tezhous becomes a dictatorship",
+    paragraphs: ["Tezhous goes from democracy to dictatorship in 2000. [Note: story text needed.]"],
     note: TBD,
   },
   {
@@ -474,26 +474,26 @@ const STORIES = [
   },
   {
     id: "colonising",
-    title: "Toro, Torlius and Avia start colonising",
-    paragraphs: ["Toro, Torlius and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Torlius takes G and Wechlekik, Toro takes L and J, Avia takes F and M."],
+    title: "Toro, Tezhous and Avia start colonising",
+    paragraphs: ["Toro, Tezhous and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Tezhous takes G and Wechlekik, Toro takes L and J, Avia takes F and M."],
     note: TBD,
   },
   {
     id: "torlius-takes-hedria",
-    title: "Torlius takes Hedria",
-    paragraphs: ["Hedria is taken by Torlius but only for 50 yrs."],
+    title: "Tezhous takes Sahadon",
+    paragraphs: ["Sahadon is taken by Tezhous but only for 50 yrs."],
     note: TBD,
   },
   {
     id: "toro-splits",
-    title: "Hedria splits",
-    paragraphs: ["Hedria splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: story text needed.]"],
+    title: "Sahadon splits",
+    paragraphs: ["Sahadon splits into its two placeholder countries, Placeholder F and Placeholder G. [Note: story text needed.]"],
     note: TBD,
   },
   {
     id: "torlius-loses-colonies",
-    title: "Torlius loses its colonies",
-    paragraphs: ["Torlius loses their other 2 colonies too, back to normal."],
+    title: "Tezhous loses its colonies",
+    paragraphs: ["Tezhous loses their other 2 colonies too, back to normal."],
     note: TBD,
   },
   {
@@ -504,8 +504,8 @@ const STORIES = [
   },
   {
     id: "b-takes-colonies",
-    title: "Placeholder B takes Toro's and Avia's colonies",
-    paragraphs: ["Avia and Toro lose their colonies in 2800. Placeholder B takes them in 2800 and has them for 80 yrs before they return to their original."],
+    title: "New Hedria takes Toro's and Avia's colonies",
+    paragraphs: ["Avia and Toro lose their colonies in 2800. New Hedria takes them in 2800 and has them for 80 yrs before they return to their original."],
     note: TBD,
   },
   {
@@ -516,7 +516,7 @@ const STORIES = [
   },
   {
     id: "torlius-democracy-again",
-    title: "Torlius is a democracy again",
+    title: "Tezhous is a democracy again",
     paragraphs: ["Back to democracy again in 2950. [Note: story text needed.]"],
     note: TBD,
   },
@@ -567,8 +567,8 @@ const COUNTRIES = [
     cities: TBD, facts: [
       { name: "Planar Portals", text: "the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
     ] },
-  { lane: "pcf", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: TBD, cities: TBD, facts: TBD },
-  { lane: "pcg", description: "[Note: name, type and description needed.] Splits from Hedria around 2600.", cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcf", description: "[Note: name, type and description needed.] Splits from Sahadon around 2600.", cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcg", description: "[Note: name, type and description needed.] Splits from Sahadon around 2600.", cultural: TBD, cities: TBD, facts: TBD },
   { lane: "avia",
     description: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
@@ -604,10 +604,10 @@ const COUNTRIES = [
       { name: "Disappears at the great event", when: "2000" },
       { name: "Comes back after 120 years, until the present", when: "2120" },
       { name: "Colonised by Toro", when: "2470" },
-      { name: "Taken by Placeholder B", when: "2800" },
+      { name: "Taken by New Hedria", when: "2800" },
       { name: "Back to its original", when: "2880" },
       { name: "Colonised by Avia", when: "2470" },
-      { name: "Taken by Placeholder B", when: "2800" },
+      { name: "Taken by New Hedria", when: "2800" },
       { name: "Back to its original", when: "2880" },
     ] },
   { lane: "pcm", description: "[Note: name, type and description needed.] Holds the right half of the old Avia lands.", cultural: TBD, cities: TBD, facts: TBD,
@@ -628,7 +628,7 @@ const COUNTRIES = [
   { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
       { name: "Part of Toro", when: "1312–1605" },
-      { name: "then taken by Torlius from 1605", when: "1605" },
+      { name: "then taken by Tezhous from 1605", when: "1605" },
       { name: "Toro takes it when Toro comes back", when: "1750" },
       { name: "Placeholder D gets it when D breaks free", when: "1794" },
       { name: "no one owns it from around 2000", when: "c. 2000" },
