@@ -77,6 +77,7 @@
   }
 
   let mapYear = YEAR_MAX;
+  const yearRanges = [], yearOutputs = [];
   const mapSvgs = [];
   function paintLand(a) {
     const id = a.getAttribute("data-lane"), st = stateAt(id, mapYear), l = laneOf(id);
@@ -91,9 +92,10 @@
   }
   function setYear(y, updateUrl) {
     mapYear = Math.max(YEAR_MIN, Math.min(YEAR_MAX, Math.round(y)));
-    const range = document.getElementById("map-year-range"), out = document.getElementById("map-year-out");
-    if (range) range.value = mapYear;
-    if (out) out.textContent = mapYear === YEAR_MAX ? `${mapYear} (present day)` : String(mapYear);
+    // Keep every year control in step (the page one and the full-screen one).
+    const label = mapYear === YEAR_MAX ? `${mapYear} (present day)` : String(mapYear);
+    for (const r of yearRanges) r.value = mapYear;
+    for (const o of yearOutputs) o.textContent = label;
     for (const s of mapSvgs) for (const a of s.lands) paintLand(a);
     if (updateUrl && history.replaceState) {
       const url = mapYear === YEAR_MAX ? location.pathname : `${location.pathname}?year=${mapYear}`;
@@ -200,8 +202,23 @@
     button("−", "Zoom out", () => zoomAt(...centre(), 1 / 1.6));
     button("Reset", "Show the whole map", resetView);
     const closeBtn = button("✕ Close", "Close the full-screen map", closeViewer);
-    const hint = make("p", "map-viewer-hint", "Drag to move · pinch, scroll or double-tap to zoom · tap a country to read about it");
-    viewer.append(stage, bar, hint);
+    // Year control along the bottom, in step with the one on the page.
+    const yearBar = make("div", "map-viewer-year");
+    const yl = make("label", null, "Year");
+    yl.setAttribute("for", "map-viewer-year-range");
+    const yr = make("input");
+    yr.type = "range"; yr.id = "map-viewer-year-range"; yr.step = 1; yr.min = YEAR_MIN; yr.max = YEAR_MAX; yr.value = mapYear;
+    yr.addEventListener("input", () => setYear(+yr.value, true));
+    for (const t of ["pointerdown", "touchstart"]) yr.addEventListener(t, ev => ev.stopPropagation(), { passive: true });
+    const yo = make("output", "map-viewer-year-out");
+    const now = make("button", "map-viewer-btn", "Present day");
+    now.type = "button";
+    now.addEventListener("click", ev => { ev.stopPropagation(); setYear(YEAR_MAX, true); });
+    yearBar.append(yl, yr, yo, now);
+    yearRanges.push(yr); yearOutputs.push(yo);
+    yo.textContent = mapYear === YEAR_MAX ? `${mapYear} (present day)` : String(mapYear);
+    const hint = make("p", "map-viewer-hint", "Drag to move · pinch, scroll or double-tap to zoom · slide the year · tap a country to read about it");
+    viewer.append(stage, bar, yearBar, hint);
     document.body.appendChild(viewer);
 
     // Pointer handling: one pointer pans, two pointers pinch-zoom (works for touch, pen and mouse).
@@ -287,6 +304,9 @@
   // Year control: slider + "Present day"; ?year=NNNN in the URL opens the map at that year.
   (function initYear() {
     const range = document.getElementById("map-year-range");
+    if (range) yearRanges.push(range);
+    const out = document.getElementById("map-year-out");
+    if (out) yearOutputs.push(out);
     if (range) {
       range.min = YEAR_MIN; range.max = YEAR_MAX;
       range.addEventListener("input", () => setYear(+range.value, true));
