@@ -204,7 +204,9 @@ const CONTROL = [
   { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius just before the Collective forms
   { lane: "pcd", start: 1750, end: 1794, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1794
   { lane: "misora", start: 1312, end: 1605, by: "toro", absorbed: true },   // Misora Chain: part of Toro from 1312 (unclaimed before)
-  { lane: "misora", start: 1605, end: 2000, by: "torlius", absorbed: true },  //    taken by Torlius as it spreads; no one owns it 2000-3050
+  { lane: "misora", start: 1605, end: 1750, by: "torlius", absorbed: true },  //    taken by Torlius as it spreads
+  { lane: "misora", start: 1750, end: 1794, by: "toro", absorbed: true },     //    Toro takes it back when it comes back in 1750
+  { lane: "misora", start: 1794, end: 2000, by: "pcd", absorbed: true },      //    Placeholder D gets it when D breaks free; no one owns it 2000-3050
   { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   // Avia's second island: unclaimed until 1200, then part of Avia (follows it through every stage)
   { lane: "toro2", start: 1312, end: 3520, by: "toro", absorbed: true },   // Toro's outer islands: Toro starts with only its central island and adds these in 1312
   { lane: "pcj", start: 900, end: 1750, by: "hedria", absorbed: true },   // J: part of Hedria until it appears
@@ -544,6 +546,8 @@ const COUNTRIES = [
     history: [
       { name: "Part of Toro", when: "1312–1605" },
       { name: "then taken by Torlius from 1605", when: "1605" },
+      { name: "Toro takes it when Toro comes back", when: "1750" },
+      { name: "Placeholder D gets it when D breaks free", when: "1794" },
       { name: "no one owns it from around 2000", when: "c. 2000" },
       { name: "its own place again from around 3050", when: "c. 3050" },
     ] },
