@@ -29,7 +29,7 @@ const SITE = {
 };
 
 const LANES = [
-  { id: "toro",    name: "Treaty of States", formerly: [{ name: "Toroh", until: 1750, type: "Republic" }, { name: "Toro", until: 3400 }], type: "Imperial Republic", short: "Treaty",    color: "var(--lane-toro)" },
+  { id: "toro",    name: "Toro", formerly: [{ name: "Toroh", until: 1750, type: "Republic" }, { name: "Toro", until: 3350 }, { name: "Treaty of States", until: 3480 }], type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
   { id: "torlius", name: "Tezhous",         type: "Democracy",         short: "Tezhous", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
@@ -67,10 +67,12 @@ const PHASES = [
     note: "A Tezhous colony from 2470; freed in 2600 when Tezhous loses its colonies, splitting from Sahadon." },
   { lane: "toro", name: "Toroh", start: 1157, end: 1750,
     note: "The same country, called Toroh before 1750, with government Republic. Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toroh did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toroh occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toroh consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
-  { lane: "toro", name: "Toro", start: 1750, end: 3400,
+  { lane: "toro", name: "Toro", start: 1750, end: 3350,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
-  { lane: "toro", name: "Treaty of States", start: 3400, end: 3520,
-    note: "In 3400 Toro combines with all the surrounding placeholder countries, including K, and becomes the Treaty of States." },
+  { lane: "toro", name: "Treaty of States", start: 3350, end: 3480,
+    note: "In 3350 Toro combines with all the surrounding placeholder countries, including K, and becomes the Treaty of States. It reverts in 3480." },
+  { lane: "toro", name: "Toro", start: 3480, end: 3520,
+    note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
     note: "pre Avia 200 yrs of Avia called Alpha. Avia is the second country." },
   { lane: "avia", name: "Avia", start: 1110, end: 1312,
@@ -213,8 +215,10 @@ const EVENTS = [
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
-  { year: 3400, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro"],
-    note: "In 3400 Toro combines with all the surrounding placeholder countries, including K. They keep their names, and Toro changes to the Treaty of States." },
+  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro"],
+    note: "In 3350 Toro combines with all the surrounding placeholder countries, including K. They keep their names, and Toro changes to the Treaty of States." },
+  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro"],
+    note: "In 3480 the Treaty of States reverts: Toro and the placeholder countries go back to how they were." },
 ];
 
 // Who holds a country's islands when it isn't ruling itself (used by the Countries map at a given year).
@@ -222,12 +226,12 @@ const EVENTS = [
 // `as` is the caption under the country's name (default: "<by> rule"). by: null = no one owns it in that period.
 // absorbed: true = the country doesn't exist yet; its islands are simply part of `by` (no label, no border, links to `by`).
 const CONTROL = [
-  // 3400: Toro and the surrounding placeholder countries (incl. K) combine as the Treaty of States.
-  { lane: "pch", start: 3400, end: 3520, by: "toro", as: "Treaty of States" },
-  { lane: "pci", start: 3400, end: 3520, by: "toro", as: "Treaty of States" },
-  { lane: "pcc", start: 3400, end: 3520, by: "toro", as: "Treaty of States" },
-  { lane: "pcd", start: 3400, end: 3520, by: "toro", as: "Treaty of States" },
-  { lane: "pck", start: 3400, end: 3520, by: "toro", as: "Treaty of States" },
+  // 3350-3480: Toro and the surrounding placeholder countries (incl. K) combine as the Treaty of States, then revert.
+  { lane: "pch", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
+  { lane: "pci", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
+  { lane: "pcc", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
+  { lane: "pcd", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
+  { lane: "pck", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
   // Colonisation, 2470: each coloniser takes the closest one or two places.
   { lane: "pcm", start: 2470, end: 2800, by: "avia", as: "Avia colony" },
   { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Tezhous colony" },   // shown by name while a colony
@@ -542,7 +546,13 @@ const STORIES = [
   {
     id: "treaty-of-states",
     title: "The Treaty of States",
-    paragraphs: ["In 3400 Toro combines with all the surrounding placeholder countries, including K. They keep their names, and Toro changes to the Treaty of States."],
+    paragraphs: ["In 3350 Toro combines with all the surrounding placeholder countries, including K. They keep their names, and Toro changes to the Treaty of States."],
+    note: TBD,
+  },
+  {
+    id: "treaty-reverts",
+    title: "The Treaty of States reverts",
+    paragraphs: ["In 3480 the Treaty of States reverts: Toro and the placeholder countries go back to how they were."],
     note: TBD,
   },
 ];
