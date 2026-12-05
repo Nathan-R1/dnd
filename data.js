@@ -668,7 +668,9 @@ const COUNTRIES = [
   { lane: "pcd", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
   { lane: "pch", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
   { lane: "pci", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
-  { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: TBD, cities: TBD, facts: TBD,
+  { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: [
+      { name: "Trapped fairies", text: "trapped fairies used by their elite to sustain eternal life" },
+    ], cities: TBD, facts: TBD,
     history: [
       { name: "Part of Toroh", when: "1312–1605" },
       { name: "then taken by Tezhous from 1605", when: "1605" },
@@ -676,6 +678,7 @@ const COUNTRIES = [
       { name: "Placeholder D gets it when D breaks free", when: "1794" },
       { name: "no one owns it from around 2000", when: "c. 2000" },
       { name: "its own place again from around 3050", when: "c. 3050" },
+      { name: "Fairy natives driven to extinction as the guild set up shop", when: "c. 3050" },
     ] },
   { lane: "pcj", description: TBD, cultural: TBD, cities: TBD, facts: TBD,
     history: [
