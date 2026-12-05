@@ -76,7 +76,7 @@ const PHASES = [
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
     note: "pre Avia 200 yrs of Avia called Alpha. Avia is the second country." },
   { lane: "avia", name: "Avia", start: 1110, end: 1312,
-    note: "Perhaps the contrast to the Toroh Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the royal curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
+    note: "Perhaps the contrast to the Toroh Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands. Cultural notes: the golden curse - something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed. Balloons [Note: more text needed.]" },
   { lane: "avia", name: "Toroh rule", start: 1312, end: 1432, style: "hatched",
     note: "Toroh rules Avia for 120 yrs." },
   { lane: "avia", name: "Osris the Terrible", start: 1432, end: 1600, approx: true,
@@ -623,7 +623,7 @@ const COUNTRIES = [
   { lane: "avia",
     description: "Perhaps the contrast to the Toro Avians Pioneers science democratic willing to wield their technology their Kingdom marked by great structures man built Islands and Towers that can be seen crossed the islands.",
     cultural: [
-      { name: "the royal curse", text: "something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
+      { name: "the golden curse", text: "something about the genetics or environment means 5% or Avians have deformities in their fingers that prevent them from intense motion or heavy weights. This is considered a sign of being a signifying of royal blood. And most culturally paints their hands and arms gold to signify or have tattoos all over their arms. Special privileges are given to the cursed." },
       { name: "Balloons", text: TBD },
       { name: "Flying carpets", text: TBD },
     ],
