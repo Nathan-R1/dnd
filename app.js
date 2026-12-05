@@ -411,7 +411,7 @@
       interactive(hit, {
         title: p.name,
         date: fmtRange(p.start, p.end, p.approx, p.continues),
-        meta: lane.name + (p.style === "hatched" ? " · under foreign rule" : ""),
+        meta: laneNameAt(p.lane, p.start) + (p.style === "hatched" ? " · under foreign rule" : ""),
         note: p.note,
       }, [`lane-${p.lane}`, `touch-${p.lane}`], () => showOnly(onlyLane === p.lane ? null : p.lane));
     }
@@ -472,7 +472,7 @@
       const info = {
         title: e.name,
         date: e.end != null ? fmtRange(e.start, e.end, e.approx) : fmtRange(e.year, null, e.approx),
-        meta: [TYPES.find(t => t.id === e.type).name, ...lanes.map(l => laneById[l].name)].join(" · "),
+        meta: [TYPES.find(t => t.id === e.type).name, ...lanes.map(l => laneNameAt(l, yr))].join(" · "),
         note: e.note,
         href: e.story ? `story.html?story=${encodeURIComponent(e.story)}` : null,
         mapHref: `countries.html?year=${yr}#map-section`,
