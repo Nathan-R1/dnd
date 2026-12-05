@@ -193,6 +193,8 @@ const EVENTS = [
     note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Tezhous falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
   { year: 2000, name: "Catastrophic event", story: "catastrophe", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
+  { year: 2050, approx: true, name: "Avia launches a spacecraft to find the Gods", story: "spacecraft", type: "construction", lanes: ["avia", "torlius", "toro"],
+    note: "Around 2050, after the gods left, Avia launched a spacecraft to try and find the Gods. It has been a burning ball of fire satellite in the Avian sky ever since, responsible for the terrible dry climate in Avia, southern Tezhous and northern Toro." },
   { year: 2100, approx: true, name: "Avia returns to being a separate monarchy", story: "avia-separate", type: "ruler", lanes: ["avia", "toro"],
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the country", story: "kiaratarius", type: "ruler", lanes: ["intite"],
@@ -483,6 +485,12 @@ const STORIES = [
     id: "torlius-dictatorship",
     title: "Tezhous becomes a dictatorship",
     paragraphs: ["Tezhous goes from democracy to dictatorship in 2000. [Note: story text needed.]"],
+    note: TBD,
+  },
+  {
+    id: "spacecraft",
+    title: "Avia launches a spacecraft to find the Gods",
+    paragraphs: ["Around 2050, after the gods left, Avia launched a spacecraft to try and find the Gods. It has been a burning ball of fire satellite in the Avian sky ever since, responsible for the terrible dry climate in Avia, southern Tezhous and northern Toro."],
     note: TBD,
   },
   {
