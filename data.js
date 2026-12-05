@@ -312,6 +312,9 @@ const PEOPLE = [
   { id: "kiaratarius", name: "Kiaratarius", role: "Intite Empire", lane: "intite", active: 2150,
     bio: "Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre",
     deed: TBD },
+  { id: "astmadah", name: "Arch Wizard Astmadah the Wise", role: "Diplomatic emissary of Toro", lane: "toro", active: 3350, approx: true,
+    bio: TBD,
+    deed: "United a group of islands under a shared alliance." },
   { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 1609,
     bio: "Great matron who united the kingdoms.",
     deed: "She is also credited with finding the \"island of salt\"." },
@@ -545,6 +548,7 @@ const STORIES = [
   },
   {
     id: "treaty-of-states",
+    person: "astmadah",
     title: "The Treaty of States",
     paragraphs: ["In 3350 Toro combines with all the surrounding placeholder countries, including K. They keep their names, and Toro changes to the Treaty of States."],
     note: TBD,
