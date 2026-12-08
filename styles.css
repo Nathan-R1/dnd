@@ -30,7 +30,7 @@
   --lane-pcj: #8c8c8c;
   --lane-pcl: #8c8c8c;
   --lane-pcm: #8c8c8c;
-  --lane-pck: #8c8c8c;
+  --lane-pck: #7a5c3e;
   --shadow: 0 8px 24px rgba(43, 33, 24, 0.18);
   color-scheme: light;
 }
@@ -68,7 +68,7 @@
     --lane-pcj: #a3a3a3;
     --lane-pcl: #a3a3a3;
     --lane-pcm: #a3a3a3;
-    --lane-pck: #a3a3a3;
+    --lane-pck: #c49a72;
     --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
@@ -106,7 +106,7 @@
   --lane-pcj: #a3a3a3;
   --lane-pcl: #a3a3a3;
   --lane-pcm: #a3a3a3;
-  --lane-pck: #a3a3a3;
+  --lane-pck: #c49a72;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }

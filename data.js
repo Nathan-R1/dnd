@@ -29,7 +29,7 @@ const SITE = {
 };
 
 const LANES = [
-  { id: "toro",    name: "Toro", formerly: [{ name: "Toroh", until: 1750, type: "Republic" }, { name: "Toro", until: 3350 }, { name: "Treaty of States", until: 3480 }], type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
+  { id: "toro",    name: "Toro", formerly: [{ name: "Toroh", until: 1750, type: "Republic" }, { name: "Toro", until: 3350 }, { name: "Toro Treaty of States", until: 3480 }], type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
   { id: "torlius", name: "Tezhous",         type: "Democracy",         short: "Tezhous", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
@@ -52,25 +52,25 @@ const LANES = [
   { id: "pci",     name: "Placeholder I",   short: "I",       color: "var(--lane-pci)", timeline: false, minor: true },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
-  { id: "pck",     name: "Placeholder K",   short: "K",       color: "var(--lane-pck)", timeline: false, minor: true },
+  { id: "pck",     name: "Adolin",   formerly: [{ name: "Adolin", until: 2100, type: "Monarchy" }], type: "Monarchy/Anarchy", short: "Adolin",       color: "var(--lane-pck)", timeline: false, minor: true },
 ];
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
 const PHASES = [
-  { lane: "pcf", name: "Avia colony", start: 2600, end: 2800, approx: true, style: "hatched",
-    note: "Colonised by Avia from 2470; splits from Sahadon around 2600 as an Avia colony." },
+  { lane: "pcf", name: "Tezhous colony", start: 2600, end: 2800, approx: true, style: "hatched",
+    note: "Colonised by Tezhous from 2470; splits from Sahadon around 2600 as a Tezhous colony." },
   { lane: "pcf", name: "New Hedria colony", start: 2800, end: 2880, style: "hatched",
-    note: "New Hedria takes Avia's colonies in 2800 and has them for 80 yrs." },
+    note: "New Hedria takes Tezhous's colonies in 2800 and has them for 80 yrs." },
   { lane: "pcf", name: "Placeholder F", start: 2880, end: 3520,
     note: "Returns to its original in 2880." },
   { lane: "pcg", name: "Placeholder G", start: 2600, end: 3520,
-    note: "A Tezhous colony from 2470; freed in 2600 when Tezhous loses its colonies, splitting from Sahadon." },
+    note: "An Avia colony from 2470; freed in 2600 when Avia loses its colonies, splitting from Sahadon." },
   { lane: "toro", name: "Toroh", start: 1157, end: 1750,
     note: "The same country, called Toroh before 1750, with government Republic. Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toroh did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toroh occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toroh consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "toro", name: "Toro", start: 1750, end: 3350,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
-  { lane: "toro", name: "Treaty of States", start: 3350, end: 3480,
-    note: "In 3350 Toro combines with all the surrounding placeholder countries, including K, and becomes the Treaty of States. It reverts in 3480." },
+  { lane: "toro", name: "Toro Treaty of States", start: 3350, end: 3480,
+    note: "In 3350 Toro combines with all the surrounding placeholder countries, including Adolin, and becomes the Toro Treaty of States. It reverts in 3480." },
   { lane: "toro", name: "Toro", start: 3480, end: 3520,
     note: "Originating from a nomadic group of desert sailors this Warfare nation is forged on powerful ships I didn't find Marshall form and technique. Toro did not invent the medicine technology Science Magic that this region now has what they did invent the cold hard calculating more violence and destruction that Elvis Kingdoms are now so famous for. Unique facts: Planar Portals - the Toro occupy the most volcanically active area of ocean. This has some correlation the magic as there are doors to other realms all over. The Toro consider these sacred waiting rooms to the Gods and those that are safe to do so have temples as shrines. It is forbidden to enter a portal." },
   { lane: "avia", name: "Alpha", start: 910, end: 1110,
@@ -95,10 +95,10 @@ const PHASES = [
     note: "prior to the great union we have 200 years of the Rix as a dozen small city states" },
   { lane: "rix", name: "Rix Collective", start: 1609, end: 3520,
     note: "A set of island colonies that was mostly forgotten after (first phase) and each former independent city states for a hundred years. When Avia began to encroach the great union brought the 6 largest states together under one leader. Cultural notes: Matriarchal" },
-  { lane: "hedria", name: "Sahadon", start: 1314, end: 2550,
+  { lane: "hedria", name: "Sahadon", start: 1314, end: 2545,
     note: TBD },
-  { lane: "hedria", name: "Tezhous rule", start: 2550, end: 2600, style: "hatched",
-    note: "Sahadon is taken by Tezhous but only for 50 yrs." },
+  { lane: "hedria", name: "Avia rule", start: 2545, end: 2600, style: "hatched",
+    note: "Sahadon is taken by Avia but only for 55 yrs." },
   { lane: "hedria", name: "Sahadon", start: 2600, end: 3520,
     note: TBD },
   { lane: "intite", name: "Intite kingdom", start: 1350, end: 1540,
@@ -127,8 +127,8 @@ const PHASES = [
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
   { lane: "pcj", name: "Placeholder J", start: 1750, end: 3520,
     note: "Appears 1750." },
-  { lane: "pck", name: "Placeholder K", start: 1775, end: 3520,
-    note: "Appears 1775." },
+  { lane: "pck", name: "Adolin", start: 1775, end: 3520,
+    note: "Founded in 1775 by Queen Adoli, who couldn't get elected in Tezhous, so she went off with a thousand people to start a new country." },
   { lane: "pcm", name: "Placeholder M", start: 1675, end: 2000,
     note: "Right half of the old Avia lands. Appears 1675; disappears at the catastrophe in 2000." },
   { lane: "pcm", name: "Placeholder M", start: 2120, end: 3520,
@@ -171,6 +171,8 @@ const EVENTS = [
     note: "after Toroh and Avia fought Toroh rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
   { year: 1750, name: "Toro takes the placeholders back", story: "hedria-takes-back", type: "political", lanes: ["toro", "torlius"],
     note: "Toro owns them again by 1750 and then the break offs begin up until 1800" },
+  { year: 1775, name: "Queen Adoli founds Adolin", story: "adolin-founded", type: "political", lanes: ["pck", "torlius"],
+    note: "Queen Adoli couldn't get elected in Tezhous, so she went off with a thousand people to start a new country." },
   { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
     note: "avia is only a religious monarchy for 200 yrs then merges with Toro after being conquered by them, this lasts for 300 yrs" },
   { year: 1350, name: "Intite migrate from the west", story: "intite-migration", type: "political", lanes: ["intite"],
@@ -193,8 +195,8 @@ const EVENTS = [
     note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Tezhous falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
   { year: 2000, name: "Catastrophic event", story: "catastrophe", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
-  { year: 2050, approx: true, name: "Avia launches a spacecraft to find the Gods", story: "spacecraft", type: "construction", lanes: ["avia", "torlius", "toro"],
-    note: "Around 2050, after the gods left, Avia launched a spacecraft to try and find the Gods. It has been a burning ball of fire satellite in the Avian sky ever since, responsible for the terrible dry climate in Avia, southern Tezhous and northern Toro." },
+  { year: 2550, name: "Avia launches a spacecraft to find the Gods", story: "spacecraft", type: "construction", lanes: ["avia", "torlius", "toro"],
+    note: "In 2550, after the gods left, Avia's wizards launched a spacecraft to try and find the Gods. It has been a burning ball of fire satellite in the Avian sky ever since, responsible for the terrible dry climate in Avia, southern Tezhous and northern Toro. Erie, the moon god, cursed them with this desert climate." },
   { year: 2100, approx: true, name: "Avia returns to being a separate monarchy", story: "avia-separate", type: "ruler", lanes: ["avia", "toro"],
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
   { year: 2150, name: "Kiaratarius and the Pactkeepers reshape the country", story: "kiaratarius", type: "ruler", lanes: ["intite"],
@@ -206,21 +208,21 @@ const EVENTS = [
   { year: 2950, name: "Tezhous is a democracy again", story: "torlius-democracy-again", type: "ruler", lanes: ["torlius"],
     note: "Back to democracy again in 2950. [Note: description needed.]" },
   { year: 2470, name: "Toro, Tezhous and Avia start colonising", story: "colonising", type: "political", lanes: ["toro", "torlius", "avia"],
-    note: "Toro, Tezhous and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Tezhous takes G and Wechlekik, Toro takes L and J, Avia takes F and M." },
-  { year: 2550, name: "Tezhous takes Sahadon", story: "torlius-takes-hedria", type: "battle", lanes: ["torlius", "hedria"], flow: { from: "torlius", to: "hedria" },
-    note: "Sahadon is taken by Tezhous but only for 50 yrs." },
-  { year: 2600, name: "Tezhous loses its colonies", story: "torlius-loses-colonies", type: "political", lanes: ["torlius", "hedria"],
-    note: "Tezhous loses their other 2 colonies too, back to normal." },
-  { year: 2800, name: "New Hedria takes Toro's and Avia's colonies", story: "b-takes-colonies", type: "battle", lanes: ["toro", "avia", "pcf"],
-    note: "Avia and Toro lose their colonies in 2800. New Hedria takes them in 2800 and has them for 80 yrs before they return to their original." },
-  { year: 2880, name: "The colonies return to their original", story: "colonies-return", type: "political", lanes: ["pcf"],
+    note: "Toro, Tezhous and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Tezhous takes F and M, Toro takes L and J, Avia takes G and Wechlekik." },
+  { year: 2545, name: "Avia takes Sahadon", story: "avia-takes-hedria", type: "battle", lanes: ["avia", "hedria"], flow: { from: "avia", to: "hedria" },
+    note: "Sahadon is taken by Avia but only for 55 yrs." },
+  { year: 2600, name: "Avia loses its colonies", story: "avia-loses-colonies", type: "political", lanes: ["avia", "hedria"],
+    note: "Avia loses their other 2 colonies too, back to normal." },
+  { year: 2800, name: "New Hedria takes Toro's and Tezhous's colonies", story: "b-takes-colonies", type: "battle", lanes: ["toro", "torlius", "pcf", "pcm"],
+    note: "Tezhous and Toro lose their colonies in 2800. New Hedria takes them in 2800 and has them for 80 yrs before they return to their original." },
+  { year: 2880, name: "The colonies return to their original", story: "colonies-return", type: "political", lanes: ["pcf", "pcm"],
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
   { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro"],
-    note: "In 3350 Toro combines with all the surrounding placeholder countries, including K. They keep their names, and Toro changes to the Treaty of States." },
+    note: "In 3350 Toro combines with all the surrounding placeholder countries, including Adolin. They keep their names, and Toro changes to the Toro Treaty of States. It was formed as a protection agreement, as the countries saw a threat from [Note: event Sam writes]." },
   { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro"],
-    note: "In 3480 the Treaty of States reverts: Toro and the placeholder countries go back to how they were." },
+    note: "In 3480 the Toro Treaty of States reverts: Toro and the placeholder countries go back to how they were." },
 ];
 
 // Who holds a country's islands when it isn't ruling itself (used by the Countries map at a given year).
@@ -228,24 +230,24 @@ const EVENTS = [
 // `as` is the caption under the country's name (default: "<by> rule"). by: null = no one owns it in that period.
 // absorbed: true = the country doesn't exist yet; its islands are simply part of `by` (no label, no border, links to `by`).
 const CONTROL = [
-  // 3350-3480: Toro and the surrounding placeholder countries (incl. K) combine as the Treaty of States, then revert.
-  { lane: "pch", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
-  { lane: "pci", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
-  { lane: "pcc", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
-  { lane: "pcd", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
-  { lane: "pck", start: 3350, end: 3480, by: "toro", as: "Treaty of States" },
+  // 3350-3480: Toro and the surrounding placeholder countries (incl. Adolin) combine as the Toro Treaty of States, then revert.
+  { lane: "pch", start: 3350, end: 3480, by: "toro", as: "Toro Treaty of States" },
+  { lane: "pci", start: 3350, end: 3480, by: "toro", as: "Toro Treaty of States" },
+  { lane: "pcc", start: 3350, end: 3480, by: "toro", as: "Toro Treaty of States" },
+  { lane: "pcd", start: 3350, end: 3480, by: "toro", as: "Toro Treaty of States" },
+  { lane: "pck", start: 3350, end: 3480, by: "toro", as: "Toro Treaty of States" },
   // Colonisation, 2470: each coloniser takes the closest one or two places.
-  { lane: "pcm", start: 2470, end: 2800, by: "avia", as: "Avia colony" },
-  { lane: "wechlekik", start: 2470, end: 2600, by: "torlius", as: "Tezhous colony" },   // shown by name while a colony
-  { lane: "wechlekik", start: 2600, end: 2880, by: null },   // freed by Tezhous in 2600: no one owns it until M is itself again
+  { lane: "pcm", start: 2470, end: 2800, by: "torlius", as: "Tezhous colony" },
+  { lane: "wechlekik", start: 2470, end: 2600, by: "avia", as: "Avia colony" },   // shown by name while a colony
+  { lane: "wechlekik", start: 2600, end: 2880, by: null },   // freed by Avia in 2600: no one owns it until M is itself again
   { lane: "pcl", start: 2470, end: 2800, by: "toro", as: "Toro colony" },
   { lane: "pcj", start: 2470, end: 2800, by: "toro", as: "Toro colony" },   // J: colonised with L; J again once Toro leaves (2800)
-  { lane: "pcf", start: 2470, end: 2600, by: "avia", as: "Avia colony" },      // F and G shown by name from the start of the colony
-  { lane: "pcg", start: 2470, end: 2600, by: "torlius", as: "Tezhous colony" },
-  { lane: "pcf", start: 2600, end: 2800, by: "avia", as: "Avia colony" },
-  // 2550-2600: Tezhous holds Sahadon itself; in 2600 it loses all its colonies.
-  { lane: "hedria", start: 2550, end: 2600, by: "torlius" },
-  // 2800-2880: New Hedria takes Toro's and Avia's colonies, then they return to their original.
+  { lane: "pcf", start: 2470, end: 2600, by: "torlius", as: "Tezhous colony" },   // F and G shown by name from the start of the colony
+  { lane: "pcg", start: 2470, end: 2600, by: "avia", as: "Avia colony" },
+  { lane: "pcf", start: 2600, end: 2800, by: "torlius", as: "Tezhous colony" },
+  // 2545-2600: Avia holds Sahadon itself; in 2600 it loses all its colonies.
+  { lane: "hedria", start: 2545, end: 2600, by: "avia" },
+  // 2800-2880: New Hedria takes Toro's and Tezhous's colonies, then they return to their original.
   { lane: "pcl", start: 2800, end: 2880, by: "pcb", as: "New Hedria colony" },
   { lane: "pcf", start: 2800, end: 2880, by: "pcb", as: "New Hedria colony" },
   { lane: "pcm", start: 2800, end: 2880, by: "pcb", as: "New Hedria colony" },
@@ -277,7 +279,7 @@ const CONTROL = [
   { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   // Avia's second island: unclaimed until 1200, then part of Avia (follows it through every stage)
   { lane: "fspeck", start: 2470, end: 3520, by: "pcf", absorbed: true },   // F's top speck: unowned until F exists, then follows F
   { lane: "toro2", start: 1312, end: 3520, by: "toro", absorbed: true },   // Toro's outer islands: Toro starts with only its central island and adds these in 1312
-  { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // K: part of Tezhous until it appears
+  { lane: "pck", start: 900, end: 1775, by: "torlius", absorbed: true },   // Adolin: part of Tezhous until Queen Adoli founds it
   { lane: "ion", start: 900, end: 2000, by: "torlius", absorbed: true },
   { lane: "wechlekik", start: 900, end: 3100, by: "pcm", absorbed: true },   // part of Placeholder M (old Avia land) until 3100   // Ion: part of Tezhous until 2000, then unclaimed until the annex (3000)
 ];
@@ -312,14 +314,17 @@ const PEOPLE = [
     bio: "an Avian Warlord and Cursed guy",
     deed: "Avia is back on its own under Osris the Terrible, after Toro rules Avia for 120 yrs." },
   { id: "kiaratarius", name: "Kiaratarius", role: "Intite Empire", lane: "intite", active: 2150,
-    bio: "Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre",
-    deed: TBD },
+    bio: TBD,
+    deed: "Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
   { id: "astmadah", name: "Arch Wizard Astmadah the Wise", role: "Diplomatic emissary of Toro", lane: "toro", active: 3350, approx: true,
     bio: TBD,
     deed: "United a group of islands under a shared alliance." },
   { id: "bashteth", name: "Bashteth", role: "Rix Collective", lane: "rix", active: 1609,
     bio: "Great matron who united the kingdoms.",
     deed: "She is also credited with finding the \"island of salt\"." },
+  { id: "adoli", name: "Queen Adoli", role: "Founder of Adolin", lane: "pck", active: 1775,
+    bio: "She couldn't get elected in Tezhous, so she went off with a thousand people to start a new country.",
+    deed: "Founded Adolin in 1775 in the most peaceful rebellion ever." },
 ];
 
 // One story per timeline event, linked by the event's `story` id. Text is copied
@@ -490,7 +495,7 @@ const STORIES = [
   {
     id: "spacecraft",
     title: "Avia launches a spacecraft to find the Gods",
-    paragraphs: ["Around 2050, after the gods left, Avia launched a spacecraft to try and find the Gods. It has been a burning ball of fire satellite in the Avian sky ever since, responsible for the terrible dry climate in Avia, southern Tezhous and northern Toro."],
+    paragraphs: ["In 2550, after the gods left, Avia's wizards launched a spacecraft to try and find the Gods. It has been a burning ball of fire satellite in the Avian sky ever since, responsible for the terrible dry climate in Avia, southern Tezhous and northern Toro. Erie, the moon god, cursed them with this desert climate."],
     note: TBD,
   },
   {
@@ -509,13 +514,13 @@ const STORIES = [
   {
     id: "colonising",
     title: "Toro, Tezhous and Avia start colonising",
-    paragraphs: ["Toro, Tezhous and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Tezhous takes G and Wechlekik, Toro takes L and J, Avia takes F and M."],
+    paragraphs: ["Toro, Tezhous and Avia all start heading out to colonise. Placeholder L, M, F, G and Wechlekik all get colonised: Tezhous takes F and M, Toro takes L and J, Avia takes G and Wechlekik."],
     note: TBD,
   },
   {
-    id: "torlius-takes-hedria",
-    title: "Tezhous takes Sahadon",
-    paragraphs: ["Sahadon is taken by Tezhous but only for 50 yrs."],
+    id: "avia-takes-hedria",
+    title: "Avia takes Sahadon",
+    paragraphs: ["Sahadon is taken by Avia but only for 55 yrs."],
     note: TBD,
   },
   {
@@ -525,9 +530,9 @@ const STORIES = [
     note: TBD,
   },
   {
-    id: "torlius-loses-colonies",
-    title: "Tezhous loses its colonies",
-    paragraphs: ["Tezhous loses their other 2 colonies too, back to normal."],
+    id: "avia-loses-colonies",
+    title: "Avia loses its colonies",
+    paragraphs: ["Avia loses their other 2 colonies too, back to normal."],
     note: TBD,
   },
   {
@@ -538,8 +543,8 @@ const STORIES = [
   },
   {
     id: "b-takes-colonies",
-    title: "New Hedria takes Toro's and Avia's colonies",
-    paragraphs: ["Avia and Toro lose their colonies in 2800. New Hedria takes them in 2800 and has them for 80 yrs before they return to their original."],
+    title: "New Hedria takes Toro's and Tezhous's colonies",
+    paragraphs: ["Tezhous and Toro lose their colonies in 2800. New Hedria takes them in 2800 and has them for 80 yrs before they return to their original."],
     note: TBD,
   },
   {
@@ -555,16 +560,23 @@ const STORIES = [
     note: TBD,
   },
   {
+    id: "adolin-founded",
+    person: "adoli",
+    title: "Queen Adoli founds Adolin",
+    paragraphs: ["Queen Adoli couldn't get elected in Tezhous, so she went off with a thousand people to start a new country."],
+    note: TBD,
+  },
+  {
     id: "treaty-of-states",
     person: "astmadah",
     title: "The Treaty of States",
-    paragraphs: ["In 3350 Toro combines with all the surrounding placeholder countries, including K. They keep their names, and Toro changes to the Treaty of States."],
+    paragraphs: ["In 3350 Toro combines with all the surrounding placeholder countries, including Adolin. They keep their names, and Toro changes to the Toro Treaty of States. It was formed as a protection agreement, as the countries saw a threat from [Note: event Sam writes]."],
     note: TBD,
   },
   {
     id: "treaty-reverts",
     title: "The Treaty of States reverts",
-    paragraphs: ["In 3480 the Treaty of States reverts: Toro and the placeholder countries go back to how they were."],
+    paragraphs: ["In 3480 the Toro Treaty of States reverts: Toro and the placeholder countries go back to how they were."],
     note: TBD,
   },
 ];
@@ -658,15 +670,15 @@ const COUNTRIES = [
       { name: "Colonised by Toro", when: "2470" },
       { name: "Taken by New Hedria", when: "2800" },
       { name: "Back to its original", when: "2880" },
-      { name: "Colonised by Avia", when: "2470" },
-      { name: "Taken by New Hedria", when: "2800" },
-      { name: "Back to its original", when: "2880" },
     ] },
   { lane: "pcm", description: "[Note: name, type and description needed.] Holds the right half of the old Avia lands.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
       { name: "Appears", when: "1675" },
       { name: "Disappears at the great event", when: "2000" },
       { name: "Comes back after 120 years, until the present", when: "2120" },
+      { name: "Colonised by Tezhous", when: "2470" },
+      { name: "Taken by New Hedria", when: "2800" },
+      { name: "Back to its original", when: "2880" },
     ] },
   { lane: "pcb", description: TBD, cultural: [
       { name: "Strongly atheistic", text: "They are a strongly atheistic country." },
@@ -698,7 +710,16 @@ const COUNTRIES = [
       { name: "Colonised by Toro, at the same time as L", when: "2470" },
       { name: "J again once Toro leaves", when: "2800" },
     ] },
-  { lane: "pck", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pck", description: "A wilderness of mountains, claimed by Tezhous, but the mountain dwellers never really identified with Tezhous. They broke free in the most peaceful rebellion ever. Tezhous always saw Adoli's revolution as admirable feminist energy and protected Adolin.", cultural: [
+      { name: "Mountainous anarchical people", text: "Mountainous anarchical people" },
+    ], cities: TBD, facts: TBD,
+    history: [
+      { name: "Part of Tezhous", when: "until 1775" },
+      { name: "Queen Adoli founds Adolin with a thousand people", when: "1775" },
+      { name: "Becomes a Monarchy/Anarchy", when: "2100" },
+      { name: "Forms the Toro Treaty of States with Toro", when: "3350" },
+      { name: "The Toro Treaty of States reverts", when: "3480" },
+    ] },
 ];
 
 // Pantheons listed at the bottom of the Gods page. Each pantheon's name is its faction.
