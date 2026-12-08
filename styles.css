@@ -25,7 +25,7 @@
   --lane-pcf: #8c8c8c;
   --lane-pcg: #8c8c8c;
   --lane-pch: #8c8c8c;
-  --lane-pci: #8c8c8c;
+  --lane-pci: #6b6f2a;
   --lane-misora: #8c8c8c;
   --lane-pcj: #8c8c8c;
   --lane-pcl: #8c8c8c;
@@ -63,7 +63,7 @@
     --lane-pcf: #a3a3a3;
     --lane-pcg: #a3a3a3;
     --lane-pch: #a3a3a3;
-    --lane-pci: #a3a3a3;
+    --lane-pci: #b3b860;
     --lane-misora: #a3a3a3;
     --lane-pcj: #a3a3a3;
     --lane-pcl: #a3a3a3;
@@ -101,7 +101,7 @@
   --lane-pcf: #a3a3a3;
   --lane-pcg: #a3a3a3;
   --lane-pch: #a3a3a3;
-  --lane-pci: #a3a3a3;
+  --lane-pci: #b3b860;
   --lane-misora: #a3a3a3;
   --lane-pcj: #a3a3a3;
   --lane-pcl: #a3a3a3;
@@ -151,37 +151,87 @@ h1 {
   color: var(--muted);
 }
 
-.legend {
+/* Timeline toolbar: event types, countries, era and key in one compact row */
+.toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 28px;
-  margin-top: 20px;
   align-items: center;
+  gap: 8px 18px;
+  padding: 8px 0 4px;
+}
+.tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tb-label {
+  color: var(--muted);
+  font: 600 11px/1 Inter, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.legend-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.type-toggle {
+.type-toggle, .key-btn, .only-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px 5px 8px;
+  gap: 5px;
+  padding: 3px 7px 3px 6px;
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: var(--bg-raised);
   color: var(--ink);
-  font: 500 13px/1 Inter, sans-serif;
+  font: 500 12px/1.2 Inter, sans-serif;
   cursor: pointer;
 }
-
+.type-count {
+  min-width: 1.6ch;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--band);
+  color: var(--muted);
+  font: 600 11px/1.2 Inter, sans-serif;
+  text-align: center;
+}
 .type-toggle[aria-pressed="false"] { opacity: 0.45; }
 .type-toggle[aria-pressed="false"] .type-name { text-decoration: line-through; }
-.type-toggle:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.type-toggle:focus-visible, .key-btn:focus-visible, .only-tag:focus-visible, .seg button:focus-visible {
+  outline: 2px solid var(--lapis); outline-offset: 2px;
+}
+
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--bg-raised); }
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
+  font: 500 12px/1.2 Inter, sans-serif;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.only-tag { padding-right: 8px; }
+.only-tag .swatch { width: 10px; height: 10px; border-radius: 3px; }
+.only-x { color: var(--muted); font-size: 14px; line-height: 1; }
+.only-tag:hover .only-x { color: var(--ink); }
+
+.key-btn { margin-left: auto; padding: 3px 10px; }
+.key-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
+.key-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 2px 0 6px;
+  padding: 6px 10px;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.key-panel[hidden] { display: none; }
+.key-panel .key { font-size: 12px; }
+.key-hint { color: var(--muted); font-size: 12px; font-style: italic; }
+
+/* Phones: icons and counts only; labels stay available to screen readers via aria-label */
+@media (max-width: 640px) {
+  .toolbar { gap: 6px 10px; }
+  .type-name, .tb-label { display: none; }
+}
 
 .key {
   display: inline-flex;
@@ -208,30 +258,14 @@ h1 {
   border-bottom: 1px solid var(--rule);
 }
 
-.lanebar-top {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-}
-
-.jump {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .jump select {
-  font: 500 13px Inter, sans-serif;
+  font: 500 12px Inter, sans-serif;
   color: var(--ink);
   background: var(--bg-raised);
   border: 1px solid var(--rule);
   border-radius: 6px;
-  padding: 4px 6px;
+  padding: 3px 6px;
+  max-width: 220px;
 }
 
 .lanebar-cols {
@@ -763,15 +797,9 @@ body.map-viewer-open { overflow: hidden; }
 .card-compact .card-role { margin: 0; }
 .card-compact .god-alignment { align-self: flex-start; }
 
-/* Timeline: showing one country only */
-.only-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-right: auto; }
+/* Timeline: showing one country only (a tag in the toolbar) */
+.only-bar { display: inline-flex; }
 .only-bar[hidden] { display: none; }
-.only-label strong { font-weight: 700; }
-.only-clear {
-  padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px;
-  background: var(--ink); color: var(--bg); font: 600 12px/1 Inter, sans-serif; cursor: pointer;
-}
-.only-clear:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
 
 /* Countries map: year control and unclaimed islands */
 .map-year { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 6px 10px; font-size: 13px; }
