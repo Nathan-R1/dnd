@@ -49,7 +49,7 @@ const LANES = [
   { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", minor: true },
   { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)" },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
-  { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
+  { id: "pcd",     name: "Eminine",   formerly: [{ name: "Eminine", until: 2500, type: "City States" }, { name: "Eminine", until: 3000, type: "Monarchy" }], type: "Guild Run", short: "Eminine",       color: "var(--lane-pcd)", minor: true },
   { id: "pch",     name: "Benael",   type: "Constitutional Monarchy", short: "Benael",       color: "var(--lane-pch)", minor: true },
   { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "N. Toroh",       color: "var(--lane-pci)" },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
@@ -123,9 +123,9 @@ const PHASES = [
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1786." },
   { lane: "pcc", name: "Placeholder C", start: 2310, end: 3520,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
-  { lane: "pcd", name: "Placeholder D", start: 1794, end: 2060,
+  { lane: "pcd", name: "Eminine", start: 1794, end: 2060,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1794." },
-  { lane: "pcd", name: "Placeholder D", start: 2310, end: 3520,
+  { lane: "pcd", name: "Eminine", start: 2310, end: 3520,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
   { lane: "pcj", name: "Placeholder J", start: 1750, end: 3520,
     note: "Appears 1750." },
@@ -231,9 +231,9 @@ const EVENTS = [
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
-  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro", "pch", "pci", "pck"],
+  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro", "pch", "pci", "pcd", "pck"],
     note: "In 3350 Toro combines with all the surrounding placeholder countries, including Adolin. They keep their names, and Toro changes to the Toro Treaty of States. It was formed as a protection agreement, as the countries saw a threat from [Note: event Sam writes]." },
-  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro", "pch", "pci", "pck"],
+  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro", "pch", "pci", "pcd", "pck"],
     note: "In 3480 the Toro Treaty of States reverts: Toro and the placeholder countries go back to how they were." },
 ];
 
@@ -281,13 +281,13 @@ const CONTROL = [
   { lane: "pcc", start: 1312, end: 1605, by: "toro", absorbed: true },   // C: part of Toro from 1312 (unclaimed before)
   { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pcc", start: 1750, end: 1786, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1786
-  { lane: "pcd", start: 1312, end: 1605, by: "toro", absorbed: true },   // D: part of Toro from 1312 (unclaimed before)
+  { lane: "pcd", start: 1312, end: 1605, by: "toro", absorbed: true },   // Eminine: part of Toro from 1312 (unclaimed before)
   { lane: "pcd", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pcd", start: 1750, end: 1794, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1794
   { lane: "misora", start: 1312, end: 1605, by: "toro", absorbed: true },   // Misora Chain: part of Toro from 1312 (unclaimed before)
   { lane: "misora", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous as it spreads
   { lane: "misora", start: 1750, end: 1794, by: "toro", absorbed: true },     //    Toro takes it back when it comes back in 1750
-  { lane: "misora", start: 1794, end: 2000, by: "pcd", absorbed: true },      //    Placeholder D gets it when D breaks free; no one owns it 2000-3050
+  { lane: "misora", start: 1794, end: 2000, by: "pcd", absorbed: true },      //    Eminine gets it when it breaks free; no one owns it 2000-3050
   { lane: "avia2", start: 1200, end: 3520, by: "avia", absorbed: true },   // Avia's second island: unclaimed until 1200, then part of Avia (follows it through every stage)
   { lane: "fspeck", start: 2470, end: 3520, by: "pcf", absorbed: true },   // F's top speck: unowned until F exists, then follows F
   { lane: "toro2", start: 1312, end: 3520, by: "toro", absorbed: true },   // Toro's outer islands: Toro starts with only its central island and adds these in 1312
@@ -731,7 +731,14 @@ const COUNTRIES = [
       { name: "The colonies return to their original", when: "2880" },
     ] },
   { lane: "pcc", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
-  { lane: "pcd", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcd", description: "A melting pot of races with a history of chaos and instability. Every strange and chaotic trade and activity can be found in this dark pit of the islands.", cultural: [
+      { name: "The Dark Pit", text: "The Dark Pit is somewhat literal in this massive island full of inhabited below-ground caverns." },
+    ], cities: TBD, facts: TBD,
+    history: [
+      { name: "City states", when: "until 2500" },
+      { name: "Becomes a monarchy", when: "2500" },
+      { name: "Becomes guild run", when: "3000" },
+    ] },
   { lane: "pch", description: "A country built on the Old Elves. This isolationist state has spent a thousand years focused on their internal culture and being self sufficient.", cultural: [
       { name: "Dreamers", text: "The Old Elves resemble much more the pale skin of the East than their Desert brothers. They are renowned for their divination, and many a caravan travels far to hear their prophecy." },
     ], cities: [
@@ -754,7 +761,7 @@ const COUNTRIES = [
       { name: "Part of Toroh", when: "1312–1605" },
       { name: "then taken by Tezhous from 1605", when: "1605" },
       { name: "Toro takes it when Toro comes back", when: "1750" },
-      { name: "Placeholder D gets it when D breaks free", when: "1794" },
+      { name: "Eminine gets it when Eminine breaks free", when: "1794" },
       { name: "no one owns it from around 2000", when: "c. 2000" },
       { name: "its own place again from around 3050", when: "c. 3050" },
       { name: "Fairy natives driven to extinction as the guild set up shop", when: "c. 3050" },
