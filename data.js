@@ -28,6 +28,8 @@ const SITE = {
   },
 };
 
+// Timeline columns: every lane without timeline: false. minor: true lanes only show
+// when the timeline's Countries switch is set to "All".
 const LANES = [
   { id: "toro",    name: "Toro", formerly: [{ name: "Toroh", until: 1750, type: "Republic" }, { name: "Toro", until: 3350 }, { name: "Toro Treaty of States", until: 3480 }], type: "Imperial Republic", short: "Toro",    color: "var(--lane-toro)" },
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
@@ -43,16 +45,16 @@ const LANES = [
   { id: "fspeck",  name: "Placeholder F (top speck)", short: "", color: "var(--lane-pcf)", timeline: false, hidden: true },
   { id: "toro2",   name: "Toro (outer islands)", short: "",   color: "var(--lane-toro)", timeline: false, hidden: true },
   { id: "avia2",   name: "Avia (second island)", short: "",   color: "var(--lane-avia)", timeline: false, hidden: true },
-  { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", timeline: false, minor: true },
-  { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", timeline: false, minor: true },
-  { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "New Hedria",       color: "var(--lane-pcb)", timeline: false, minor: true },
+  { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", minor: true },
+  { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", minor: true },
+  { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)" },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
   { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false, minor: true },
-  { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "New Toroh",       color: "var(--lane-pci)", timeline: false, minor: true },
+  { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "N. Toroh",       color: "var(--lane-pci)" },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
-  { id: "pck",     name: "Adolin",   formerly: [{ name: "Adolin", until: 2100, type: "Monarchy" }], type: "Monarchy/Anarchy", short: "Adolin",       color: "var(--lane-pck)", timeline: false, minor: true },
+  { id: "pck",     name: "Adolin",   formerly: [{ name: "Adolin", until: 2100, type: "Monarchy" }], type: "Monarchy/Anarchy", short: "Adolin",       color: "var(--lane-pck)" },
 ];
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
@@ -219,15 +221,15 @@ const EVENTS = [
     note: "Sahadon is taken by Avia but only for 55 yrs." },
   { year: 2600, name: "Avia loses its colonies", story: "avia-loses-colonies", type: "political", lanes: ["avia", "hedria"],
     note: "Avia loses their other 2 colonies too, back to normal." },
-  { year: 2800, name: "New Hedria takes Toro's and Tezhous's colonies", story: "b-takes-colonies", type: "battle", lanes: ["toro", "torlius", "pcf", "pcm"],
+  { year: 2800, name: "New Hedria takes Toro's and Tezhous's colonies", story: "b-takes-colonies", type: "battle", lanes: ["pcb", "toro", "torlius", "pcf", "pcm"],
     note: "Tezhous and Toro lose their colonies in 2800. New Hedria takes them in 2800 and has them for 80 yrs before they return to their original." },
   { year: 2880, name: "The colonies return to their original", story: "colonies-return", type: "political", lanes: ["pcf", "pcm"],
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
-  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro"],
+  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro", "pci", "pck"],
     note: "In 3350 Toro combines with all the surrounding placeholder countries, including Adolin. They keep their names, and Toro changes to the Toro Treaty of States. It was formed as a protection agreement, as the countries saw a threat from [Note: event Sam writes]." },
-  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro"],
+  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro", "pci", "pck"],
     note: "In 3480 the Toro Treaty of States reverts: Toro and the placeholder countries go back to how they were." },
 ];
 

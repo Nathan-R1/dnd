@@ -66,12 +66,17 @@
     { id: "political",    name: "Political",    color: "var(--political)" },
   ];
   const TYPE_COLOR = Object.fromEntries(TYPES.map(t => [t.id, t.color]));
-  // Countries drawn as timeline columns (placeholders without history are left off).
-  const TL_LANES = LANES.filter(l => l.timeline !== false);
+  // Countries that can be timeline columns (placeholders without history are left off).
+  // "Major" shows the ones not marked minor; "All" shows every one. The choice is remembered.
+  const ALL_TL_LANES = LANES.filter(l => l.timeline !== false);
+  let laneSet = "major";
+  try { if (localStorage.getItem("tl-lane-set") === "all") laneSet = "all"; } catch (e) { /* storage off */ }
+  const lanesFor = set => set === "all" ? ALL_TL_LANES : ALL_TL_LANES.filter(l => !l.minor);
+  let TL_LANES = lanesFor(laneSet);
   // Columns currently drawn: every timeline country, or just the one being shown on its own.
   let VIS_LANES = TL_LANES;
   let laneIndex = Object.fromEntries(VIS_LANES.map((l, i) => [l.id, i]));
-  const laneById = Object.fromEntries(TL_LANES.map(l => [l.id, l]));
+  const laneById = Object.fromEntries(ALL_TL_LANES.map(l => [l.id, l]));
   const hiddenTypes = new Set();
   // When set, only this country's bars, events and merges/splits are drawn.
   let onlyLane = null;
@@ -239,19 +244,23 @@
     onlyBar.innerHTML = "";
     if (id) {
       const lane = laneById[id];
-      const label = document.createElement("span");
-      label.className = "only-label";
-      label.append("Showing only ");
-      const b = document.createElement("strong");
-      b.textContent = lane.name;
-      b.style.color = lane.color;
-      label.appendChild(b);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "only-clear";
-      btn.textContent = "Show all";
+      btn.className = "only-tag";
+      btn.title = "Showing only this country. Click to show all.";
+      btn.setAttribute("aria-label", `Showing only ${lane.name}. Show all countries`);
+      const sw = document.createElement("span");
+      sw.className = "swatch";
+      sw.style.background = lane.color;
+      const name = document.createElement("span");
+      name.textContent = `Only ${lane.name}`;
+      const x = document.createElement("span");
+      x.className = "only-x";
+      x.setAttribute("aria-hidden", "true");
+      x.textContent = "×";
+      btn.append(sw, name, x);
       btn.addEventListener("click", ev => { ev.stopPropagation(); showOnly(null); });
-      onlyBar.append(label, btn);
+      onlyBar.append(btn);
     }
     onlyBar.hidden = !id;
     render();
@@ -292,11 +301,12 @@
     drawFlows(gFlows, L);
     drawEvents(gConn, gDots, gEvents, gLabels, L);
     drawColumnHeads(L);
+    updateCounts();
   }
 
   function drawDefs(svg) {
     const defs = el("defs", {}, svg);
-    for (const l of TL_LANES) {
+    for (const l of ALL_TL_LANES) {
       const p = el("pattern", {
         id: `hatch-${l.id}`, width: 6, height: 6,
         patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
@@ -384,7 +394,7 @@
       el("line", { x1: x, x2: x, y1: CFG.TOP, y2: Y(CFG.END), class: `guide dim lane-${l.id}` }, gGuides);
     }
     for (const p of PHASES) {
-      if (!laneById[p.lane] || !showsLane(p.lane)) continue;
+      if (!(p.lane in laneIndex)) continue; // only countries with a column drawn
       const lane = laneById[p.lane];
       const x = laneX(L, p.lane);
       const y1 = Y(p.start) + 1;
@@ -584,6 +594,15 @@
   colsScroll.addEventListener("scroll", sync(colsScroll, chart), { passive: true });
 
   // ---- Controls ----------------------------------------------------------
+  // Event-type chips: click toggles a type; double-click shows only that type
+  // (double-click it again to bring them all back). Each shows how many events it has.
+  const typeButtons = {};
+  function setTypes(hidden) {
+    hiddenTypes.clear();
+    hidden.forEach(id => hiddenTypes.add(id));
+    for (const t of TYPES) typeButtons[t.id].setAttribute("aria-pressed", String(!hiddenTypes.has(t.id)));
+    render();
+  }
   function buildLegend() {
     const box = document.getElementById("type-legend");
     for (const t of TYPES) {
@@ -591,27 +610,75 @@
       b.type = "button";
       b.className = "type-toggle";
       b.setAttribute("aria-pressed", "true");
+      b.title = `${t.name}: click to show or hide, double-click to show only ${t.name.toLowerCase()} events`;
       const s = el("svg", { width: 16, height: 16, viewBox: "0 0 16 16", "aria-hidden": "true" });
       drawMarker(s, t.id, 8, 8.5);
       const label = document.createElement("span");
       label.className = "type-name";
       label.textContent = t.name;
-      b.append(s, label);
+      const count = document.createElement("span");
+      count.className = "type-count";
+      b.append(s, label, count);
       b.addEventListener("click", ev => {
         ev.stopPropagation();
-        const on = hiddenTypes.has(t.id);
-        if (on) hiddenTypes.delete(t.id); else hiddenTypes.add(t.id);
-        b.setAttribute("aria-pressed", String(on));
-        render();
+        const hidden = new Set(hiddenTypes);
+        if (hidden.has(t.id)) hidden.delete(t.id); else hidden.add(t.id);
+        setTypes(hidden);
       });
+      b.addEventListener("dblclick", ev => {
+        ev.stopPropagation();
+        const others = TYPES.filter(o => o.id !== t.id).map(o => o.id);
+        const solo = others.every(id => hiddenTypes.has(id)) && !hiddenTypes.has(t.id);
+        // The two clicks before a double-click toggled it off and on again, so start from the state before them.
+        setTypes(solo ? [] : others);
+      });
+      typeButtons[t.id] = b;
       box.appendChild(b);
     }
+  }
+  // Counts follow the country filter, so "Battle 3" means three battles in what's shown.
+  function updateCounts() {
+    for (const t of TYPES) {
+      const n = EVENTS.filter(e => e.type === t.id && touchesOnly(e.lanes || [])).length;
+      const b = typeButtons[t.id];
+      b.querySelector(".type-count").textContent = n;
+      b.setAttribute("aria-label", `${t.name}, ${n} event${n === 1 ? "" : "s"}`);
+    }
+  }
+
+  // Major / All countries switch.
+  function buildLaneSet() {
+    const seg = document.getElementById("lane-set");
+    const btns = [...seg.querySelectorAll("button")];
+    const sync = () => btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === laneSet)));
+    sync();
+    btns.forEach(b => b.addEventListener("click", ev => {
+      ev.stopPropagation();
+      if (b.dataset.set === laneSet) return;
+      laneSet = b.dataset.set;
+      try { localStorage.setItem("tl-lane-set", laneSet); } catch (e) { /* storage off */ }
+      TL_LANES = lanesFor(laneSet);
+      sync();
+      // Keep a single-country view only if that country is still in the set.
+      showOnly(onlyLane && TL_LANES.some(l => l.id === onlyLane) ? onlyLane : null);
+    }));
+  }
+
+  // Key: the "how to read the chart" panel, opened from the toolbar.
+  function buildKey() {
+    const btn = document.getElementById("key-btn");
+    const panel = document.getElementById("key-panel");
+    const set = open => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", ev => { ev.stopPropagation(); set(panel.hidden); });
+    panel.addEventListener("click", ev => ev.stopPropagation());
+    document.addEventListener("click", () => set(false));
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
   }
 
   function buildJump() {
     const sel = document.getElementById("jump");
     const first = document.createElement("option");
-    first.textContent = "Choose an era…";
+    first.textContent = "Jump to…";
     first.value = "";
     sel.appendChild(first);
     ERAS.forEach((e, i) => {
@@ -631,6 +698,8 @@
 
   // ---- Boot --------------------------------------------------------------
   buildLegend();
+  buildLaneSet();
+  buildKey();
   buildJump();
 
   let lastW = 0;
