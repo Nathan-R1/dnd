@@ -50,7 +50,7 @@ const LANES = [
   { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)" },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
-  { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false, minor: true },
+  { id: "pch",     name: "Benenine",   type: "Constitutional Monarchy", short: "Benenine",       color: "var(--lane-pch)", minor: true },
   { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "N. Toroh",       color: "var(--lane-pci)" },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
@@ -109,7 +109,7 @@ const PHASES = [
     note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
 
   // Minor countries (not drawn on the timeline; used by the Countries map at a given year)
-  { lane: "pch", name: "Placeholder H", start: 1755, end: 3520,
+  { lane: "pch", name: "Benenine", start: 1755, end: 3520,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1755." },
   { lane: "pci", name: "New Toroh", start: 1762, end: 2060,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks free from a collapsing Toro in 1762. Falls to regional warlords after the disaster, in 2060." },
@@ -227,9 +227,9 @@ const EVENTS = [
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
-  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro", "pci", "pck"],
+  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro", "pch", "pci", "pck"],
     note: "In 3350 Toro combines with all the surrounding placeholder countries, including Adolin. They keep their names, and Toro changes to the Toro Treaty of States. It was formed as a protection agreement, as the countries saw a threat from [Note: event Sam writes]." },
-  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro", "pci", "pck"],
+  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro", "pch", "pci", "pck"],
     note: "In 3480 the Toro Treaty of States reverts: Toro and the placeholder countries go back to how they were." },
 ];
 
@@ -265,7 +265,7 @@ const CONTROL = [
   { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
   { lane: "pcf", start: 900, end: 2600, by: "hedria", absorbed: true },   // just Sahadon until the split
   { lane: "pcg", start: 900, end: 2600, by: "hedria", absorbed: true },
-  { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // H: part of Toro
+  { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // Benenine: part of Toro
   { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pch", start: 1750, end: 1755, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1755
   { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // New Toroh: part of Toro
@@ -716,7 +716,7 @@ const COUNTRIES = [
     ] },
   { lane: "pcc", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
   { lane: "pcd", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
-  { lane: "pch", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pch", description: "A country built on the Old Elves.", cultural: TBD, cities: TBD, facts: TBD },
   { lane: "pci", description: "Emerged out of the Toro 1700s republic. A warlord state.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
       { name: "Part of Toroh", when: "until 1605" },
