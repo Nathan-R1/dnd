@@ -50,7 +50,7 @@ const LANES = [
   { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)" },
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
-  { id: "pch",     name: "Benenine",   type: "Constitutional Monarchy", short: "Benenine",       color: "var(--lane-pch)", minor: true },
+  { id: "pch",     name: "Benael",   type: "Constitutional Monarchy", short: "Benael",       color: "var(--lane-pch)", minor: true },
   { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "N. Toroh",       color: "var(--lane-pci)" },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
@@ -109,7 +109,7 @@ const PHASES = [
     note: "nothing til 2150 when Kiaratarius and the Pactkeepers reshape the country uniting the tribal factions of New Tombre" },
 
   // Minor countries (not drawn on the timeline; used by the Countries map at a given year)
-  { lane: "pch", name: "Benenine", start: 1755, end: 3520,
+  { lane: "pch", name: "Benael", start: 1755, end: 3520,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1755." },
   { lane: "pci", name: "New Toroh", start: 1762, end: 2060,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks free from a collapsing Toro in 1762. Falls to regional warlords after the disaster, in 2060." },
@@ -179,8 +179,8 @@ const EVENTS = [
     note: "Falls to regional warlords after the disaster." },
   { year: 2310, name: "New Toroh reunited", story: "new-toroh-reunited", type: "ruler", lanes: ["pci"],
     note: "Reunited by a family of warlords who claim the bloodline of the original Toroh." },
-  { year: 3120, name: "Prath falls to the Stone Giants", story: "prath-falls", type: "battle", lanes: ["pch"],
-    note: "The mountainous capital of Prath falls to the Stone Giants." },
+  { year: 3120, name: "Prith falls to the Stone Giants", story: "prith-falls", type: "battle", lanes: ["pch"],
+    note: "The mountainous capital of Prith falls to the Stone Giants." },
   { year: 3520, name: "Prophetic Arrival", story: "prophetic-arrival", type: "political", lanes: ["pch"],
     note: "The first of 5 signs lands on the shores. Messengers are sent out to the nations about [Note: what the messengers tell the nations]." },
   { year: 1775, name: "Queen Adoli founds Adolin", story: "adolin-founded", type: "political", lanes: ["pck", "torlius"],
@@ -269,7 +269,7 @@ const CONTROL = [
   { lane: "avia", start: 1800, end: 2100, by: "toro", as: "Merged with Toro" },
   { lane: "pcf", start: 900, end: 2600, by: "hedria", absorbed: true },   // just Sahadon until the split
   { lane: "pcg", start: 900, end: 2600, by: "hedria", absorbed: true },
-  { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // Benenine: part of Toro
+  { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // Benael: part of Toro
   { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pch", start: 1750, end: 1755, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1755
   { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // New Toroh: part of Toro
@@ -572,9 +572,9 @@ const STORIES = [
     note: TBD,
   },
   {
-    id: "prath-falls",
-    title: "Prath falls to the Stone Giants",
-    paragraphs: ["The mountainous capital of Prath falls to the Stone Giants."],
+    id: "prith-falls",
+    title: "Prith falls to the Stone Giants",
+    paragraphs: ["The mountainous capital of Prith falls to the Stone Giants."],
     note: TBD,
   },
   {
@@ -735,7 +735,7 @@ const COUNTRIES = [
   { lane: "pch", description: "A country built on the Old Elves. This isolationist state has spent a thousand years focused on their internal culture and being self sufficient.", cultural: [
       { name: "Dreamers", text: "The Old Elves resemble much more the pale skin of the East than their Desert brothers. They are renowned for their divination, and many a caravan travels far to hear their prophecy." },
     ], cities: [
-      { name: "Prath", text: "The mountainous capital. Falls to the Stone Giants in 3120." },
+      { name: "Prith", text: "The mountainous capital. Falls to the Stone Giants in 3120." },
     ], facts: TBD },
   { lane: "pci", description: "Emerged out of the Toro 1700s republic. A warlord state.", cultural: TBD, cities: TBD, facts: TBD,
     history: [
