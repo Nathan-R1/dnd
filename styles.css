@@ -690,6 +690,9 @@ svg.focusing .event-label.active text { font-weight: 600; }
 }
 .map-chart { position: relative; }
 .map-chart svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+/* Never taller than the screen (minus room for the year bar), so it fits on landscape screens.
+   The sea extends past the map, so the extra width either side is filled with sea. */
+.map-chart svg { max-height: calc(100vh - 120px); max-height: calc(100svh - 120px); min-height: 240px; }
 .map-zoom-btn, .map-viewer-btn {
   padding: 8px 14px;
   border: 1px solid var(--rule);
