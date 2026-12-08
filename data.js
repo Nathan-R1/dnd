@@ -49,7 +49,7 @@ const LANES = [
   { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
   { id: "pcd",     name: "Placeholder D",   short: "D",       color: "var(--lane-pcd)", timeline: false, minor: true },
   { id: "pch",     name: "Placeholder H",   short: "H",       color: "var(--lane-pch)", timeline: false, minor: true },
-  { id: "pci",     name: "Placeholder I",   short: "I",       color: "var(--lane-pci)", timeline: false, minor: true },
+  { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "New Toroh",       color: "var(--lane-pci)", timeline: false, minor: true },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
   { id: "pck",     name: "Adolin",   formerly: [{ name: "Adolin", until: 2100, type: "Monarchy" }], type: "Monarchy/Anarchy", short: "Adolin",       color: "var(--lane-pck)", timeline: false, minor: true },
@@ -109,10 +109,10 @@ const PHASES = [
   // Minor countries (not drawn on the timeline; used by the Countries map at a given year)
   { lane: "pch", name: "Placeholder H", start: 1755, end: 3520,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1755." },
-  { lane: "pci", name: "Placeholder I", start: 1762, end: 2060,
-    note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1762." },
-  { lane: "pci", name: "Placeholder I", start: 2310, end: 3520,
-    note: "Goes away in 2060 for 250 years, then comes back in 2310." },
+  { lane: "pci", name: "New Toroh", start: 1762, end: 2060,
+    note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks free from a collapsing Toro in 1762. Falls to regional warlords after the disaster, in 2060." },
+  { lane: "pci", name: "New Toroh", start: 2310, end: 3520,
+    note: "Reunited in 2310 by a family of warlords who claim the bloodline of the original Toroh." },
   { lane: "pcb", name: "New Hedria", start: 1778, end: 2060,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1778." },
   { lane: "pcb", name: "New Hedria", start: 2310, end: 3520,
@@ -171,6 +171,12 @@ const EVENTS = [
     note: "after Toroh and Avia fought Toroh rules Avia for 120 yrs before Avia is back on its own under an Avian Warlord and Cursed guy called Osris the Terrible." },
   { year: 1750, name: "Toro takes the placeholders back", story: "hedria-takes-back", type: "political", lanes: ["toro", "torlius"],
     note: "Toro owns them again by 1750 and then the break offs begin up until 1800" },
+  { year: 1762, name: "New Toroh breaks free", story: "new-toroh-founded", type: "political", lanes: ["pci", "toro"],
+    note: "Breaks free from a collapsing Toro." },
+  { year: 2060, name: "New Toroh falls to warlords", story: "new-toroh-falls", type: "political", lanes: ["pci"],
+    note: "Falls to regional warlords after the disaster." },
+  { year: 2310, name: "New Toroh reunited", story: "new-toroh-reunited", type: "ruler", lanes: ["pci"],
+    note: "Reunited by a family of warlords who claim the bloodline of the original Toroh." },
   { year: 1775, name: "Queen Adoli founds Adolin", story: "adolin-founded", type: "political", lanes: ["pck", "torlius"],
     note: "Queen Adoli couldn't get elected in Tezhous, so she went off with a thousand people to start a new country." },
   { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
@@ -260,7 +266,7 @@ const CONTROL = [
   { lane: "pch", start: 900, end: 1605, by: "toro", absorbed: true },    // H: part of Toro
   { lane: "pch", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pch", start: 1750, end: 1755, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1755
-  { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // I: part of Toro
+  { lane: "pci", start: 900, end: 1605, by: "toro", absorbed: true },    // New Toroh: part of Toro
   { lane: "pci", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pci", start: 1750, end: 1762, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1762
   { lane: "pcb", start: 1312, end: 1605, by: "toro", absorbed: true },   // B: part of Toro from 1312 (unclaimed before)
@@ -560,6 +566,24 @@ const STORIES = [
     note: TBD,
   },
   {
+    id: "new-toroh-founded",
+    title: "New Toroh breaks free",
+    paragraphs: ["Breaks free from a collapsing Toro."],
+    note: TBD,
+  },
+  {
+    id: "new-toroh-falls",
+    title: "New Toroh falls to warlords",
+    paragraphs: ["Falls to regional warlords after the disaster."],
+    note: TBD,
+  },
+  {
+    id: "new-toroh-reunited",
+    title: "New Toroh reunited",
+    paragraphs: ["Reunited by a family of warlords who claim the bloodline of the original Toroh."],
+    note: TBD,
+  },
+  {
     id: "adolin-founded",
     person: "adoli",
     title: "Queen Adoli founds Adolin",
@@ -691,7 +715,16 @@ const COUNTRIES = [
   { lane: "pcc", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
   { lane: "pcd", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
   { lane: "pch", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
-  { lane: "pci", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pci", description: "Emerged out of the Toro 1700s republic. A warlord state.", cultural: TBD, cities: TBD, facts: TBD,
+    history: [
+      { name: "Part of Toroh", when: "until 1605" },
+      { name: "Taken by Tezhous", when: "1605" },
+      { name: "Toro holds it again", when: "1750" },
+      { name: "Breaks free from a collapsing Toro", when: "1762" },
+      { name: "Falls to regional warlords after the disaster", when: "2060" },
+      { name: "Reunited by a family of warlords who claim the bloodline of the original Toroh", when: "2310" },
+      { name: "Part of the Toro Treaty of States", when: "3350–3480" },
+    ] },
   { lane: "misora", description: "The Merchant Syndicate runs the chain of islands.", cultural: [
       { name: "Trapped fairies", text: "trapped fairies used by their elite to sustain eternal life" },
     ], cities: TBD, facts: TBD,
