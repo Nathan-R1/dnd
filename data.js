@@ -183,6 +183,8 @@ const EVENTS = [
     note: "The mountainous capital of Prith falls to the Stone Giants." },
   { year: 3520, name: "Prophetic Arrival", story: "prophetic-arrival", type: "political", lanes: ["pch"],
     note: "The first of 5 signs lands on the shores. Messengers are sent out to the nations about [Note: what the messengers tell the nations]." },
+  { year: 3504, name: "Grand Gar dies to an ant bite", story: "grand-gar-dies", type: "ruler", lanes: ["pci", "pcb"],
+    note: "Grand Gar of New Toroh dies to an ant bite. In secret, it was a coup by New Hedria." },
   { year: 1775, name: "Queen Adoli founds Adolin", story: "adolin-founded", type: "political", lanes: ["pck", "torlius"],
     note: "Queen Adoli couldn't get elected in Tezhous, so she went off with a thousand people to start a new country." },
   { year: 1800, approx: true, name: "Toro conquers Avia", story: "toro-conquers-avia", type: "battle", lanes: ["toro", "avia"], flow: { from: "toro", to: "avia" },
@@ -581,6 +583,12 @@ const STORIES = [
     id: "prophetic-arrival",
     title: "Prophetic Arrival",
     paragraphs: ["The first of 5 signs lands on the shores. Messengers are sent out to the nations about [Note: what the messengers tell the nations]."],
+    note: TBD,
+  },
+  {
+    id: "grand-gar-dies",
+    title: "Grand Gar dies to an ant bite",
+    paragraphs: ["Grand Gar of New Toroh dies to an ant bite. In secret, it was a coup by New Hedria."],
     note: TBD,
   },
   {
