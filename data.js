@@ -48,7 +48,7 @@ const LANES = [
   { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", minor: true },
   { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", minor: true },
   { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)" },
-  { id: "pcc",     name: "Placeholder C",   short: "C",       color: "var(--lane-pcc)", timeline: false, minor: true },
+  { id: "pcc",     name: "The Fertile",   formerly: [{ name: "Yendo Isle", until: 2550 }], type: "Monarchy", short: "Fertile",       color: "var(--lane-pcc)", minor: true },
   { id: "pcd",     name: "Eminine",   formerly: [{ name: "Eminine", until: 2500, type: "City States" }, { name: "Eminine", until: 3000, type: "Monarchy" }], type: "Guild Run", short: "Eminine",       color: "var(--lane-pcd)", minor: true },
   { id: "pch",     name: "Benael",   type: "Constitutional Monarchy", short: "Benael",       color: "var(--lane-pch)", minor: true },
   { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "N. Toroh",       color: "var(--lane-pci)" },
@@ -119,10 +119,12 @@ const PHASES = [
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1778." },
   { lane: "pcb", name: "New Hedria", start: 2310, end: 3520,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
-  { lane: "pcc", name: "Placeholder C", start: 1786, end: 2060,
+  { lane: "pcc", name: "Yendo Isle", start: 1786, end: 2060,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1786." },
-  { lane: "pcc", name: "Placeholder C", start: 2310, end: 3520,
+  { lane: "pcc", name: "Yendo Isle", start: 2310, end: 2550,
     note: "Goes away in 2060 for 250 years, then comes back in 2310." },
+  { lane: "pcc", name: "The Fertile", start: 2550, end: 3520,
+    note: "After Avia's spacecraft launches and fails in 2550, Yendo Isle renames itself The Fertile." },
   { lane: "pcd", name: "Eminine", start: 1794, end: 2060,
     note: "Part of Toroh; taken by Tezhous 1605-1750; Toro holds it again from 1750; breaks off 1794." },
   { lane: "pcd", name: "Eminine", start: 2310, end: 3520,
@@ -209,7 +211,7 @@ const EVENTS = [
     note: "The Toro kingdom employs the first small water craft with wizards bending water. These small boats fitted with a pack of archers with flaming arrows fly across the battlefield 100 times faster than broadside ships. The fleet of Tezhous falls. More than 100000 Torlite warriors and 500 ships are sunk by under 1000 Toro strike craft. After this, no one fights the Toro for 100 yrs. Magic of the water becomes a secret dark art." },
   { year: 2000, name: "Catastrophic event", story: "catastrophe", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "a catastrophic event that completely stops it (exceptions are fine). All the mortals got knocked down a peg, so there is no global travel or exploration after this. The isolated age starts. [Note: name and description needed.]" },
-  { year: 2550, name: "Avia launches a spacecraft to find the Gods", story: "spacecraft", type: "construction", lanes: ["avia", "torlius", "toro"],
+  { year: 2550, name: "Avia launches a spacecraft to find the Gods", story: "spacecraft", type: "construction", lanes: ["avia", "torlius", "toro", "pcc"],
     note: "In 2550, after the gods left, Avia's wizards launched a spacecraft to try and find the Gods. It has been a burning ball of fire satellite in the Avian sky ever since, responsible for the terrible dry climate in Avia, southern Tezhous and northern Toro. Erie, the moon god, cursed them with this desert climate." },
   { year: 2100, approx: true, name: "Avia returns to being a separate monarchy", story: "avia-separate", type: "ruler", lanes: ["avia", "toro"],
     note: "after 2100 it returns to being a separate monarchy, normal monarchy not religious" },
@@ -233,9 +235,9 @@ const EVENTS = [
     note: "The colonies return to their original." },
   { year: 2700, name: "Merfolk arrive in the Elvish islands", story: "merfolk", type: "political", lanes: ["toro", "torlius", "avia", "rix", "hedria", "intite"],
     note: "first a few then more, suddenly the entire population immigrating from the south. What once was open arms and awe became fear and prejudice and jealousy and desire for them to leave." },
-  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro", "pch", "pci", "pcd", "pck"],
+  { year: 3350, name: "The Treaty of States", story: "treaty-of-states", type: "political", lanes: ["toro", "pch", "pci", "pcc", "pcd", "pck"],
     note: "In 3350 Toro combines with all the surrounding placeholder countries, including Adolin. They keep their names, and Toro changes to the Toro Treaty of States. It was formed as a protection agreement, as the countries saw a threat from [Note: event Sam writes]." },
-  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro", "pch", "pci", "pcd", "pck"],
+  { year: 3480, name: "The Treaty of States reverts", story: "treaty-reverts", type: "political", lanes: ["toro", "pch", "pci", "pcc", "pcd", "pck"],
     note: "In 3480 the Toro Treaty of States reverts: Toro and the placeholder countries go back to how they were." },
 ];
 
@@ -280,7 +282,7 @@ const CONTROL = [
   { lane: "pcb", start: 1312, end: 1605, by: "toro", absorbed: true },   // B: part of Toro from 1312 (unclaimed before)
   { lane: "pcb", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pcb", start: 1750, end: 1778, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1778
-  { lane: "pcc", start: 1312, end: 1605, by: "toro", absorbed: true },   // C: part of Toro from 1312 (unclaimed before)
+  { lane: "pcc", start: 1312, end: 1605, by: "toro", absorbed: true },   // Yendo Isle: part of Toro from 1312 (unclaimed before)
   { lane: "pcc", start: 1605, end: 1750, by: "torlius", absorbed: true, as: "Tezhous rule" },  //    taken by Tezhous just before the Collective forms
   { lane: "pcc", start: 1750, end: 1786, by: "toro", absorbed: true },   //    Toro holds it again until it breaks off in 1786
   { lane: "pcd", start: 1312, end: 1605, by: "toro", absorbed: true },   // Eminine: part of Toro from 1312 (unclaimed before)
@@ -738,7 +740,11 @@ const COUNTRIES = [
       { name: "Takes Toro's and Avia's colonies (L, F and M)", when: "2800" },
       { name: "The colonies return to their original", when: "2880" },
     ] },
-  { lane: "pcc", description: TBD, cultural: TBD, cities: TBD, facts: TBD },
+  { lane: "pcc", description: TBD, cultural: TBD, cities: TBD, facts: TBD,
+    history: [
+      { name: "Breaks off from Toro as Yendo Isle", when: "1786" },
+      { name: "Renamed The Fertile after Avia's spacecraft launches and fails", when: "2550" },
+    ] },
   { lane: "pcd", description: "A melting pot of races with a history of chaos and instability. Every strange and chaotic trade and activity can be found in this dark pit of the islands.", cultural: [
       { name: "The Dark Pit", text: "The Dark Pit is somewhat literal in this massive island full of inhabited below-ground caverns." },
     ], cities: TBD, facts: TBD,
