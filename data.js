@@ -35,10 +35,10 @@ const LANES = [
   { id: "avia",    name: "Avia",            type: "Monarchy",        short: "Avia",    color: "var(--lane-avia)" },
   { id: "torlius", name: "Tezhous",         type: "Democracy",         short: "Tezhous", color: "var(--lane-torlius)" },
   { id: "rix",     name: "Rix Collective",  type: "Monarchy",          short: "Rix",     color: "var(--lane-rix)" },
-  { id: "hedria",  name: "Sahadon", type: "Monarchy",          short: "Sahadon",  color: "var(--lane-hedria)" },
+  { id: "hedria",  name: "Sahadon", type: "Monarchy",          short: "Sahadon",  color: "var(--lane-hedria)", minor: true },
   { id: "pcf",     name: "Placeholder F",   short: "F",       color: "var(--lane-pcf)", minor: true },
   { id: "pcg",     name: "Placeholder G",   short: "G",       color: "var(--lane-pcg)", minor: true },
-  { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)" },
+  { id: "intite",  name: "Intite Empire",   type: "Empire",            short: "Intite",  color: "var(--lane-intite)", minor: true },
   { id: "wechlekik", name: "Wechlekik",     type: "Communist", short: "Wechlekik", color: "var(--lane-wechlekik)", timeline: false, minor: true },
   { id: "ion",       name: "Ion Annex",     type: "Condominium", short: "Ion", color: "var(--lane-ion)", timeline: false, minor: true },
   { id: "noone",   name: "Unowned islands", short: "", color: "var(--unclaimed)", timeline: false, hidden: true },   // never anyone's
@@ -47,14 +47,14 @@ const LANES = [
   { id: "avia2",   name: "Avia (second island)", short: "",   color: "var(--lane-avia)", timeline: false, hidden: true },
   { id: "pcl",     name: "Placeholder L",   short: "L",       color: "var(--lane-pcl)", minor: true },
   { id: "pcm",     name: "Placeholder M",   short: "M",       color: "var(--lane-pcm)", minor: true },
-  { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)" },
+  { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)", minor: true },
   { id: "pcc",     name: "The Fertile",   formerly: [{ name: "Yendo Isle", until: 2550 }], type: "Monarchy", short: "Fertile",       color: "var(--lane-pcc)", minor: true },
   { id: "pcd",     name: "Eminine",   formerly: [{ name: "Eminine", until: 2500, type: "City States" }, { name: "Eminine", until: 3000, type: "Monarchy" }], type: "Guild Run", short: "Eminine",       color: "var(--lane-pcd)", minor: true },
   { id: "pch",     name: "Benael",   type: "Constitutional Monarchy", short: "Benael",       color: "var(--lane-pch)" },
   { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "N. Toroh",       color: "var(--lane-pci)" },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
-  { id: "pck",     name: "Adolin",   formerly: [{ name: "Adolin", until: 2100, type: "Monarchy" }], type: "Monarchy/Anarchy", short: "Adolin",       color: "var(--lane-pck)" },
+  { id: "pck",     name: "Adolin",   formerly: [{ name: "Adolin", until: 2100, type: "Monarchy" }], type: "Monarchy/Anarchy", short: "Adolin",       color: "var(--lane-pck)", minor: true },
 ];
 
 // One phase per kingdom for now. [Note: phases and dates for each kingdom needed.]
