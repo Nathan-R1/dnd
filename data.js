@@ -50,7 +50,7 @@ const LANES = [
   { id: "pcb",     name: "New Hedria",   type: "Meritocracy", short: "N. Hedria",       color: "var(--lane-pcb)" },
   { id: "pcc",     name: "The Fertile",   formerly: [{ name: "Yendo Isle", until: 2550 }], type: "Monarchy", short: "Fertile",       color: "var(--lane-pcc)", minor: true },
   { id: "pcd",     name: "Eminine",   formerly: [{ name: "Eminine", until: 2500, type: "City States" }, { name: "Eminine", until: 3000, type: "Monarchy" }], type: "Guild Run", short: "Eminine",       color: "var(--lane-pcd)", minor: true },
-  { id: "pch",     name: "Benael",   type: "Constitutional Monarchy", short: "Benael",       color: "var(--lane-pch)", minor: true },
+  { id: "pch",     name: "Benael",   type: "Constitutional Monarchy", short: "Benael",       color: "var(--lane-pch)" },
   { id: "pci",     name: "New Toroh",   type: "Dictatorship", short: "N. Toroh",       color: "var(--lane-pci)" },
   { id: "misora",  name: "Misora Chain",  type: "Guild Municipality", short: "Misora", color: "var(--lane-misora)", timeline: false, minor: true },
   { id: "pcj",     name: "Placeholder J",   short: "J",       color: "var(--lane-pcj)", timeline: false, minor: true },
