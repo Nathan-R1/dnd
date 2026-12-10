@@ -301,6 +301,12 @@ const CONTROL = [
 ];
 
 const FLOWS = [
+  { year: 1755, from: ["toro"], to: ["pch"], label: "Benael breaks off from Toro" },
+  { year: 1762, from: ["toro"], to: ["pci"], label: "New Toroh breaks free from a collapsing Toro" },
+  { year: 1775, from: ["torlius"], to: ["pck"], label: "Queen Adoli leaves Tezhous and founds Adolin" },
+  { year: 1778, from: ["toro"], to: ["pcb"], label: "New Hedria breaks off from Toro" },
+  { year: 1786, from: ["toro"], to: ["pcc"], label: "Yendo Isle breaks off from Toro" },
+  { year: 1794, from: ["toro"], to: ["pcd"], label: "Eminine breaks off from Toro" },
   { year: 1800, from: ["avia"], to: ["toro"], label: "Avia merges with Toro after being conquered by them" },
   { year: 2100, from: ["toro"], to: ["avia"], label: "Avia returns to being a separate monarchy" },
   { year: 2600, from: ["hedria"], to: ["pcf", "pcg"], label: "Placeholder F and G split from Sahadon" },

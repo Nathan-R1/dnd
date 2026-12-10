@@ -82,6 +82,10 @@
   let onlyLane = null;
   const showsLane = id => !onlyLane || id === onlyLane;
   const touchesOnly = lanes => !onlyLane || lanes.includes(onlyLane);
+  // Events tagged only with countries outside the current set (Major / All) are left out;
+  // events tagged with no country at all always show.
+  const inSet = lanes => !lanes.length || lanes.some(id => TL_LANES.some(l => l.id === id));
+  const shownEvent = e => inSet(e.lanes || []) && touchesOnly(e.lanes || []);
 
   const LABEL_FONT = "500 13px Inter, system-ui, sans-serif";
   const DATE_FONT = "400 11px Inter, system-ui, sans-serif";
@@ -469,7 +473,7 @@
   function drawEvents(gConn, gDots, gEvents, gLabels, L) {
     const items = EVENTS
       .map((e, i) => ({ e, i, yr: e.year ?? e.start }))
-      .filter(({ e }) => !hiddenTypes.has(e.type) && touchesOnly(e.lanes || []))
+      .filter(({ e }) => !hiddenTypes.has(e.type) && shownEvent(e))
       .sort((a, b) => a.yr - b.yr);
 
     let lastBottom = -Infinity;
@@ -636,10 +640,10 @@
       box.appendChild(b);
     }
   }
-  // Counts follow the country filter, so "Battle 3" means three battles in what's shown.
+  // Counts follow the country filters, so "Battle 3" means three battles in what's shown.
   function updateCounts() {
     for (const t of TYPES) {
-      const n = EVENTS.filter(e => e.type === t.id && touchesOnly(e.lanes || [])).length;
+      const n = EVENTS.filter(e => e.type === t.id && shownEvent(e)).length;
       const b = typeButtons[t.id];
       b.querySelector(".type-count").textContent = n;
       b.setAttribute("aria-label", `${t.name}, ${n} event${n === 1 ? "" : "s"}`);
